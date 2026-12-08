@@ -1,465 +1,539 @@
-/* ==========================================================================
+/* ------------------------------------------------------------
    Jihan Chowdhury: portfolio
-   Plain CSS, no build step. Sections:
-   1. Fonts   2. Palette   3. Base   4. Layout   5. Components
-   6. Diagram (the one animation)   7. Breakpoints
-   ========================================================================== */
+   Type: IBM Plex Sans (text) + IBM Plex Mono (data, labels).
+   Palette (6 colours, each with one job):
+     paper     page background
+     ink       headings and body text
+     graphite  secondary text, lines in the diagram
+     rule      hairlines and borders
+     signal    the one accent: links, primary action, incident state
+     steady    "healthy" only: availability dot, recovered service
+   ------------------------------------------------------------ */
 
-/* 1. Fonts: IBM Plex, self-hosted, latin subset only ---------------------- */
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
-  font-weight: 600; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
-  font-weight: 500; font-style: normal; font-display: swap;
-}
+@font-face { font-family: "Plex Sans"; src: url("/fonts/plex-sans-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("/fonts/plex-sans-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("/fonts/plex-sans-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/fonts/plex-mono-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/fonts/plex-mono-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
-/* 2. Palette ---------------------------------------------------------------
-   Six named colours, each with one job.
-   Paper     page background
-   Ink       headings and body text
-   Graphite  secondary text: dates, stacks, labels
-   Rule      hairlines and borders
-   Signal    the one accent: links, primary button, active diagram state
-   Fault     used only inside the diagram, for the failing service and alert
-   Tints are mixes of these, never new hues. */
 :root {
-  --paper: #f3f5f5;
-  --ink: #121719;
-  --graphite: #4a5559;
-  --rule: #d2d9da;
-  --signal: #006b66;
-  --fault: #b03a1f;
+  --paper:    #F5F4EF;
+  --ink:      #1B1D20;
+  --graphite: #565A60;
+  --rule:     #D8D5CC;
+  --signal:   #B0400C;
+  --steady:   #2C6B45;
+  --on-signal: #FFFFFF;
 
-  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --panel: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  --signal-tint: color-mix(in srgb, var(--signal) 13%, var(--paper));
+  --steady-tint: color-mix(in srgb, var(--steady) 15%, var(--paper));
 
-  --signal-tint: color-mix(in srgb, var(--signal) 12%, var(--paper));
-  --fault-tint: color-mix(in srgb, var(--fault) 12%, var(--paper));
-  --code-bg: color-mix(in srgb, var(--rule) 55%, var(--paper));
+  --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --top-h: 3.5rem;
-
+  --rail: 168px;
+  --gap: 56px;
+  --measure: 66ch;
   color-scheme: light dark;
+  interpolate-size: allow-keywords;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #101517;
-    --ink: #e3e9ea;
-    --graphite: #9aa6aa;
-    --rule: #2b3538;
-    --signal: #4fc2b4;
-    --fault: #f07b5c;
+    --paper:    #141618;
+    --ink:      #E7E5DF;
+    --graphite: #A3A6AA;
+    --rule:     #2D3135;
+    --signal:   #F08C4E;
+    --steady:   #6CC08F;
+    --on-signal: #141618;
+    --panel: color-mix(in srgb, var(--ink) 4%, var(--paper));
+    --signal-tint: color-mix(in srgb, var(--signal) 18%, var(--paper));
+    --steady-tint: color-mix(in srgb, var(--steady) 18%, var(--paper));
   }
 }
 
-/* 3. Base ----------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--top-h) + 1rem);
-  interpolate-size: allow-keywords;
-}
+html { scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.65 var(--sans);
+  font: 400 1rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
-p { margin: 0; }
+@media (min-width: 768px) { body { font-size: 1.0625rem; } }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 b { font-weight: 600; }
-img { max-width: 100%; height: auto; display: block; }
 
-a {
-  color: var(--signal);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: color 120ms linear, text-decoration-color 120ms linear;
-}
-a:hover { color: var(--ink); text-decoration-color: currentColor; }
-
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, var(--signal) 35%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
 
 code {
-  font-family: var(--mono);
-  font-size: 0.875em;
-  background: var(--code-bg);
-  padding: 0.08em 0.32em;
-  border-radius: 3px;
+  font-family: var(--mono); font-size: .875em;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 2px;
+  padding: .02em .3em;
 }
 
-.skip {
-  position: absolute; left: var(--gutter); top: -4rem; z-index: 20;
-  background: var(--ink); color: var(--paper);
-  padding: 0.5rem 0.9rem; font: 500 0.875rem var(--mono);
-}
-.skip:focus { top: 0.5rem; }
+.skip { position: absolute; left: 12px; top: -48px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 20; }
+.skip:focus { top: 8px; }
 
-/* 4. Layout --------------------------------------------------------------- */
-.frame { width: min(76rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .wrap { padding: 0 40px; } }
 
+/* ---------- header ---------- */
 .top {
   position: sticky; top: 0; z-index: 10;
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
-.top-in { display: flex; align-items: center; justify-content: space-between; height: var(--top-h); gap: 1.5rem; }
-.mark { color: var(--ink); font-weight: 600; text-decoration: none; }
+.top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 24px; }
+.mark { color: var(--ink); font-weight: 600; text-decoration: none; letter-spacing: -.005em; }
 .mark:hover { color: var(--signal); }
-.top nav { display: flex; gap: 1.5rem; }
-.top nav a {
-  color: var(--graphite);
-  font: 400 0.875rem/1 var(--mono);
-  text-decoration-color: transparent;
+.top nav { display: flex; gap: 22px; }
+.top nav a { color: var(--graphite); text-decoration: none; font-size: .9375rem; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 559px) {
+  .mark { display: none; }
+  .top-in { justify-content: flex-start; height: 48px; }
+  .top nav { gap: 20px; }
+  html { scroll-padding-top: 64px; }
 }
-.top nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-.hero { padding-block: clamp(3rem, 9vh, 6.5rem) clamp(3.5rem, 9vh, 6rem); }
-
-.section {
-  border-top: 1px solid var(--rule);
-  padding-block: clamp(3rem, 7vw, 5rem);
-  display: grid;
-  gap: 1.75rem;
-}
-.section h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
-.section-body { min-width: 0; max-width: 50rem; }
-
-/* 5. Components ------------------------------------------------------------ */
-
-/* hero */
+/* ---------- hero ---------- */
+.hero { padding-top: 56px; padding-bottom: 64px; }
+@media (min-width: 768px) { .hero { padding-top: 112px; padding-bottom: 104px; } }
 .status {
-  font: 400 0.9375rem/1.5 var(--mono);
-  color: var(--graphite);
-  margin-bottom: 1.25rem;
+  font-family: var(--mono); font-size: .8125rem; color: var(--graphite);
+  display: flex; align-items: baseline; gap: 10px; letter-spacing: .01em;
 }
-.status .open { color: var(--ink); font-weight: 500; }
-.status .open::before {
-  content: ""; display: inline-block;
-  width: 0.55em; height: 0.55em; margin-right: 0.5em;
-  background: var(--signal); vertical-align: 0.08em;
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--steady); flex: none; transform: translateY(-1px); }
+.hero h1 {
+  margin-top: 20px;
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+  line-height: 1.02; font-weight: 600; letter-spacing: -.028em;
 }
-h1 {
-  font-size: clamp(2.75rem, 6.4vw + 0.5rem, 5.25rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 1.5rem;
-}
-.lede { font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem); line-height: 1.6; max-width: 40rem; margin-bottom: 2rem; }
+.lede { margin-top: 24px; max-width: 60ch; font-size: 1.0625rem; color: var(--ink); }
+@media (min-width: 768px) { .lede { font-size: 1.25rem; line-height: 1.6; } }
+.lede b { font-weight: 600; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .btn {
-  display: inline-flex; align-items: center;
-  min-height: 2.75rem; padding: 0 1.1rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: transparent; color: var(--ink);
-  font: 500 0.9375rem/1 var(--mono);
-  text-decoration: none;
-  transition: border-color 120ms linear, background-color 120ms linear, color 120ms linear;
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, var(--paper)); border-radius: 3px;
+  color: var(--ink); background: transparent;
+  font-weight: 500; font-size: .9375rem; text-decoration: none;
+  transition: background-color .12s linear, border-color .12s linear, color .12s linear;
 }
-.btn:hover { border-color: var(--ink); color: var(--ink); }
-.btn-primary { background: var(--signal); border-color: var(--signal); color: var(--paper); }
-.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn:hover { border-color: var(--ink); background: var(--panel); }
+.btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.btn.primary:hover { background: color-mix(in srgb, var(--signal) 82%, var(--ink)); border-color: color-mix(in srgb, var(--signal) 82%, var(--ink)); }
+.btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 559px) {
+  .cta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .btn { padding: 0 8px; }
+  .btn { justify-content: center; }
+  .btn.primary { grid-column: 1 / -1; }
+}
 
-/* shared metadata styles */
-.date, .org, .stack { font-family: var(--mono); color: var(--graphite); }
-.date { font-size: 0.875rem; white-space: nowrap; }
-.org { font-size: 0.9375rem; }
-.stack { font-size: 0.8125rem; line-height: 1.7; margin-top: 1.25rem; }
-.stack-label { color: var(--ink); font-weight: 500; margin-right: 0.5em; }
+/* ---------- sections ---------- */
+.section { padding-top: 56px; padding-bottom: 64px; border-top: 1px solid var(--rule); }
+.section > h2 {
+  font-size: 1.5rem; font-weight: 600; letter-spacing: -.012em; line-height: 1.2;
+  margin-bottom: 32px;
+}
+@media (min-width: 1024px) {
+  .section {
+    display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--gap);
+    padding-top: 88px; padding-bottom: 96px;
+    border-top: 0; position: relative;
+  }
+  .section::before { content: ""; position: absolute; top: 0; left: 40px; right: 40px; border-top: 1px solid var(--rule); }
+  .section > h2 { position: sticky; top: 92px; align-self: start; margin: 0; font-size: 1.25rem; padding-top: 4px; }
+}
+.content { max-width: 840px; min-width: 0; }
 
-.points { margin: 1.25rem 0 0; padding-left: 1.1rem; }
-.points li { margin-bottom: 0.55rem; padding-left: 0.25rem; }
-.points li::marker { color: var(--graphite); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.date, .stack, .org { font-variant-numeric: tabular-nums; }
+.date { font-family: var(--mono); font-size: .8125rem; color: var(--graphite); white-space: nowrap; }
+.org { color: var(--graphite); margin-top: 2px; }
+.stack { font-family: var(--mono); font-size: .8125rem; color: var(--graphite); margin-top: 20px; max-width: var(--measure); line-height: 1.7; }
 
-/* projects */
-.proj { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--rule); }
-.proj-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
-.proj h3 { font-size: 1.5rem; letter-spacing: -0.01em; }
-.sub { margin-top: 0.6rem; color: var(--graphite); max-width: 42rem; }
+.bullets { list-style: none; padding: 0; margin-top: 20px; max-width: var(--measure); }
+.bullets li { position: relative; padding-left: 22px; }
+.bullets li + li { margin-top: 10px; }
+.bullets li::before {
+  content: ""; position: absolute; left: 2px; top: .72em;
+  width: 6px; height: 6px; background: var(--graphite);
+}
 
-.proj-featured { padding-bottom: 3.5rem; margin-bottom: 3.5rem; }
-.proj-featured h3 { font-size: clamp(1.75rem, 2.4vw + 1rem, 2.25rem); letter-spacing: -0.02em; }
-.proj-featured .sub { color: var(--ink); font-size: 1.125rem; }
+/* ---------- experience ---------- */
+.job + .job { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--rule); }
+
+/* ---------- projects ---------- */
+.proj + .proj, .minor { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
+.proj .sub { margin-top: 8px; max-width: var(--measure); color: var(--graphite); font-size: 1.0625rem; }
+@media (min-width: 768px) { .proj .sub { font-size: 1.125rem; } }
+
+.featured h3 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); letter-spacing: -.02em; line-height: 1.15; }
+.featured .sub { color: var(--ink); }
 
 .results {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
-  margin-top: 1.5rem; padding-block: 0.85rem;
-  border-block: 1px solid var(--rule);
-  font: 400 0.875rem/1.5 var(--mono);
-  color: var(--graphite);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 28px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
-.results-label { color: var(--ink); font-weight: 500; }
-.results b { color: var(--ink); font-weight: 500; }
-
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
-.shots img {
-  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
-  border: 1px solid var(--rule); border-radius: 3px; background: var(--code-bg);
+.results > div { padding: 16px 20px 16px 0; }
+.results > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.results dt { font-family: var(--mono); font-weight: 500; font-size: clamp(1.125rem, .8rem + 1.2vw, 1.625rem); line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.results dd { color: var(--graphite); font-size: .875rem; margin-top: 4px; }
+@media (max-width: 639px) {
+  .results { grid-template-columns: 1fr; }
+  .results > div, .results > div + div { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-left: 0; }
+  .results > div + div { border-top: 1px solid var(--rule); }
+  .results dt { flex: none; width: 11.5ch; white-space: nowrap; }
+  .results dd { margin: 0; }
 }
 
-/* case study expand/collapse */
-.case { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-family: var(--mono); font-size: .875rem; }
+.links a { font-weight: 500; }
+
+.shots { display: flex; gap: 12px; margin-top: 24px; align-items: flex-start; }
+.shots img { display: block; min-width: 0; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; background: var(--panel); }
+@media (max-width: 479px) { .shots { flex-direction: column; } .shots img { flex: none !important; } }
+
+/* case study */
+.case { margin-top: 24px; max-width: var(--measure); }
 .case summary {
-  list-style: none; cursor: pointer;
-  display: flex; align-items: center; gap: 0.6rem;
-  padding-block: 0.85rem;
-  font: 500 0.9375rem/1.4 var(--mono);
-  color: var(--signal);
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
+  font-family: var(--mono); font-size: .875rem; font-weight: 500; color: var(--ink);
+  padding: 6px 0;
 }
 .case summary::-webkit-details-marker { display: none; }
 .case summary::before {
-  content: "+"; display: inline-grid; place-items: center;
-  width: 1.25rem; height: 1.25rem;
-  border: 1px solid currentColor; border-radius: 2px;
-  font-size: 0.875rem; line-height: 1;
+  content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, var(--paper)); border-radius: 2px;
+  font-size: .9375rem; line-height: 1; color: var(--signal);
+  transition: border-color .12s linear, background-color .12s linear;
 }
 .case[open] summary::before { content: "\2212"; }
-.case summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
-.case-body { border-left: 2px solid var(--rule); padding: 0.25rem 0 0.5rem 1.25rem; margin-bottom: 0.5rem; }
-.case-body h4 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
-.case-body h4:first-child { margin-top: 0.25rem; }
-.case-body p { max-width: 42rem; }
-
+.case summary:hover { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .25em; }
+.case summary:hover::before { border-color: var(--signal); }
+.case .body { margin-top: 12px; padding: 4px 0 4px 20px; border-left: 2px solid var(--rule); }
+.case h4 {
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--graphite); margin-top: 20px;
+}
+.case h4:first-child { margin-top: 4px; }
+.case p { margin-top: 6px; }
 @media (prefers-reduced-motion: no-preference) {
-  .case::details-content {
-    block-size: 0; overflow: hidden;
-    transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
-  }
+  .case::details-content { block-size: 0; overflow: hidden; transition: block-size .24s ease-out, content-visibility .24s allow-discrete; }
   .case[open]::details-content { block-size: auto; }
 }
 
-.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.75rem; font: 500 0.9375rem/1.5 var(--mono); }
-
-/* minor projects: a plain list with rules */
-.minor-h { font-size: 1.125rem; margin-bottom: 0.5rem; }
-.minor { list-style: none; margin: 0; padding: 0; }
-.minor li { border-top: 1px solid var(--rule); padding-block: 1.1rem; display: grid; gap: 0.3rem; }
-.minor li:last-child { border-bottom: 1px solid var(--rule); }
-.minor h4 { font-size: 1.0625rem; }
-.minor .stack { margin-top: 0; }
-
-/* experience */
-.job + .job { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
-.job-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
-.job-head h3 { font-size: 1.25rem; }
-
-/* skills */
-.skills { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
-.skills dt { font-weight: 600; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
-.skills dd { margin: 0.2rem 0 0; padding-bottom: 0.9rem; }
-
-/* contact */
-.contact .section-body p:first-child { max-width: 40rem; }
-.email { margin-top: 1.25rem; }
-.email a {
-  font-size: clamp(1.4rem, 5.2vw, 3rem);
-  font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
-  color: var(--ink);
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-  overflow-wrap: anywhere;
+/* minor projects */
+.minor ul { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--rule); }
+.minor li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.minor li a, .minor li .name { font-weight: 600; }
+.minor li p { margin-top: 4px; max-width: var(--measure); }
+.minor li .stack { display: block; margin-top: 6px; }
+@media (min-width: 768px) {
+  .minor li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 24px; }
+  .minor li p, .minor li .stack { grid-column: 2; }
+  .minor li p { margin-top: 0; grid-row: 1; }
 }
-.email a:hover { color: var(--signal); }
 
-.foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
-  border-top: 1px solid var(--rule);
-  padding-block: 1.75rem 3rem;
-  font: 400 0.875rem/1.5 var(--mono);
-  color: var(--graphite);
+/* ---------- diagram ---------- */
+.diagram {
+  margin-top: 32px; padding: 24px 20px 20px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+  container: diagram / inline-size;
 }
-.foot a { color: var(--graphite); }
-.foot a:hover { color: var(--ink); }
+@media (min-width: 768px) { .diagram { padding: 32px 32px 24px; } }
+.dg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg-wide { display: none; }
+@container diagram (min-width: 740px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+.dg-tall { max-width: 440px; margin: 0 auto; }
 
-/* 6. Diagram ---------------------------------------------------------------
-   Static by default: every step is labelled with a numbered badge that
-   matches the list underneath. When the visitor allows motion, one 8 second
-   loop walks through those steps by changing colours only. Nothing moves. */
-.diagram { margin: 2rem 0 0; }
-.dg { display: block; width: 100%; height: auto; }
-.dg-narrow { display: none; max-width: 26rem; }
+.dg text { font-family: var(--mono); font-size: 13px; fill: var(--ink); text-anchor: middle; }
+.dg .n rect { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25; }
+.dg .agent rect { stroke: var(--ink); stroke-width: 2; }
+.dg .agent text { font-weight: 500; }
+.dg .grp { fill: none; stroke: var(--graphite); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.dg .grp-l, .dg .lbl { font-size: 11.5px; fill: var(--graphite); text-anchor: start; }
+.dg .arr path { fill: none; stroke: var(--graphite); stroke-width: 1.25; }
+.dg .ah { fill: var(--graphite); stroke: none; }
+.dg .flow { fill: none; stroke: var(--signal); stroke-width: 2.25; stroke-dasharray: 5 5; opacity: 0; }
+.dg .badge { opacity: 0; }
+.dg .badge rect { fill: var(--signal); }
+.dg .badge.ok rect { fill: var(--steady); }
+.dg .badge text { fill: var(--paper); font-size: 11px; font-weight: 500; }
+.dg .pin circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+.dg .pin text { font-size: 11px; font-weight: 500; }
 
-.dg .nodes rect { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25; }
-.dg text { fill: var(--ink); font: 500 13px var(--sans); text-anchor: middle; }
-.dg text.mono { font-family: var(--mono); font-size: 12.5px; }
-.dg .lbl { fill: var(--graphite); font: 400 11px var(--mono); text-anchor: start; }
-.dg .lbl.mid { text-anchor: middle; }
-.dg .lbl.end { text-anchor: end; }
-.dg .bracket { fill: none; stroke: var(--graphite); stroke-width: 1; stroke-dasharray: 3 4; }
-.dg .edges path { fill: none; stroke: var(--graphite); stroke-width: 1.25; }
-.dg marker path { fill: var(--graphite); fill: context-stroke; }
-.dg .b { color: var(--graphite); }
-.dg .b circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.25; }
-.dg .b text { fill: currentColor; font: 500 10px var(--mono); }
-
-.diagram figcaption { margin-top: 1.25rem; color: var(--graphite); font-size: 0.9375rem; }
 .steps {
-  list-style: none; counter-reset: step;
-  margin: 1rem 0 0; padding: 0;
-  display: grid; gap: 0.35rem 2rem;
-  font: 400 0.875rem/1.5 var(--mono);
-  color: var(--ink);
+  list-style: none; padding: 0; margin-top: 24px; counter-reset: step;
+  display: grid; grid-template-columns: 1fr; gap: 6px 24px;
+  font-family: var(--mono); font-size: .8125rem; color: var(--graphite);
 }
-.steps li { counter-increment: step; position: relative; padding-left: 1.9rem; }
+@container diagram (min-width: 560px) { .steps { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(3, auto); } }
+.steps li { counter-increment: step; display: flex; gap: 10px; align-items: baseline; }
 .steps li::before {
-  content: counter(step);
-  position: absolute; left: 0; top: 0.125rem;
-  display: grid; place-items: center;
-  width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%;
-  font-size: 0.6875rem; line-height: 1;
+  content: counter(step); flex: none; display: inline-grid; place-items: center;
+  width: 20px; height: 20px; border: 1px solid var(--graphite); border-radius: 50%;
+  font-size: .6875rem; font-weight: 500; color: var(--ink); transform: translateY(-1px);
 }
-.steps code { font-size: 1em; }
+.diagram figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--graphite); font-size: .875rem; max-width: var(--measure); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .steps li { color: var(--graphite); }
+/* ---------- skills ---------- */
+.skills > div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.skills > div:last-child { border-bottom: 1px solid var(--rule); }
+.skills dt { font-family: var(--mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--graphite); padding-top: .2em; }
+@media (min-width: 640px) { .skills > div { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; } }
 
-  .dg .n-svc     { animation: k-svc 8s linear infinite; }
-  .dg .n-svc-t   { animation: k-svc-t 8s linear infinite; }
-  .dg .n-alert   { animation: k-alert 8s linear infinite; }
-  .dg .n-alert-t { animation: k-alert-t 8s linear infinite; }
-  .dg .n-agent   { animation: k-agent 8s linear infinite; }
-  .dg .n-issue   { animation: k-issue 8s linear infinite; }
-  .dg .n-approve { animation: k-approve 8s linear infinite; }
-  .dg .e-scrape, .dg .e-alert { animation: k-e-alert 8s linear infinite; }
-  .dg .e-read    { animation: k-e-read 8s linear infinite; }
-  .dg .e-issue   { animation: k-e-issue 8s linear infinite; }
-  .dg .e-approve { animation: k-e-approve 8s linear infinite; }
-  .dg .e-restart { animation: k-e-restart 8s linear infinite; }
+/* ---------- contact ---------- */
+.contact .content > p:first-child { max-width: var(--measure); }
+.contact .big { margin-top: 20px; font-size: clamp(1.25rem, .55rem + 3.3vw, 2.75rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.contact .big a { text-decoration-thickness: 2px; text-underline-offset: .18em; }
 
-  .b1 { animation: k-s1 8s linear infinite; }
-  .b2 { animation: k-s2 8s linear infinite; }
-  .b3 { animation: k-s3 8s linear infinite; }
-  .b4 { animation: k-s4 8s linear infinite; }
-  .b5 { animation: k-s5 8s linear infinite; }
-  .b6 { animation: k-s6 8s linear infinite; }
+/* ---------- footer ---------- */
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding-top: 24px; padding-bottom: 40px;
+  font-family: var(--mono); font-size: .8125rem; color: var(--graphite);
 }
+.foot { border-top: 1px solid var(--rule); }
+@media (min-width: 768px) { .foot { border-top: 0; position: relative; } .foot::before { content: ""; position: absolute; top: 0; left: 40px; right: 40px; border-top: 1px solid var(--rule); } }
 
-/* Timeline (percent of 8s):
-   1 fault 10-22 · 2 alert 22-34 · 3 agent reads 34-48
-   4 issue 48-62 · 5 /approve 62-72 · 6 restart and recover 72-94 */
+/* ---------- the one animation: SRE incident loop (8s) ---------- */
+/* Generated windows: see keyframes below. Static (steps labelled) when reduced motion is requested. */
 @keyframes k-svc {
-  0%, 9.5%   { fill: var(--paper); stroke: var(--graphite); }
-  10%, 79.5% { fill: var(--fault-tint); stroke: var(--fault); }
-  80%, 93.5% { fill: var(--signal-tint); stroke: var(--signal); }
-  94%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+  0%, 10% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  11%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2 }
+  70%, 89% { fill: var(--steady-tint); stroke: var(--steady); stroke-width: 2 }
+  90%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
 }
-@keyframes k-svc-t {
-  0%, 9.5%   { fill: var(--ink); }
-  10%, 79.5% { fill: var(--fault); }
-  80%, 93.5% { fill: var(--signal); }
-  94%, 100%  { fill: var(--ink); }
+@keyframes k-bfault {
+  0%, 10% { opacity: 0 }
+  11%, 69% { opacity: 1 }
+  70%, 100% { opacity: 0 }
 }
-@keyframes k-alert {
-  0%, 21.5%  { fill: var(--paper); stroke: var(--graphite); }
-  22%, 79.5% { fill: var(--fault); stroke: var(--fault); }
-  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+@keyframes k-brecov {
+  0%, 70% { opacity: 0 }
+  71%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
 }
-@keyframes k-alert-t {
-  0%, 21.5%  { fill: var(--ink); }
-  22%, 79.5% { fill: var(--paper); }
-  80%, 100%  { fill: var(--ink); }
+@keyframes k-obs {
+  0%, 22% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  23%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2 }
+  70%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+}
+@keyframes k-balert {
+  0%, 22% { opacity: 0 }
+  23%, 69% { opacity: 1 }
+  70%, 100% { opacity: 0 }
+}
+@keyframes k-fread {
+  0%, 34% { opacity: 0 }
+  35%, 47% { opacity: 1 }
+  48%, 100% { opacity: 0 }
 }
 @keyframes k-agent {
-  0%, 33.5%  { fill: var(--paper); stroke: var(--graphite); }
-  34%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
-  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+  0%, 34% { fill: var(--paper); stroke: var(--ink); stroke-width: 2 }
+  35%, 59% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2 }
+  60%, 100% { fill: var(--paper); stroke: var(--ink); stroke-width: 2 }
+}
+@keyframes k-bread {
+  0%, 34% { opacity: 0 }
+  35%, 47% { opacity: 1 }
+  48%, 100% { opacity: 0 }
 }
 @keyframes k-issue {
-  0%, 47.5%  { fill: var(--paper); stroke: var(--graphite); }
-  48%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
-  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+  0%, 47% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  48%, 89% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2 }
+  90%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
 }
-@keyframes k-approve {
-  0%, 61.5%  { fill: var(--paper); stroke: var(--graphite); }
-  62%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
-  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+@keyframes k-bissue {
+  0%, 47% { opacity: 0 }
+  48%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
 }
-@keyframes k-e-alert {
-  0%, 21.5%  { stroke: var(--graphite); stroke-width: 1.25; }
-  22%, 33.5% { stroke: var(--fault); stroke-width: 2; }
-  34%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+@keyframes k-appr {
+  0%, 59% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  60%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2 }
+  70%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
 }
-@keyframes k-e-read {
-  0%, 33.5%  { stroke: var(--graphite); stroke-width: 1.25; }
-  34%, 47.5% { stroke: var(--signal); stroke-width: 2; }
-  48%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+@keyframes k-bappr {
+  0%, 59% { opacity: 0 }
+  60%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
 }
-@keyframes k-e-issue {
-  0%, 47.5%  { stroke: var(--graphite); stroke-width: 1.25; }
-  48%, 61.5% { stroke: var(--signal); stroke-width: 2; }
-  62%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+@keyframes k-frestart {
+  0%, 63% { opacity: 0 }
+  64%, 71% { opacity: 1 }
+  72%, 100% { opacity: 0 }
 }
-@keyframes k-e-approve {
-  0%, 61.5%  { stroke: var(--graphite); stroke-width: 1.25; }
-  62%, 71.5% { stroke: var(--signal); stroke-width: 2; }
-  72%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+@keyframes k-dash { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+@keyframes k-pin1c {
+  0%, 10% { fill: var(--paper); stroke: var(--ink) }
+  11%, 22% { fill: var(--signal); stroke: var(--signal) }
+  23%, 100% { fill: var(--paper); stroke: var(--ink) }
 }
-@keyframes k-e-restart {
-  0%, 71.5%  { stroke: var(--graphite); stroke-width: 1.25; }
-  72%, 93.5% { stroke: var(--signal); stroke-width: 2; }
-  94%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+@keyframes k-pin1t {
+  0%, 10% { fill: var(--ink) }
+  11%, 22% { fill: var(--on-signal) }
+  23%, 100% { fill: var(--ink) }
 }
-/* step highlight: badge in the diagram and matching line in the list */
-@keyframes k-s1 { 0%, 9.5% { color: var(--graphite); } 10%, 21.5% { color: var(--fault); } 22%, 100% { color: var(--graphite); } }
-@keyframes k-s2 { 0%, 21.5% { color: var(--graphite); } 22%, 33.5% { color: var(--fault); } 34%, 100% { color: var(--graphite); } }
-@keyframes k-s3 { 0%, 33.5% { color: var(--graphite); } 34%, 47.5% { color: var(--signal); } 48%, 100% { color: var(--graphite); } }
-@keyframes k-s4 { 0%, 47.5% { color: var(--graphite); } 48%, 61.5% { color: var(--signal); } 62%, 100% { color: var(--graphite); } }
-@keyframes k-s5 { 0%, 61.5% { color: var(--graphite); } 62%, 71.5% { color: var(--signal); } 72%, 100% { color: var(--graphite); } }
-@keyframes k-s6 { 0%, 71.5% { color: var(--graphite); } 72%, 93.5% { color: var(--signal); } 94%, 100% { color: var(--graphite); } }
-
-/* 7. Breakpoints ------------------------------------------------------------ */
-@media (max-width: 45.99rem) {
-  .dg-wide { display: none; }
-  .dg-narrow { display: block; }
+@keyframes k-step1 {
+  0%, 10% { color: var(--graphite) }
+  11%, 22% { color: var(--ink) }
+  23%, 100% { color: var(--graphite) }
 }
-@media (max-width: 37.5rem) {
-  .mark { display: none; }
-  .status span { display: block; }
-  .status .sep { display: none; }
-  .status { font-size: 0.875rem; }
-  .status .open { padding-left: 1.05em; text-indent: -1.05em; }
-  .actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .btn { justify-content: center; }
-  .top nav { gap: 1.25rem; }
-  .shots { grid-template-columns: 1fr; }
+@keyframes k-stepb1 {
+  0%, 10% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  11%, 22% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  23%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
 }
-@media (min-width: 46rem) {
-  .steps { grid-template-columns: 1fr 1fr; }
-  .job-head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
-  .job-head h3 { grid-column: 1; grid-row: 1; }
-  .job-head .org { grid-column: 1; grid-row: 2; }
-  .job-head .date { grid-column: 2; grid-row: 1; }
-  .skills { grid-template-columns: 9rem minmax(0, 1fr); }
-  .skills dt { padding-block: 0.9rem; }
-  .skills dd { margin: 0; padding-block: 0.9rem; border-top: 1px solid var(--rule); }
-  .minor li { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 1.5rem; }
-  .minor h4 { grid-column: 1; grid-row: 1; }
-  .minor .stack { grid-column: 1; grid-row: 2; }
-  .minor li > p:not(.stack) { grid-column: 2; grid-row: 1 / span 2; }
+@keyframes k-pin2c {
+  0%, 22% { fill: var(--paper); stroke: var(--ink) }
+  23%, 34% { fill: var(--signal); stroke: var(--signal) }
+  35%, 100% { fill: var(--paper); stroke: var(--ink) }
 }
-@media (min-width: 64rem) {
-  .section { grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; }
-  .section h2 { position: sticky; top: calc(var(--top-h) + 2rem); align-self: start; }
-  .hero { padding-left: calc(12rem + 3rem); }
+@keyframes k-pin2t {
+  0%, 22% { fill: var(--ink) }
+  23%, 34% { fill: var(--on-signal) }
+  35%, 100% { fill: var(--ink) }
+}
+@keyframes k-step2 {
+  0%, 22% { color: var(--graphite) }
+  23%, 34% { color: var(--ink) }
+  35%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb2 {
+  0%, 22% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  23%, 34% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  35%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin3c {
+  0%, 34% { fill: var(--paper); stroke: var(--ink) }
+  35%, 47% { fill: var(--signal); stroke: var(--signal) }
+  48%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin3t {
+  0%, 34% { fill: var(--ink) }
+  35%, 47% { fill: var(--on-signal) }
+  48%, 100% { fill: var(--ink) }
+}
+@keyframes k-step3 {
+  0%, 34% { color: var(--graphite) }
+  35%, 47% { color: var(--ink) }
+  48%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb3 {
+  0%, 34% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  35%, 47% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  48%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin4c {
+  0%, 47% { fill: var(--paper); stroke: var(--ink) }
+  48%, 59% { fill: var(--signal); stroke: var(--signal) }
+  60%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin4t {
+  0%, 47% { fill: var(--ink) }
+  48%, 59% { fill: var(--on-signal) }
+  60%, 100% { fill: var(--ink) }
+}
+@keyframes k-step4 {
+  0%, 47% { color: var(--graphite) }
+  48%, 59% { color: var(--ink) }
+  60%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb4 {
+  0%, 47% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  48%, 59% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  60%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin5c {
+  0%, 59% { fill: var(--paper); stroke: var(--ink) }
+  60%, 69% { fill: var(--signal); stroke: var(--signal) }
+  70%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin5t {
+  0%, 59% { fill: var(--ink) }
+  60%, 69% { fill: var(--on-signal) }
+  70%, 100% { fill: var(--ink) }
+}
+@keyframes k-step5 {
+  0%, 59% { color: var(--graphite) }
+  60%, 69% { color: var(--ink) }
+  70%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb5 {
+  0%, 59% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  60%, 69% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  70%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin6c {
+  0%, 69% { fill: var(--paper); stroke: var(--ink) }
+  70%, 89% { fill: var(--signal); stroke: var(--signal) }
+  90%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin6t {
+  0%, 69% { fill: var(--ink) }
+  70%, 89% { fill: var(--on-signal) }
+  90%, 100% { fill: var(--ink) }
+}
+@keyframes k-step6 {
+  0%, 69% { color: var(--graphite) }
+  70%, 89% { color: var(--ink) }
+  90%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb6 {
+  0%, 69% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  70%, 89% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  90%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dg .svc rect { animation: k-svc 8s linear infinite; }
+  .dg .b-fault { animation: k-bfault 8s linear infinite; }
+  .dg .b-recov { animation: k-brecov 8s linear infinite; }
+  .dg .obs rect { animation: k-obs 8s linear infinite; }
+  .dg .b-alert { animation: k-balert 8s linear infinite; }
+  .dg .f-read { animation: k-fread 8s linear infinite, k-dash .5s linear infinite; }
+  .dg .agent rect { animation: k-agent 8s linear infinite; }
+  .dg .b-read { animation: k-bread 8s linear infinite; }
+  .dg .issue rect { animation: k-issue 8s linear infinite; }
+  .dg .b-issue { animation: k-bissue 8s linear infinite; }
+  .dg .approve rect { animation: k-appr 8s linear infinite; }
+  .dg .b-appr { animation: k-bappr 8s linear infinite; }
+  .dg .f-restart { animation: k-frestart 8s linear infinite, k-dash .5s linear infinite; }
+  .dg .pin:nth-last-of-type(6) circle { animation: k-pin1c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(6) text { animation: k-pin1t 8s linear infinite; }
+  .steps li:nth-child(1) { animation: k-step1 8s linear infinite; }
+  .steps li:nth-child(1)::before { animation: k-stepb1 8s linear infinite; }
+  .dg .pin:nth-last-of-type(5) circle { animation: k-pin2c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(5) text { animation: k-pin2t 8s linear infinite; }
+  .steps li:nth-child(2) { animation: k-step2 8s linear infinite; }
+  .steps li:nth-child(2)::before { animation: k-stepb2 8s linear infinite; }
+  .dg .pin:nth-last-of-type(4) circle { animation: k-pin3c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(4) text { animation: k-pin3t 8s linear infinite; }
+  .steps li:nth-child(3) { animation: k-step3 8s linear infinite; }
+  .steps li:nth-child(3)::before { animation: k-stepb3 8s linear infinite; }
+  .dg .pin:nth-last-of-type(3) circle { animation: k-pin4c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(3) text { animation: k-pin4t 8s linear infinite; }
+  .steps li:nth-child(4) { animation: k-step4 8s linear infinite; }
+  .steps li:nth-child(4)::before { animation: k-stepb4 8s linear infinite; }
+  .dg .pin:nth-last-of-type(2) circle { animation: k-pin5c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(2) text { animation: k-pin5t 8s linear infinite; }
+  .steps li:nth-child(5) { animation: k-step5 8s linear infinite; }
+  .steps li:nth-child(5)::before { animation: k-stepb5 8s linear infinite; }
+  .dg .pin:nth-last-of-type(1) circle { animation: k-pin6c 8s linear infinite; }
+  .dg .pin:nth-last-of-type(1) text { animation: k-pin6t 8s linear infinite; }
+  .steps li:nth-child(6) { animation: k-step6 8s linear infinite; }
+  .steps li:nth-child(6)::before { animation: k-stepb6 8s linear infinite; }
 }
