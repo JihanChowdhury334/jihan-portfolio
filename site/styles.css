@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Jihan Chowdhury: portfolio
+   Plain CSS, no build step. Sections:
+   1. Fonts   2. Palette   3. Base   4. Layout   5. Components
+   6. Diagram (the one animation)   7. Breakpoints
+   ========================================================================== */
+
+/* 1. Fonts: IBM Plex, self-hosted, latin subset only ---------------------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+/* 2. Palette ---------------------------------------------------------------
+   Six named colours, each with one job.
+   Paper     page background
+   Ink       headings and body text
+   Graphite  secondary text: dates, stacks, labels
+   Rule      hairlines and borders
+   Signal    the one accent: links, primary button, active diagram state
+   Fault     used only inside the diagram, for the failing service and alert
+   Tints are mixes of these, never new hues. */
+:root {
+  --paper: #f3f5f5;
+  --ink: #121719;
+  --graphite: #4a5559;
+  --rule: #d2d9da;
+  --signal: #006b66;
+  --fault: #b03a1f;
+
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --signal-tint: color-mix(in srgb, var(--signal) 12%, var(--paper));
+  --fault-tint: color-mix(in srgb, var(--fault) 12%, var(--paper));
+  --code-bg: color-mix(in srgb, var(--rule) 55%, var(--paper));
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --top-h: 3.5rem;
+
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101517;
+    --ink: #e3e9ea;
+    --graphite: #9aa6aa;
+    --rule: #2b3538;
+    --signal: #4fc2b4;
+    --fault: #f07b5c;
+  }
+}
+
+/* 3. Base ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--top-h) + 1rem);
+  interpolate-size: allow-keywords;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+p { margin: 0; }
+b { font-weight: 600; }
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: color 120ms linear, text-decoration-color 120ms linear;
+}
+a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute; left: var(--gutter); top: -4rem; z-index: 20;
+  background: var(--ink); color: var(--paper);
+  padding: 0.5rem 0.9rem; font: 500 0.875rem var(--mono);
+}
+.skip:focus { top: 0.5rem; }
+
+/* 4. Layout --------------------------------------------------------------- */
+.frame { width: min(76rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.top-in { display: flex; align-items: center; justify-content: space-between; height: var(--top-h); gap: 1.5rem; }
+.mark { color: var(--ink); font-weight: 600; text-decoration: none; }
+.mark:hover { color: var(--signal); }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a {
+  color: var(--graphite);
+  font: 400 0.875rem/1 var(--mono);
+  text-decoration-color: transparent;
+}
+.top nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+.hero { padding-block: clamp(3rem, 9vh, 6.5rem) clamp(3.5rem, 9vh, 6rem); }
+
+.section {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  gap: 1.75rem;
+}
+.section h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+.section-body { min-width: 0; max-width: 50rem; }
+
+/* 5. Components ------------------------------------------------------------ */
+
+/* hero */
+.status {
+  font: 400 0.9375rem/1.5 var(--mono);
+  color: var(--graphite);
+  margin-bottom: 1.25rem;
+}
+.status .open { color: var(--ink); font-weight: 500; }
+.status .open::before {
+  content: ""; display: inline-block;
+  width: 0.55em; height: 0.55em; margin-right: 0.5em;
+  background: var(--signal); vertical-align: 0.08em;
+}
+h1 {
+  font-size: clamp(2.75rem, 6.4vw + 0.5rem, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.lede { font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem); line-height: 1.6; max-width: 40rem; margin-bottom: 2rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.btn {
+  display: inline-flex; align-items: center;
+  min-height: 2.75rem; padding: 0 1.1rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: transparent; color: var(--ink);
+  font: 500 0.9375rem/1 var(--mono);
+  text-decoration: none;
+  transition: border-color 120ms linear, background-color 120ms linear, color 120ms linear;
+}
+.btn:hover { border-color: var(--ink); color: var(--ink); }
+.btn-primary { background: var(--signal); border-color: var(--signal); color: var(--paper); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* shared metadata styles */
+.date, .org, .stack { font-family: var(--mono); color: var(--graphite); }
+.date { font-size: 0.875rem; white-space: nowrap; }
+.org { font-size: 0.9375rem; }
+.stack { font-size: 0.8125rem; line-height: 1.7; margin-top: 1.25rem; }
+.stack-label { color: var(--ink); font-weight: 500; margin-right: 0.5em; }
+
+.points { margin: 1.25rem 0 0; padding-left: 1.1rem; }
+.points li { margin-bottom: 0.55rem; padding-left: 0.25rem; }
+.points li::marker { color: var(--graphite); }
+
+/* projects */
+.proj { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--rule); }
+.proj-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.proj h3 { font-size: 1.5rem; letter-spacing: -0.01em; }
+.sub { margin-top: 0.6rem; color: var(--graphite); max-width: 42rem; }
+
+.proj-featured { padding-bottom: 3.5rem; margin-bottom: 3.5rem; }
+.proj-featured h3 { font-size: clamp(1.75rem, 2.4vw + 1rem, 2.25rem); letter-spacing: -0.02em; }
+.proj-featured .sub { color: var(--ink); font-size: 1.125rem; }
+
+.results {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem; padding-block: 0.85rem;
+  border-block: 1px solid var(--rule);
+  font: 400 0.875rem/1.5 var(--mono);
+  color: var(--graphite);
+}
+.results-label { color: var(--ink); font-weight: 500; }
+.results b { color: var(--ink); font-weight: 500; }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
+.shots img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+  border: 1px solid var(--rule); border-radius: 3px; background: var(--code-bg);
+}
+
+/* case study expand/collapse */
+.case { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+.case summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 0.6rem;
+  padding-block: 0.85rem;
+  font: 500 0.9375rem/1.4 var(--mono);
+  color: var(--signal);
+}
+.case summary::-webkit-details-marker { display: none; }
+.case summary::before {
+  content: "+"; display: inline-grid; place-items: center;
+  width: 1.25rem; height: 1.25rem;
+  border: 1px solid currentColor; border-radius: 2px;
+  font-size: 0.875rem; line-height: 1;
+}
+.case[open] summary::before { content: "\2212"; }
+.case summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
+.case-body { border-left: 2px solid var(--rule); padding: 0.25rem 0 0.5rem 1.25rem; margin-bottom: 0.5rem; }
+.case-body h4 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
+.case-body h4:first-child { margin-top: 0.25rem; }
+.case-body p { max-width: 42rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .case::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
+  }
+  .case[open]::details-content { block-size: auto; }
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.75rem; font: 500 0.9375rem/1.5 var(--mono); }
+
+/* minor projects: a plain list with rules */
+.minor-h { font-size: 1.125rem; margin-bottom: 0.5rem; }
+.minor { list-style: none; margin: 0; padding: 0; }
+.minor li { border-top: 1px solid var(--rule); padding-block: 1.1rem; display: grid; gap: 0.3rem; }
+.minor li:last-child { border-bottom: 1px solid var(--rule); }
+.minor h4 { font-size: 1.0625rem; }
+.minor .stack { margin-top: 0; }
+
+/* experience */
+.job + .job { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+.job-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.job-head h3 { font-size: 1.25rem; }
+
+/* skills */
+.skills { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.skills dt { font-weight: 600; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+.skills dd { margin: 0.2rem 0 0; padding-bottom: 0.9rem; }
+
+/* contact */
+.contact .section-body p:first-child { max-width: 40rem; }
+.email { margin-top: 1.25rem; }
+.email a {
+  font-size: clamp(1.4rem, 5.2vw, 3rem);
+  font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.email a:hover { color: var(--signal); }
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.75rem 3rem;
+  font: 400 0.875rem/1.5 var(--mono);
+  color: var(--graphite);
+}
+.foot a { color: var(--graphite); }
+.foot a:hover { color: var(--ink); }
+
+/* 6. Diagram ---------------------------------------------------------------
+   Static by default: every step is labelled with a numbered badge that
+   matches the list underneath. When the visitor allows motion, one 8 second
+   loop walks through those steps by changing colours only. Nothing moves. */
+.diagram { margin: 2rem 0 0; }
+.dg { display: block; width: 100%; height: auto; }
+.dg-narrow { display: none; max-width: 26rem; }
+
+.dg .nodes rect { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25; }
+.dg text { fill: var(--ink); font: 500 13px var(--sans); text-anchor: middle; }
+.dg text.mono { font-family: var(--mono); font-size: 12.5px; }
+.dg .lbl { fill: var(--graphite); font: 400 11px var(--mono); text-anchor: start; }
+.dg .lbl.mid { text-anchor: middle; }
+.dg .lbl.end { text-anchor: end; }
+.dg .bracket { fill: none; stroke: var(--graphite); stroke-width: 1; stroke-dasharray: 3 4; }
+.dg .edges path { fill: none; stroke: var(--graphite); stroke-width: 1.25; }
+.dg marker path { fill: var(--graphite); fill: context-stroke; }
+.dg .b { color: var(--graphite); }
+.dg .b circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.25; }
+.dg .b text { fill: currentColor; font: 500 10px var(--mono); }
+
+.diagram figcaption { margin-top: 1.25rem; color: var(--graphite); font-size: 0.9375rem; }
+.steps {
+  list-style: none; counter-reset: step;
+  margin: 1rem 0 0; padding: 0;
+  display: grid; gap: 0.35rem 2rem;
+  font: 400 0.875rem/1.5 var(--mono);
+  color: var(--ink);
+}
+.steps li { counter-increment: step; position: relative; padding-left: 1.9rem; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.125rem;
+  display: grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 0.6875rem; line-height: 1;
+}
+.steps code { font-size: 1em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps li { color: var(--graphite); }
+
+  .dg .n-svc     { animation: k-svc 8s linear infinite; }
+  .dg .n-svc-t   { animation: k-svc-t 8s linear infinite; }
+  .dg .n-alert   { animation: k-alert 8s linear infinite; }
+  .dg .n-alert-t { animation: k-alert-t 8s linear infinite; }
+  .dg .n-agent   { animation: k-agent 8s linear infinite; }
+  .dg .n-issue   { animation: k-issue 8s linear infinite; }
+  .dg .n-approve { animation: k-approve 8s linear infinite; }
+  .dg .e-scrape, .dg .e-alert { animation: k-e-alert 8s linear infinite; }
+  .dg .e-read    { animation: k-e-read 8s linear infinite; }
+  .dg .e-issue   { animation: k-e-issue 8s linear infinite; }
+  .dg .e-approve { animation: k-e-approve 8s linear infinite; }
+  .dg .e-restart { animation: k-e-restart 8s linear infinite; }
+
+  .b1 { animation: k-s1 8s linear infinite; }
+  .b2 { animation: k-s2 8s linear infinite; }
+  .b3 { animation: k-s3 8s linear infinite; }
+  .b4 { animation: k-s4 8s linear infinite; }
+  .b5 { animation: k-s5 8s linear infinite; }
+  .b6 { animation: k-s6 8s linear infinite; }
+}
+
+/* Timeline (percent of 8s):
+   1 fault 10-22 · 2 alert 22-34 · 3 agent reads 34-48
+   4 issue 48-62 · 5 /approve 62-72 · 6 restart and recover 72-94 */
+@keyframes k-svc {
+  0%, 9.5%   { fill: var(--paper); stroke: var(--graphite); }
+  10%, 79.5% { fill: var(--fault-tint); stroke: var(--fault); }
+  80%, 93.5% { fill: var(--signal-tint); stroke: var(--signal); }
+  94%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+}
+@keyframes k-svc-t {
+  0%, 9.5%   { fill: var(--ink); }
+  10%, 79.5% { fill: var(--fault); }
+  80%, 93.5% { fill: var(--signal); }
+  94%, 100%  { fill: var(--ink); }
+}
+@keyframes k-alert {
+  0%, 21.5%  { fill: var(--paper); stroke: var(--graphite); }
+  22%, 79.5% { fill: var(--fault); stroke: var(--fault); }
+  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+}
+@keyframes k-alert-t {
+  0%, 21.5%  { fill: var(--ink); }
+  22%, 79.5% { fill: var(--paper); }
+  80%, 100%  { fill: var(--ink); }
+}
+@keyframes k-agent {
+  0%, 33.5%  { fill: var(--paper); stroke: var(--graphite); }
+  34%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
+  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+}
+@keyframes k-issue {
+  0%, 47.5%  { fill: var(--paper); stroke: var(--graphite); }
+  48%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
+  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+}
+@keyframes k-approve {
+  0%, 61.5%  { fill: var(--paper); stroke: var(--graphite); }
+  62%, 79.5% { fill: var(--signal-tint); stroke: var(--signal); }
+  80%, 100%  { fill: var(--paper); stroke: var(--graphite); }
+}
+@keyframes k-e-alert {
+  0%, 21.5%  { stroke: var(--graphite); stroke-width: 1.25; }
+  22%, 33.5% { stroke: var(--fault); stroke-width: 2; }
+  34%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+}
+@keyframes k-e-read {
+  0%, 33.5%  { stroke: var(--graphite); stroke-width: 1.25; }
+  34%, 47.5% { stroke: var(--signal); stroke-width: 2; }
+  48%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+}
+@keyframes k-e-issue {
+  0%, 47.5%  { stroke: var(--graphite); stroke-width: 1.25; }
+  48%, 61.5% { stroke: var(--signal); stroke-width: 2; }
+  62%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+}
+@keyframes k-e-approve {
+  0%, 61.5%  { stroke: var(--graphite); stroke-width: 1.25; }
+  62%, 71.5% { stroke: var(--signal); stroke-width: 2; }
+  72%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+}
+@keyframes k-e-restart {
+  0%, 71.5%  { stroke: var(--graphite); stroke-width: 1.25; }
+  72%, 93.5% { stroke: var(--signal); stroke-width: 2; }
+  94%, 100%  { stroke: var(--graphite); stroke-width: 1.25; }
+}
+/* step highlight: badge in the diagram and matching line in the list */
+@keyframes k-s1 { 0%, 9.5% { color: var(--graphite); } 10%, 21.5% { color: var(--fault); } 22%, 100% { color: var(--graphite); } }
+@keyframes k-s2 { 0%, 21.5% { color: var(--graphite); } 22%, 33.5% { color: var(--fault); } 34%, 100% { color: var(--graphite); } }
+@keyframes k-s3 { 0%, 33.5% { color: var(--graphite); } 34%, 47.5% { color: var(--signal); } 48%, 100% { color: var(--graphite); } }
+@keyframes k-s4 { 0%, 47.5% { color: var(--graphite); } 48%, 61.5% { color: var(--signal); } 62%, 100% { color: var(--graphite); } }
+@keyframes k-s5 { 0%, 61.5% { color: var(--graphite); } 62%, 71.5% { color: var(--signal); } 72%, 100% { color: var(--graphite); } }
+@keyframes k-s6 { 0%, 71.5% { color: var(--graphite); } 72%, 93.5% { color: var(--signal); } 94%, 100% { color: var(--graphite); } }
+
+/* 7. Breakpoints ------------------------------------------------------------ */
+@media (max-width: 45.99rem) {
+  .dg-wide { display: none; }
+  .dg-narrow { display: block; }
+}
+@media (max-width: 37.5rem) {
+  .mark { display: none; }
+  .status span { display: block; }
+  .status .sep { display: none; }
+  .status { font-size: 0.875rem; }
+  .status .open { padding-left: 1.05em; text-indent: -1.05em; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .btn { justify-content: center; }
+  .top nav { gap: 1.25rem; }
+  .shots { grid-template-columns: 1fr; }
+}
+@media (min-width: 46rem) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .job-head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+  .job-head h3 { grid-column: 1; grid-row: 1; }
+  .job-head .org { grid-column: 1; grid-row: 2; }
+  .job-head .date { grid-column: 2; grid-row: 1; }
+  .skills { grid-template-columns: 9rem minmax(0, 1fr); }
+  .skills dt { padding-block: 0.9rem; }
+  .skills dd { margin: 0; padding-block: 0.9rem; border-top: 1px solid var(--rule); }
+  .minor li { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .minor h4 { grid-column: 1; grid-row: 1; }
+  .minor .stack { grid-column: 1; grid-row: 2; }
+  .minor li > p:not(.stack) { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (min-width: 64rem) {
+  .section { grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; }
+  .section h2 { position: sticky; top: calc(var(--top-h) + 2rem); align-self: start; }
+  .hero { padding-left: calc(12rem + 3rem); }
+}
