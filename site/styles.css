@@ -1,13 +1,10 @@
 /* ------------------------------------------------------------
    Jihan Chowdhury: portfolio
    Type: IBM Plex Sans (text) + IBM Plex Mono (data, labels).
-   Palette (6 colours, each with one job):
-     paper     page background
-     ink       headings and body text
-     graphite  secondary text, lines in the diagram
-     rule      hairlines and borders
-     signal    the one accent: links, primary action, incident state
-     steady    "healthy" only: availability dot, recovered service
+   Palette: four cool neutrals (paper, ink, graphite, rule), one accent
+   (signal, cobalt: links, primary action, what the agent does), and two
+   state colours used only for system state: alert (fault, alert firing)
+   and steady (healthy, recovered, available).
    ------------------------------------------------------------ */
 
 @font-face { font-family: "Plex Sans"; src: url("/fonts/plex-sans-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -17,17 +14,19 @@
 @font-face { font-family: "Plex Mono"; src: url("/fonts/plex-mono-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
-  --paper:    #F5F4EF;
-  --ink:      #1B1D20;
-  --graphite: #565A60;
-  --rule:     #D8D5CC;
-  --signal:   #B0400C;
-  --steady:   #2C6B45;
+  --paper:    #FFFFFF;
+  --ink:      #0E1116;
+  --graphite: #545C68;
+  --rule:     #E1E5EA;
+  --signal:   #0047E0;
+  --alert:    #C8322B;
+  --steady:   #1E7A46;
   --on-signal: #FFFFFF;
 
-  --panel: color-mix(in srgb, var(--ink) 3%, var(--paper));
-  --signal-tint: color-mix(in srgb, var(--signal) 22%, var(--paper));
-  --steady-tint: color-mix(in srgb, var(--steady) 24%, var(--paper));
+  --panel: color-mix(in srgb, #3D5A80 6%, var(--paper));
+  --signal-tint: color-mix(in srgb, var(--signal) 14%, var(--paper));
+  --alert-tint: color-mix(in srgb, var(--alert) 16%, var(--paper));
+  --steady-tint: color-mix(in srgb, var(--steady) 18%, var(--paper));
 
   --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -40,16 +39,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper:    #141618;
-    --ink:      #E7E5DF;
-    --graphite: #A3A6AA;
-    --rule:     #2D3135;
-    --signal:   #F08C4E;
-    --steady:   #6CC08F;
-    --on-signal: #141618;
-    --panel: color-mix(in srgb, var(--ink) 4%, var(--paper));
-    --signal-tint: color-mix(in srgb, var(--signal) 28%, var(--paper));
-    --steady-tint: color-mix(in srgb, var(--steady) 28%, var(--paper));
+    --paper:    #0C0E12;
+    --ink:      #E6E9ED;
+    --graphite: #98A1AD;
+    --rule:     #242931;
+    --signal:   #6E9BFF;
+    --alert:    #FF6B5E;
+    --steady:   #4CC38A;
+    --on-signal: #0C0E12;
+    --panel: color-mix(in srgb, #8FB0FF 5%, var(--paper));
+    --signal-tint: color-mix(in srgb, var(--signal) 22%, var(--paper));
+    --alert-tint: color-mix(in srgb, var(--alert) 22%, var(--paper));
+    --steady-tint: color-mix(in srgb, var(--steady) 22%, var(--paper));
   }
 }
 
@@ -129,9 +130,9 @@ code {
   font-weight: 500; font-size: .9375rem; text-decoration: none;
   transition: background-color .12s linear, border-color .12s linear, color .12s linear;
 }
-.btn:hover { border-color: var(--ink); background: var(--panel); }
+.btn:hover { border-color: var(--signal); color: var(--signal); background: var(--signal-tint); }
 .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
-.btn.primary:hover { background: color-mix(in srgb, var(--signal) 82%, var(--ink)); border-color: color-mix(in srgb, var(--signal) 82%, var(--ink)); }
+.btn.primary:hover { background: color-mix(in srgb, var(--signal) 80%, #000); border-color: color-mix(in srgb, var(--signal) 80%, #000); }
 .btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 @media (max-width: 559px) {
   .cta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -141,7 +142,7 @@ code {
 }
 
 @media (min-width: 1100px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 430px); column-gap: 48px; align-items: center; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 468px); column-gap: 44px; align-items: center; }
   .hero h1 { font-size: clamp(3.25rem, 1rem + 3.4vw, 4.75rem); }
 }
 .now { margin-top: 28px; max-width: 60ch; font-size: .9375rem; color: var(--ink); display: flex; gap: 12px; align-items: baseline; }
@@ -329,6 +330,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 .dg .badge { opacity: 0; }
 .dg .badge rect { fill: var(--signal); }
 .dg .badge.ok rect { fill: var(--steady); }
+.dg .b-fault rect, .dg .b-alert rect { fill: var(--alert); }
 .dg .badge text { fill: var(--on-signal); font-size: 11px; font-weight: 500; }
 .dg .pin circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .dg .pin text { font-size: 11px; font-weight: 500; }
@@ -371,7 +373,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 /* Generated windows: see keyframes below. Static (steps labelled) when reduced motion is requested. */
 @keyframes k-svc {
   0%, 10% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
-  11%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2.5 }
+  11%, 69% { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2.5 }
   70%, 89% { fill: var(--steady-tint); stroke: var(--steady); stroke-width: 2.5 }
   90%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
 }
@@ -387,7 +389,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 }
 @keyframes k-obs {
   0%, 22% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
-  23%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2.5 }
+  23%, 69% { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2.5 }
   70%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
 }
 @keyframes k-balert {
