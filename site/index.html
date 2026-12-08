@@ -5,125 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jihan Chowdhury | Software Engineer</title>
 <meta name="description" content="Computer Engineering student at Toronto Metropolitan University. AI intern at Hitachi. Looking for Winter and Summer 2027 software engineering internships.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101517" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/">
+<meta property="og:site_name" content="Jihan Chowdhury">
 <meta property="og:title" content="Jihan Chowdhury | Software Engineer">
 <meta property="og:description" content="AI intern at Hitachi. Builds LLM pipelines and backend systems. Looking for Winter and Summer 2027 SWE internships.">
-<meta property="og:image" content="/og.png">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jihan Chowdhury, Software Engineer. Hitachi · Toronto Metropolitan University.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg">
+<meta name="twitter:title" content="Jihan Chowdhury | Software Engineer">
+<meta name="twitter:description" content="AI intern at Hitachi. Builds LLM pipelines and backend systems. Looking for Winter and Summer 2027 SWE internships.">
+<meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <div class="wrap top-in">
-    <a class="mark" href="#">Jihan Chowdhury</a>
-    <nav>
-      <a href="#experience">Experience</a>
+  <div class="frame top-in">
+    <a class="mark" href="#top">Jihan Chowdhury</a>
+    <nav aria-label="Sections">
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-<section class="hero wrap">
-  <p class="eyebrow">Toronto, Canada · Open to Winter and Summer 2027 internships</p>
-  <h1>Jihan Chowdhury</h1>
+<section class="hero frame" id="top" aria-labelledby="name">
+  <p class="status"><span>Toronto, Canada</span> <span class="sep" aria-hidden="true">·</span> <span class="open">Open to Winter and Summer 2027 internships</span></p>
+  <h1 id="name">Jihan Chowdhury</h1>
   <p class="lede">
     Computer Engineering student at Toronto Metropolitan University, graduating April 2028.
     I'm an AI intern at <b>Hitachi</b>, where I'm the only engineer building LLM pipelines for the procurement and supply chain team.
     Outside work I build backend systems and test them hard.
   </p>
-  <div class="cta">
-    <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  <div class="actions">
+    <a class="btn btn-primary" href="/Jihan_Chowdhury_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     <a class="btn" href="mailto:jihanchowdhury334@gmail.com">Email</a>
     <a class="btn" href="https://github.com/JihanChowdhury334" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/jihanchowdhury334/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="wrap section">
-  <h2>Experience</h2>
-
-  <article class="job">
-    <div class="job-head">
-      <div>
-        <h3>AI Intern, Software Engineering &amp; Automation</h3>
-        <p class="org">Hitachi · Toronto, ON · Full-time</p>
-      </div>
-      <span class="date">Feb 2026 – Present</span>
-    </div>
-    <ul>
-      <li>Owned 5+ production automation tools for the procurement and supply chain team as the sole engineer, from gathering requirements to deployment and support.</li>
-      <li>Saved an estimated <b>20–30 hours a month</b> of manual invoice coding with an LLM pipeline that reads emailed invoices, queries SAP read-only, and only picks projects from a fixed list.</li>
-      <li>Doubled extraction throughput from <b>83 to 161 files an hour</b> on a benchmark by moving to a 6-worker thread pool with per-thread state and tiered retries.</li>
-      <li>Cut scanned-document editing from hours to minutes per batch with an editor where the LLM only picks OCR word IDs and plain code does every pixel edit.</li>
-      <li>Filled missing fields in <b>49% of 14,653 records</b> with blanks-only fallbacks behind the main LLM parse.</li>
-    </ul>
-    <p class="stack">Python · Azure OpenAI · SAP GUI Scripting · EasyOCR · PyMuPDF</p>
-  </article>
-
-  <article class="job">
-    <div class="job-head">
-      <div>
-        <h3>Software Engineer (Contract)</h3>
-        <p class="org">Cox's Driving School · Toronto, ON</p>
-      </div>
-      <span class="date">Oct 2026 – Nov 2026</span>
-    </div>
-    <ul>
-      <li>Built a G1 exam prep platform with a 40-question mock exam graded like the real test, spaced-repetition review, and <b>150+ automated tests</b>.</li>
-      <li>Graded exams on the server so answer keys never reach the browser, and locked down 3 user roles with row-level security on every table.</li>
-    </ul>
-    <p class="stack">Next.js · TypeScript · PostgreSQL</p>
-  </article>
-</section>
-
 <!-- PROJECTS -->
-<section id="projects" class="wrap section">
-  <h2>Projects</h2>
+<section id="projects" class="section frame" aria-labelledby="projects-h">
+  <h2 id="projects-h">Projects</h2>
+  <div class="section-body">
 
-  <!-- SRE AGENT -->
-  <article class="proj featured">
-    <div class="proj-head">
-      <h3>AI SRE Agent</h3>
-      <span class="date">Dec 2026 – Present</span>
-    </div>
+  <!-- SRE AGENT (featured) -->
+  <article class="proj proj-featured" aria-labelledby="sre-h">
+    <header class="proj-head">
+      <h3 id="sre-h">AI SRE Agent</h3>
+      <p class="date">Dec 2026 – Present</p>
+    </header>
     <p class="sub">An on-call agent that figures out what broke in a microservice system and fixes it once a human says yes.</p>
 
+    <p class="results"><span class="results-label">Results</span>
+      <span class="result"><b>89% vs 78%</b> on 37 held-out incidents (rule-based baseline vs LLMs)</span>
+      <span class="result"><b>54 of 58</b> faults caught</span>
+      <span class="result"><b>62 tests</b> in CI</span>
+    </p>
+
     <figure class="diagram">
-      <svg viewBox="0 0 720 230" role="img" aria-label="Architecture: k6 load hits the users, orders and payments services backed by Postgres. Prometheus scrapes metrics. The agent reads metrics, logs and deploys, opens a GitHub Issue, and restarts the service in Docker after a human approves.">
-        <g class="box">
-          <rect x="10" y="20" width="110" height="44" rx="6"/><text x="65" y="47">k6 load</text>
-          <rect x="170" y="20" width="230" height="44" rx="6"/><text x="285" y="47">users · orders · payments</text>
-          <rect x="450" y="20" width="110" height="44" rx="6"/><text x="505" y="47">Postgres</text>
-          <rect x="170" y="110" width="230" height="44" rx="6"/><text x="285" y="137">Prometheus + logs + deploys</text>
-          <rect x="450" y="110" width="110" height="44" rx="6" class="hl"/><text x="505" y="137">Agent</text>
-          <rect x="600" y="110" width="110" height="44" rx="6"/><text x="655" y="137">GitHub Issue</text>
-          <rect x="450" y="180" width="260" height="40" rx="6"/><text x="580" y="205">human /approve → restart container</text>
+      <!-- Wide layout: tablets and desktop -->
+      <svg class="dg dg-wide" viewBox="0 0 740 310" role="img" aria-labelledby="dg-title-w dg-desc">
+        <title id="dg-title-w">AI SRE Agent architecture</title>
+        <defs>
+          <marker id="ah-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <g class="edges" marker-end="url(#ah-w)">
+          <path class="e" d="M120 58 H153"/>
+          <path class="e" d="M522 58 H587"/>
+          <path class="e e-scrape" d="M281 94 V135"/>
+          <path class="e e-alert" d="M392 162 H407"/>
+          <path class="e e-read" d="M230 236 V189"/>
+          <path class="e e-issue" d="M290 258 H325"/>
+          <path class="e e-approve" d="M470 258 H505"/>
+          <path class="e e-restart" d="M570 236 V120 H458 V85"/>
         </g>
-        <g class="arr">
-          <path d="M120 42 H168"/><path d="M400 42 H448"/><path d="M285 64 V108"/>
-          <path d="M400 132 H448"/><path d="M560 132 H598"/><path d="M655 154 V178"/>
+        <rect class="bracket" x="158" y="22" width="364" height="72" rx="8"/>
+        <text class="lbl" x="166" y="14">services</text>
+        <g class="nodes">
+          <rect x="16" y="36" width="104" height="44" rx="4"/><text x="68" y="63">k6 load</text>
+          <rect x="170" y="36" width="104" height="44" rx="4"/><text x="222" y="63">users</text>
+          <rect x="288" y="36" width="104" height="44" rx="4"/><text x="340" y="63">orders</text>
+          <rect class="n-svc" x="406" y="36" width="104" height="44" rx="4"/><text class="n-svc-t" x="458" y="63">payments</text>
+          <rect x="592" y="36" width="120" height="44" rx="4"/><text x="652" y="63">Postgres</text>
+          <rect class="n-prom" x="170" y="140" width="222" height="44" rx="4"/><text x="281" y="167">Prometheus · logs · deploys</text>
+          <rect class="n-alert" x="412" y="148" width="92" height="28" rx="14"/><text class="n-alert-t mono" x="458" y="166">alert</text>
+          <rect class="n-agent" x="170" y="236" width="120" height="44" rx="4"/><text class="n-agent-t" x="230" y="263">Agent</text>
+          <rect class="n-issue" x="330" y="236" width="140" height="44" rx="4"/><text x="400" y="263">GitHub Issue</text>
+          <rect class="n-approve" x="510" y="236" width="120" height="44" rx="4"/><text class="mono" x="570" y="263">/approve</text>
+        </g>
+        <text class="lbl" x="238" y="216">reads</text>
+        <text class="lbl" x="580" y="196">restart container</text>
+        <g class="badges">
+          <g class="b b1"><circle cx="406" cy="36" r="9"/><text x="406" y="39.5">1</text></g>
+          <g class="b b2"><circle cx="412" cy="148" r="9"/><text x="412" y="151.5">2</text></g>
+          <g class="b b3"><circle cx="170" cy="236" r="9"/><text x="170" y="239.5">3</text></g>
+          <g class="b b4"><circle cx="330" cy="236" r="9"/><text x="330" y="239.5">4</text></g>
+          <g class="b b5"><circle cx="510" cy="236" r="9"/><text x="510" y="239.5">5</text></g>
+          <g class="b b6"><circle cx="570" cy="120" r="9"/><text x="570" y="123.5">6</text></g>
         </g>
       </svg>
-      <figcaption>Faults are injected into the services under load. The agent only sees what an on-call engineer would see.</figcaption>
+
+      <!-- Narrow layout: phones -->
+      <svg class="dg dg-narrow" viewBox="0 0 368 460" role="img" aria-labelledby="dg-title-n dg-desc">
+        <title id="dg-title-n">AI SRE Agent architecture</title>
+        <defs>
+          <marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <g class="edges" marker-end="url(#ah-n)">
+          <path class="e" d="M76 56 V75"/>
+          <path class="e" d="M284 80 V61"/>
+          <path class="e e-scrape" d="M122 148 V191"/>
+          <path class="e e-alert" d="M228 218 H243"/>
+          <path class="e e-read" d="M76 292 V245"/>
+          <path class="e e-issue" d="M136 314 H195"/>
+          <path class="e e-approve" d="M272 336 V383"/>
+          <path class="e e-restart" d="M344 410 H352 V170 H290 V141"/>
+        </g>
+        <rect class="bracket" x="8" y="80" width="344" height="68" rx="8"/>
+        <text class="lbl mid" x="180" y="72">services</text>
+        <g class="nodes">
+          <rect x="16" y="16" width="120" height="40" rx="4"/><text x="76" y="41">k6 load</text>
+          <rect x="224" y="16" width="120" height="40" rx="4"/><text x="284" y="41">Postgres</text>
+          <rect x="20" y="92" width="100" height="44" rx="4"/><text x="70" y="119">users</text>
+          <rect x="130" y="92" width="100" height="44" rx="4"/><text x="180" y="119">orders</text>
+          <rect class="n-svc" x="240" y="92" width="100" height="44" rx="4"/><text class="n-svc-t" x="290" y="119">payments</text>
+          <rect class="n-prom" x="16" y="196" width="212" height="44" rx="4"/><text x="122" y="223">Prometheus · logs · deploys</text>
+          <rect class="n-alert" x="248" y="204" width="80" height="28" rx="14"/><text class="n-alert-t mono" x="288" y="222">alert</text>
+          <rect class="n-agent" x="16" y="292" width="120" height="44" rx="4"/><text class="n-agent-t" x="76" y="319">Agent</text>
+          <rect class="n-issue" x="200" y="292" width="144" height="44" rx="4"/><text x="272" y="319">GitHub Issue</text>
+          <rect class="n-approve" x="200" y="388" width="144" height="44" rx="4"/><text class="mono" x="272" y="415">/approve</text>
+        </g>
+        <text class="lbl" x="84" y="272">reads</text>
+        <text class="lbl end" x="344" y="452">restart container</text>
+        <g class="badges">
+          <g class="b b1"><circle cx="240" cy="92" r="9"/><text x="240" y="95.5">1</text></g>
+          <g class="b b2"><circle cx="248" cy="204" r="9"/><text x="248" y="207.5">2</text></g>
+          <g class="b b3"><circle cx="16" cy="292" r="9"/><text x="16" y="295.5">3</text></g>
+          <g class="b b4"><circle cx="200" cy="292" r="9"/><text x="200" y="295.5">4</text></g>
+          <g class="b b5"><circle cx="200" cy="388" r="9"/><text x="200" y="391.5">5</text></g>
+          <g class="b b6"><circle cx="352" cy="170" r="9"/><text x="352" y="173.5">6</text></g>
+        </g>
+      </svg>
+
+      <figcaption>
+        <p id="dg-desc">Faults are injected into the services under load. The agent only sees what an on-call engineer would see.</p>
+        <ol class="steps">
+          <li class="b1">A fault is injected into a service.</li>
+          <li class="b2">A Prometheus alert fires.</li>
+          <li class="b3">The agent reads metrics, logs and deploys.</li>
+          <li class="b4">It opens a GitHub Issue with its diagnosis.</li>
+          <li class="b5">Someone with write access comments <code>/approve</code>.</li>
+          <li class="b6">The agent restarts the container and the service recovers.</li>
+        </ol>
+      </figcaption>
     </figure>
 
-    <ul>
+    <ul class="points">
       <li>A rule-based baseline beat 3 LLMs (30B to 550B parameters) on <b>37 held-out incidents, 89% vs. 78%</b>, scored by a 75-scenario fault-injection harness.</li>
       <li>7 Prometheus alert rules caught <b>54 of 58</b> injected faults with a median of 20 seconds and zero false alarms on healthy runs.</li>
       <li>CI runs 62 tests and 3 live-stack eval gates on every push across 5 jobs, including a Java port of the orders service tested against the same suite.</li>
     </ul>
-    <p class="stack">Python · FastAPI · Java · Spring Boot · PostgreSQL · Docker · Prometheus · Grafana · k6 · GitHub Actions · LLMs</p>
+    <p class="stack"><span class="stack-label">Stack</span> Python · FastAPI · Java · Spring Boot · PostgreSQL · Docker · Prometheus · Grafana · k6 · GitHub Actions · LLMs</p>
 
-    <details>
+    <details class="case">
       <summary>How I built it</summary>
-      <div class="body">
+      <div class="case-body">
         <h4>The problem</h4>
         <p>When something breaks in production, the on-call engineer has to work out the cause from metrics, logs and recent deploys. AI tools now promise to do this for you. I wanted to measure how well an LLM agent actually does it, with numbers I could defend.</p>
         <h4>What I built</h4>
@@ -134,59 +201,59 @@
         <p>Training a classifier on thousands of generated incidents, so the cheap model answers the easy cases and the LLM only handles the ones it isn't sure about.</p>
       </div>
     </details>
-    <div class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent" target="_blank" rel="noopener">Source code →</a></div>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent" target="_blank" rel="noopener">Source code</a></p>
   </article>
 
   <!-- LEAGUE -->
-  <article class="proj">
-    <div class="proj-head">
-      <h3>League Insights AI</h3>
-      <span class="date">Nov 2025 – Jan 2026</span>
-    </div>
+  <article class="proj" aria-labelledby="league-h">
+    <header class="proj-head">
+      <h3 id="league-h">League Insights AI</h3>
+      <p class="date">Nov 2025 – Jan 2026</p>
+    </header>
     <p class="sub">Reads a year of League of Legends matches and writes a report on how you actually play. Built at a hackathon with a team of 3, which I led.</p>
     <div class="shots">
-      <img src="/images/project-1.jpeg" alt="Stats dashboard across 808 games" loading="lazy">
-      <img src="/images/project-3.jpeg" alt="Generated season recap" loading="lazy">
+      <img src="/images/project-1.jpeg" alt="Stats dashboard across 808 games" width="806" height="471" loading="lazy" decoding="async">
+      <img src="/images/project-3.jpeg" alt="Generated season recap" width="695" height="573" loading="lazy" decoding="async">
     </div>
-    <ul>
+    <ul class="points">
       <li>Pulled <b>1,000+ match records per player</b> for 200+ users a month from a rate-limited API with an async Flask backend, bounded concurrency and exponential backoff.</li>
       <li>Owned the backend and the Amazon Bedrock LLM reports that summarize each player's games.</li>
     </ul>
-    <p class="stack">Python · Flask · PostgreSQL · AWS Bedrock · Next.js · React · TypeScript</p>
-    <details>
+    <p class="stack"><span class="stack-label">Stack</span> Python · Flask · PostgreSQL · AWS Bedrock · Next.js · React · TypeScript</p>
+    <details class="case">
       <summary>How I built it</summary>
-      <div class="body">
+      <div class="case-body">
         <h4>The problem</h4>
         <p>Match trackers show you a scoreboard. They tell you what happened, not whether you were the reason you lost. We wanted something that reads a full year of games and gives a straight answer.</p>
         <h4>The hard part</h4>
         <p>Riot's API is rate-limited, and a year of history is about a thousand matches, each needing its own timeline call. Fetching them one by one took far too long. I moved the fetch layer to aiohttp so requests run concurrently inside the rate limit, with backoff on 429s. Partial fetches were also writing half-filled rows that skewed every aggregate, so I added integrity checks and batched the database writes.</p>
       </div>
     </details>
-    <div class="links">
-      <a href="https://league-insights-ai.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
-      <a href="https://github.com/JihanChowdhury334/League-Insights-AI" target="_blank" rel="noopener">Source code →</a>
-    </div>
+    <p class="links">
+      <a href="https://league-insights-ai.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+      <a href="https://github.com/JihanChowdhury334/League-Insights-AI" target="_blank" rel="noopener">Source code</a>
+    </p>
   </article>
 
   <!-- LIBRARY -->
-  <article class="proj">
-    <div class="proj-head">
-      <h3>Library Platform</h3>
-      <span class="date">Oct 2025 – Nov 2025</span>
-    </div>
+  <article class="proj" aria-labelledby="library-h">
+    <header class="proj-head">
+      <h3 id="library-h">Library Platform</h3>
+      <p class="date">Oct 2025 – Nov 2025</p>
+    </header>
     <p class="sub">A book borrowing system for students and admins, built to stay correct when many people click at once.</p>
     <div class="shots">
-      <img src="/images/project-4.jpeg" alt="Collection page with live availability" loading="lazy">
-      <img src="/images/project-5.jpeg" alt="Book detail page with borrow actions" loading="lazy">
+      <img src="/images/project-4.jpeg" alt="Collection page with live availability" width="1484" height="850" loading="lazy" decoding="async">
+      <img src="/images/project-5.jpeg" alt="Book detail page with borrow actions" width="1199" height="535" loading="lazy" decoding="async">
     </div>
-    <ul>
+    <ul class="points">
       <li>Prevented double-booking under concurrent load with one conditional <code>UPDATE</code> and a partial unique index. A test firing 20 simultaneous requests for one copy creates exactly one loan.</li>
       <li>Closed 3 authorization gaps found in a route audit, including an endpoint that leaked other users' names and emails.</li>
     </ul>
-    <p class="stack">Next.js · TypeScript · PostgreSQL · Drizzle ORM · NextAuth</p>
-    <details>
+    <p class="stack"><span class="stack-label">Stack</span> Next.js · TypeScript · PostgreSQL · Drizzle ORM · NextAuth</p>
+    <details class="case">
       <summary>How I built it</summary>
-      <div class="body">
+      <div class="case-body">
         <h4>The problem</h4>
         <p>Two students clicking "borrow" on the last copy at the same moment must not both get it. Checking availability in code and then writing is a race: both requests can pass the check before either one writes.</p>
         <h4>The fix</h4>
@@ -195,66 +262,109 @@
         <p>I went through every route checking who could call it. Three were missing ownership or role checks, and one returned other users' personal details. Each now checks the session and returns 401 or 403 as appropriate.</p>
       </div>
     </details>
-    <div class="links">
-      <a href="https://nextjs-university-library-ten.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
-      <a href="https://github.com/JihanChowdhury334/nextjs-libary-platform" target="_blank" rel="noopener">Source code →</a>
-    </div>
+    <p class="links">
+      <a href="https://nextjs-university-library-ten.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+      <a href="https://github.com/JihanChowdhury334/nextjs-libary-platform" target="_blank" rel="noopener">Source code</a>
+    </p>
   </article>
 
   <h3 class="minor-h">Hardware and systems</h3>
-  <div class="minor">
-    <a class="card" href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch" target="_blank" rel="noopener">
-      <h4>8-bit CPU datapath</h4>
+  <ul class="minor">
+    <li>
+      <h4><a href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch" target="_blank" rel="noopener">8-bit CPU datapath</a></h4>
       <p>Registers, ALU and control FSM in VHDL on an FPGA, debugged cycle by cycle against simulation waveforms.</p>
-      <span>VHDL · Quartus · FPGA</span>
-    </a>
-    <a class="card" href="https://github.com/JihanChowdhury334/eebot-maze-navigator" target="_blank" rel="noopener">
+      <p class="stack">VHDL · Quartus · FPGA</p>
+    </li>
+    <li>
+      <!-- Repo link removed: github.com/JihanChowdhury334/eebot-maze-navigator returns 404. Restore the <a> once the repo is public again. -->
       <h4>Maze robot</h4>
       <p>A line-following robot driven by a state machine written in assembly, with debounced sensor reads. Built with a partner.</p>
-      <span>Assembly · Embedded</span>
-    </a>
-    <a class="card" href="https://github.com/JihanChowdhury334/E-Commerce-DBMS" target="_blank" rel="noopener">
-      <h4>E-commerce database</h4>
+      <p class="stack">Assembly · Embedded</p>
+    </li>
+    <li>
+      <h4><a href="https://github.com/JihanChowdhury334/E-Commerce-DBMS" target="_blank" rel="noopener">E-commerce database</a></h4>
       <p>An 11-table Oracle schema in 3NF with a PHP front end and shell scripts that rebuild it from scratch.</p>
-      <span>Oracle SQL · PHP · Bash</span>
-    </a>
+      <p class="stack">Oracle SQL · PHP · Bash</p>
+    </li>
+  </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section frame" aria-labelledby="experience-h">
+  <h2 id="experience-h">Experience</h2>
+  <div class="section-body">
+
+  <article class="job" aria-labelledby="hitachi-h">
+    <header class="job-head">
+      <h3 id="hitachi-h">AI Intern, Software Engineering &amp; Automation</h3>
+      <p class="org">Hitachi · Toronto, ON · Full-time</p>
+      <p class="date">Feb 2026 – Present</p>
+    </header>
+    <ul class="points">
+      <li>Owned 5+ production automation tools for the procurement and supply chain team as the sole engineer, from gathering requirements to deployment and support.</li>
+      <li>Saved an estimated <b>20–30 hours a month</b> of manual invoice coding with an LLM pipeline that reads emailed invoices, queries SAP read-only, and only picks projects from a fixed list.</li>
+      <li>Doubled extraction throughput from <b>83 to 161 files an hour</b> on a benchmark by moving to a 6-worker thread pool with per-thread state and tiered retries.</li>
+      <li>Cut scanned-document editing from hours to minutes per batch with an editor where the LLM only picks OCR word IDs and plain code does every pixel edit.</li>
+      <li>Filled missing fields in <b>49% of 14,653 records</b> with blanks-only fallbacks behind the main LLM parse.</li>
+    </ul>
+    <p class="stack"><span class="stack-label">Stack</span> Python · Azure OpenAI · SAP GUI Scripting · EasyOCR · PyMuPDF</p>
+  </article>
+
+  <article class="job" aria-labelledby="cox-h">
+    <header class="job-head">
+      <h3 id="cox-h">Software Engineer (Contract)</h3>
+      <p class="org">Cox's Driving School · Toronto, ON</p>
+      <p class="date">Oct 2026 – Nov 2026</p>
+    </header>
+    <ul class="points">
+      <li>Built a G1 exam prep platform with a 40-question mock exam graded like the real test, spaced-repetition review, and <b>150+ automated tests</b>.</li>
+      <li>Graded exams on the server so answer keys never reach the browser, and locked down 3 user roles with row-level security on every table.</li>
+    </ul>
+    <p class="stack"><span class="stack-label">Stack</span> Next.js · TypeScript · PostgreSQL</p>
+  </article>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="wrap section">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages</dt><dd>Python, Java, C++, C, TypeScript, JavaScript, SQL, Bash</dd>
-    <dt>Frameworks</dt><dd>FastAPI, Spring Boot, React, Next.js, Node.js, Flask, Pandas, pytest, JUnit</dd>
-    <dt>Databases</dt><dd>PostgreSQL, Oracle SQL, SQLite, MongoDB</dd>
-    <dt>Tools</dt><dd>Docker, GitHub Actions, Prometheus, Grafana, Git, Linux, AWS, Azure OpenAI, LLMs</dd>
-  </dl>
-</section>
-
-<!-- EDUCATION -->
-<section class="wrap section">
-  <h2>Education</h2>
-  <div class="job-head">
-    <div>
-      <h3>B.Eng. Computer Engineering (Software)</h3>
-      <p class="org">Toronto Metropolitan University · GPA 3.77 / 4.33 · Dean's List (2023–24, Fall 2024, Fall 2025)</p>
-    </div>
-    <span class="date">Sep 2023 – Apr 2028</span>
+<section id="skills" class="section frame" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills</h2>
+  <div class="section-body">
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, Java, C++, C, TypeScript, JavaScript, SQL, Bash</dd>
+      <dt>Frameworks</dt><dd>FastAPI, Spring Boot, React, Next.js, Node.js, Flask, Pandas, pytest, JUnit</dd>
+      <dt>Databases</dt><dd>PostgreSQL, Oracle SQL, SQLite, MongoDB</dd>
+      <dt>Tools</dt><dd>Docker, GitHub Actions, Prometheus, Grafana, Git, Linux, AWS, Azure OpenAI, LLMs</dd>
+    </dl>
   </div>
 </section>
 
-<section id="contact" class="wrap section contact">
-  <h2>Contact</h2>
-  <p>I'm looking for Winter and Summer 2027 software engineering internships. Email is the fastest way to reach me.</p>
-  <p class="big"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+<!-- EDUCATION -->
+<section id="education" class="section frame" aria-labelledby="education-h">
+  <h2 id="education-h">Education</h2>
+  <div class="section-body">
+    <div class="job-head">
+      <h3>B.Eng. Computer Engineering (Software)</h3>
+      <p class="org">Toronto Metropolitan University · GPA 3.77 / 4.33 · Dean's List (2023–24, Fall 2024, Fall 2025)</p>
+      <p class="date">Sep 2023 – Apr 2028</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section frame contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <div class="section-body">
+    <p>I'm looking for Winter and Summer 2027 software engineering internships. Email is the fastest way to reach me.</p>
+    <p class="email"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+  </div>
 </section>
 
 </main>
 
-<footer class="wrap foot">
+<footer class="foot frame">
   <span>Jihan Chowdhury · Toronto</span>
-  <span><a href="https://github.com/JihanChowdhury334">GitHub</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> · <a href="/Jihan_Chowdhury_Resume.pdf">Resume</a></span>
+  <span><a href="https://github.com/JihanChowdhury334" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/Jihan_Chowdhury_Resume.pdf" target="_blank" rel="noopener">Resume</a></span>
 </footer>
 
 </body>
