@@ -47,6 +47,7 @@
 <main id="main">
 
 <section class="hero wrap" id="top">
+  <div class="hero-main">
   <p class="status"><span class="dot" aria-hidden="true"></span>Toronto, Canada · Open to Winter and Summer 2027 internships</p>
   <h1>Jihan Chowdhury</h1>
   <p class="lede">
@@ -60,6 +61,22 @@
     <a class="btn" href="https://github.com/JihanChowdhury334" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/jihanchowdhury334/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
+  <p class="now"><span class="now-l">Now</span> Adding an ML layer to the SRE agent that decides when an LLM is actually needed.</p>
+  </div>
+
+  <aside class="term" aria-label="Excerpt from a real AI SRE Agent incident, GitHub issue #6">
+    <p class="term-bar"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/issues/6" target="_blank" rel="noopener">ai-sre-agent / issue #6</a><span>closed</span></p>
+<pre><b>[incident] payments: db_connection_leak - payments: 5xx error rate above 5%</b>
+
+<b>Root cause:</b> payments / db_connection_leak (confidence 0.6)
+<b>restart payments</b>: pool 5/5 in use, timeouts
+<span class="dim">agent baseline, 10 tool calls, incident a415cb49</span>
+
+<span class="dim">+63s </span> ticket opened  #6
+<span class="dim">+104s</span> fix approved   @JihanChowdhury334
+<span class="dim">+111s</span> fix applied    restart payments: ok
+<span class="dim">+113s</span> <span class="ok">resolved</span></pre>
+  </aside>
 </section>
 
 <!-- PROJECTS -->
@@ -217,8 +234,14 @@
     </div>
     <p class="sub">Reads a year of League of Legends matches and writes a report on how you actually play. Built at a hackathon with a team of 3, which I led.</p>
     <div class="shots">
-      <img src="/images/project-1.webp" width="800" height="467" style="flex:1.713" alt="Stats dashboard across 808 games" loading="lazy" decoding="async">
-      <img src="/images/project-3.webp" width="695" height="573" style="flex:1.213" alt="Generated season recap" loading="lazy" decoding="async">
+      <figure class="shot">
+        <a class="zoom" href="/images/project-1.webp"><img src="/images/project-1.webp" width="806" height="471" alt="Stats dashboard across 808 games" loading="lazy" decoding="async"></a>
+        <figcaption>Stats dashboard across 808 games</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="zoom" href="/images/project-3.webp"><img src="/images/project-3.webp" width="695" height="573" alt="Generated season recap" loading="lazy" decoding="async"></a>
+        <figcaption>Generated season recap</figcaption>
+      </figure>
     </div>
     <ul class="bullets">
       <li>Pulled <b>1,000+ match records per player</b> for 200+ users a month from a rate-limited API with an async Flask backend, bounded concurrency and exponential backoff.</li>
@@ -248,8 +271,14 @@
     </div>
     <p class="sub">A book borrowing system for students and admins, built to stay correct when many people click at once.</p>
     <div class="shots">
-      <img src="/images/project-4.webp" width="800" height="458" style="flex:1.747" alt="Collection page with live availability" loading="lazy" decoding="async">
-      <img src="/images/project-5.webp" width="800" height="357" style="flex:2.241" alt="Book detail page with borrow actions" loading="lazy" decoding="async">
+      <figure class="shot">
+        <a class="zoom" href="/images/project-4.webp"><img src="/images/project-4.webp" width="1484" height="850" alt="Collection page with live availability" loading="lazy" decoding="async"></a>
+        <figcaption>Collection page with live availability</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="zoom" href="/images/project-5.webp"><img src="/images/project-5.webp" width="1199" height="535" alt="Book detail page with borrow actions" loading="lazy" decoding="async"></a>
+        <figcaption>Book detail page with borrow actions</figcaption>
+      </figure>
     </div>
     <ul class="bullets">
       <li>Prevented double-booking under concurrent load with one conditional <code>UPDATE</code> and a partial unique index. A test firing 20 simultaneous requests for one copy creates exactly one loan.</li>
@@ -280,6 +309,75 @@
         <a href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch" target="_blank" rel="noopener">8-bit CPU datapath</a>
         <p>Registers, ALU and control FSM in VHDL on an FPGA, debugged cycle by cycle against simulation waveforms.</p>
         <span class="stack">VHDL · Quartus · FPGA</span>
+        <figure class="schematic">
+          <a class="zoom" href="#cpu-schematic" data-clone>
+          <svg class="cpu" id="cpu-schematic" viewBox="0 0 960 390" role="img" aria-labelledby="cpu-t">
+          <title id="cpu-t">Top-level schematic of the 8-bit CPU datapath: registers A and B feed the ALU, an FSM drives a 3-to-8 decoder that selects the ALU opcode, and three seven-segment decoders show the two results and the student ID.</title>
+          <g class="blk"><rect x="110" y="26" width="140" height="88" rx="3"/><text class="bt" x="180" y="20">register A</text>
+            <text class="pl" x="118" y="59">A[7..0]</text><text class="pl" x="118" y="79">res</text><text class="pl" x="118" y="99">clk</text><text class="pr" x="242" y="59">Q[7..0]</text></g>
+          <g class="blk"><rect x="110" y="140" width="140" height="84" rx="3"/><text class="bt" x="180" y="134">register B</text>
+            <text class="pl" x="118" y="169">A[7..0]</text><text class="pl" x="118" y="189">res</text><text class="pl" x="118" y="209">clk</text><text class="pr" x="242" y="169">Q[7..0]</text></g>
+          <g class="blk"><rect x="110" y="262" width="140" height="80" rx="3"/><text class="bt" x="180" y="256">FSM</text>
+            <text class="pl" x="118" y="284">clk</text><text class="pl" x="118" y="304">data_in</text><text class="pl" x="118" y="324">reset</text>
+            <text class="pr" x="242" y="284">state[2..0]</text><text class="pr" x="242" y="319">id[3..0]</text></g>
+          <g class="blk"><rect x="320" y="262" width="140" height="64" rx="3"/><text class="bt" x="390" y="256">decoder 3:8</text>
+            <text class="pl" x="328" y="294">w[2..0]</text><text class="pl" x="328" y="314">En</text><text class="pr" x="452" y="294">y[0..7]</text></g>
+          <g class="blk alu"><rect x="490" y="26" width="190" height="198" rx="3"/><text class="bt" x="585" y="20">ALU</text>
+            <text class="pl" x="498" y="59">Reg1[7..0]</text><text class="pl" x="498" y="104">clk</text><text class="pl" x="498" y="169">Reg2[7..0]</text><text class="pl" x="498" y="204">opcode</text>
+            <text class="pr" x="672" y="59">R1[3..0]</text><text class="pr" x="672" y="84">neg1</text><text class="pr" x="672" y="169">R2[3..0]</text><text class="pr" x="672" y="194">neg2</text></g>
+          <g class="blk"><rect x="740" y="36" width="100" height="62" rx="3"/><text class="bt" x="790" y="30">7-seg R1</text>
+            <text class="pl" x="748" y="59">bcd</text><text class="pl" x="748" y="84">neg</text></g>
+          <g class="blk"><rect x="740" y="146" width="100" height="62" rx="3"/><text class="bt" x="790" y="140">7-seg R2</text>
+            <text class="pl" x="748" y="169">bcd</text><text class="pl" x="748" y="194">neg</text></g>
+          <g class="blk"><rect x="740" y="282" width="100" height="62" rx="3"/><text class="bt" x="790" y="276">7-seg ID</text>
+            <text class="pl" x="748" y="305">bcd</text><text class="pl" x="748" y="330">neg</text></g>
+
+          <g class="w">
+            <path d="M70 55 H110"/><path d="M70 75 H110"/><path d="M70 95 H110"/>
+            <path d="M70 165 H110"/><path d="M70 185 H110"/><path d="M70 205 H110"/>
+            <path d="M70 280 H110"/><path d="M70 300 H110"/><path d="M70 320 H110"/>
+            <path d="M320 310 H304 V340"/><path d="M460 100 H490"/>
+            <path d="M680 80 H740"/><path d="M680 190 H740"/>
+            <path d="M740 326 H722 V346"/><path d="M712 346 H732 M716 351 H728 M720 356 H724"/>
+          </g>
+          <g class="nl">
+            <text x="64" y="59">A[7..0]</text><text x="64" y="79">reset_A</text><text x="64" y="99">clk</text>
+            <text x="64" y="169">B[7..0]</text><text x="64" y="189">reset_B</text><text x="64" y="209">clk</text>
+            <text x="64" y="284">clk</text><text x="64" y="304">data_in</text><text x="64" y="324">FSM_reset</text>
+            <text x="456" y="104">clk</text>
+          </g>
+          <text x="304" y="354" style="text-anchor:middle">Enable</text>
+
+          <g class="bus">
+            <path d="M250 55 H490"/>
+            <path d="M250 165 H490"/>
+            <path d="M250 280 H285 V290 H320"/>
+            <path d="M460 290 H475 V200 H490"/>
+            <path d="M680 55 H740"/>
+            <path d="M680 165 H740"/>
+            <path d="M250 315 H268 V374 H700 V301 H740"/>
+            <path d="M840 67 H900"/><path d="M840 177 H900"/><path d="M840 313 H900"/>
+          </g>
+          <g class="bw">
+            <path d="M366 50 L374 60"/><text x="370" y="44">8</text>
+            <path d="M366 160 L374 170"/><text x="370" y="154">8</text>
+            <path d="M296 285 L304 295"/><text x="300" y="279">3</text>
+            <path d="M471 236 L479 246"/><text x="466" y="244" style="text-anchor:end">8</text>
+            <path d="M706 50 L714 60"/><text x="710" y="44">4</text>
+            <path d="M706 160 L714 170"/><text x="710" y="154">4</text>
+            <path d="M480 369 L488 379"/><text x="484" y="364">4</text>
+            <path d="M866 62 L874 72"/><text x="870" y="56">7</text>
+            <path d="M866 172 L874 182"/><text x="870" y="166">7</text>
+            <path d="M866 308 L874 318"/><text x="870" y="302">7</text>
+          </g>
+          <g class="out">
+            <text x="906" y="71">led_R1</text><text x="906" y="181">led_R2</text><text x="906" y="317">led_id</text>
+          </g>
+        </svg>
+
+          </a>
+          <figcaption>Top-level schematic in Quartus II, redrawn</figcaption>
+        </figure>
       </li>
       <li>
         <span class="name">Maze robot</span>
@@ -378,6 +476,9 @@
   <span>Jihan Chowdhury · Toronto</span>
   <span><a href="https://github.com/JihanChowdhury334">GitHub</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> · <a href="/Jihan_Chowdhury_Resume.pdf">Resume</a></span>
 </footer>
+
+<dialog class="lightbox" aria-label="Full-size image"><form method="dialog"><button class="lb-close" aria-label="Close">Close</button></form><img alt=""></dialog>
+<script src="/site.js" defer></script>
 
 </body>
 </html>
