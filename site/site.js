@@ -1,67 +1,105 @@
-// Lightbox for screenshots (links still work without JS) and
-// start the SRE diagram loop only while it is on screen.
 (() => {
-  // Theme toggle: starts from the system setting, remembers an explicit choice.
-  const root = document.documentElement, btn = document.querySelector('.theme');
-  const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
-  const sync = () => {
-    const d = isDark();
-    if (btn) btn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', d ? '#0C0E12' : '#FFFFFF'));
+  const $ = selector => document.querySelector(selector);
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncTheme() {
+    const dark = root.dataset.theme === 'dark';
+    $('#theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
+    $('meta[name="theme-color"]').content = dark?'#080b10':'#f8fafb';
+  }
+  $('#theme').onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark'?'light':'dark';
+    try { localStorage.setItem('theme',root.dataset.theme); } catch {}
+    syncTheme();
   };
-  if (btn) btn.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    sync();
-  });
-  sysDark.addEventListener('change', sync);
-  sync();
+  syncTheme();
 
-  const lb = document.querySelector('.lightbox');
-  const lbImg = lb && lb.appendChild(document.createElement('img'));
-  if (lb && lb.showModal) {
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a.zoom');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      lb.querySelector('svg')?.remove();
-      if (a.hasAttribute('data-clone')) {
-        const svg = a.querySelector('svg').cloneNode(true);
-        svg.removeAttribute('id'); svg.removeAttribute('aria-labelledby'); svg.setAttribute('aria-label', svg.querySelector('title')?.textContent || ''); svg.querySelector('title')?.remove();
-        lbImg.hidden = true; lb.append(svg);
-      } else {
-        const img = a.querySelector('img');
-        lbImg.hidden = false; lbImg.src = a.href; lbImg.alt = img ? img.alt : '';
-      }
-      lb.showModal();
+  const menu = $('#menu');
+  function showMenu(open) {
+    $('nav').classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.onclick = () => {
+    const opening = !$('nav').classList.contains('open');
+    showMenu(opening);
+    if (opening) $('nav a').focus();
+  };
+  document.addEventListener('click',e => {
+    if (!menu.contains(e.target)) showMenu(false);
+  });
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape' && $('nav').classList.contains('open')) {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  const links = [...document.querySelectorAll('nav a')];
+  function highlight() {
+    const bottom = window.innerHeight+scrollY >= root.scrollHeight-2;
+    const active = bottom ? links.at(-1) : links.filter(a => $(a.hash).getBoundingClientRect().top < 125).pop();
+    links.forEach(a => a.classList.toggle('active',a===active));
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+
+  const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+  const replay = $('#replay');
+  if (!reduced.matches) replay.hidden = false;
+  reduced.addEventListener('change',() => replay.hidden = reduced.matches);
+  replay.onclick = async () => {
+    const events = [...document.querySelectorAll('.incident li')];
+    replay.disabled = true;
+    events.forEach(li => li.classList.add('pending'));
+    for (const event of events) {
+      await wait(700);
+      event.classList.remove('pending');
+    }
+    replay.disabled = false;
+  };
+
+  const requests = Array.from({length:20},() => $('#requests').appendChild(document.createElement('i')));
+  function finish(winner) {
+    requests.forEach((node,i) => {
+      node.classList.toggle('win',i===winner);
+      node.textContent = i===winner?'✓':'×';
     });
-    lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg || e.target.closest('svg')) lb.close(); });
+    $('#result').textContent = 'Request '+(winner+1)+' won · 1 loan · 19 unavailable';
   }
-  const fig = document.querySelector('.diagram');
-  if (fig && 'IntersectionObserver' in window) {
-    fig.classList.add('wait');
-    new IntersectionObserver(([en]) => fig.classList.toggle('wait', !en.isIntersecting), { threshold: 0.35 }).observe(fig);
-  }
-  // Printing or saving as PDF: open every case study so it is included.
-  addEventListener('beforeprint', () => document.querySelectorAll('details.case').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
-  addEventListener('afterprint', () => document.querySelectorAll('details.case').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }));
-  // Highlight the nav link for the section being read.
-  const links = new Map([...document.querySelectorAll('.top nav a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
-  if ('IntersectionObserver' in window && links.size) {
-    let current = null;
-    const render = () => {
-      // The last section is short, so it counts as current once the page is scrolled to the bottom.
-      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      const id = atBottom ? 'contact' : current;
-      links.forEach((a, key) => key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  finish(0);
+  $('#race').hidden = false;
+  $('#race').onclick = async () => {
+    $('#race').disabled = true;
+    requests.forEach(node => { node.textContent = ''; node.className = ''; });
+    $('#result').textContent = 'Checking availability…';
+    if (!reduced.matches) await wait(550);
+    finish(Math.floor(Math.random()*20));
+    $('#race').disabled = false;
+  };
+
+  const dialog = $('dialog');
+  for (const link of document.querySelectorAll('.zoom')) {
+    link.onclick = e => {
+      if (e.ctrlKey || e.metaKey || !dialog.showModal) return;
+      e.preventDefault();
+      const image = link.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      image.removeAttribute('width');
+      image.removeAttribute('height');
+      dialog.append(image);
+      dialog.showModal();
     };
-    const spy = new IntersectionObserver((entries) => {
-      for (const en of entries) if (en.isIntersecting) current = links.has(en.target.id) ? en.target.id : null;
-      render();
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section[id]').forEach(sec => spy.observe(sec));
-    addEventListener('scroll', render, { passive: true });
+  }
+  dialog.onclose = () => dialog.querySelector('img')?.remove();
+  dialog.onclick = e => { if (e.target===dialog) dialog.close(); };
+  if (navigator.clipboard) {
+    $('#copy').hidden = false;
+    $('#copy').onclick = async () => {
+      const status = $('.email small');
+      try {
+        await navigator.clipboard.writeText($('.email a').textContent);
+        status.textContent = 'Copied';
+      } catch { status.textContent = 'Select the address to copy it'; }
+      setTimeout(() => status.textContent='',2500);
+    };
   }
 })();
