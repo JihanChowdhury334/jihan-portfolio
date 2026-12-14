@@ -114,6 +114,7 @@ code {
 .mark:hover { color: var(--signal); }
 .top nav { display: flex; gap: 22px; }
 .top-r { display: flex; align-items: center; gap: 22px; }
+.top-r > .theme { align-self: center; }
 .theme {
   display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
   border: 1px solid var(--rule); border-radius: 3px; background: transparent; color: var(--graphite); cursor: pointer;
@@ -129,13 +130,21 @@ code {
   :root:not([data-theme="light"]) .theme .i-sun { display: block; }
   :root:not([data-theme="light"]) .theme .i-moon { display: none; }
 }
-.top nav a { color: var(--graphite); text-decoration: none; font-size: .9375rem; }
-.top nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.top-r, .top nav { align-self: stretch; }
+.top nav a { display: flex; align-items: center; color: var(--graphite); text-decoration: none; font-size: .9375rem; transition: color .12s linear, box-shadow .12s linear; }
+.top nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--signal); }
+.top nav .nav-resume { color: var(--signal); font-weight: 500; }
+.top nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--rule); }
+.top nav a[aria-current="true"]:hover { box-shadow: inset 0 -2px 0 var(--signal); }
+.top nav .nav-resume:hover { color: var(--signal); text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
 @media (max-width: 559px) {
   .mark { display: none; }
   .top-in { justify-content: flex-start; height: 48px; }
   .top nav { gap: 18px; }
   .top-r { flex: 1; justify-content: space-between; gap: 12px; }
+}
+@media (max-width: 439px) {
+  .top nav a[href="#skills"] { display: none; }
   html { scroll-padding-top: 64px; }
 }
 
@@ -219,7 +228,11 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 .date, .stack, .org { font-variant-numeric: tabular-nums; }
 .date { font-family: var(--mono); font-size: .8125rem; color: var(--graphite); white-space: nowrap; }
 .org { color: var(--graphite); margin-top: 2px; }
-.stack { font-family: var(--mono); font-size: .8125rem; color: var(--graphite); margin-top: 20px; max-width: var(--measure); line-height: 1.7; }
+.stack { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; max-width: var(--measure); }
+.stack li {
+  font-family: var(--mono); font-size: .75rem; line-height: 1; color: var(--graphite);
+  padding: 5px 8px; border: 1px solid var(--rule); border-radius: 2px; background: var(--panel); white-space: nowrap;
+}
 
 .bullets { list-style: none; padding: 0; margin-top: 20px; max-width: var(--measure); }
 .bullets li { position: relative; padding-left: 22px; }
@@ -243,7 +256,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 .featured .sub { color: var(--ink); }
 
 .results {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   margin-top: 28px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
 .results > div { padding: 16px 20px 16px 0; }
@@ -251,7 +264,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 .results dt { font-family: var(--mono); font-weight: 500; font-size: clamp(1.125rem, .8rem + 1.2vw, 1.625rem); line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .results dd { color: var(--graphite); font-size: .875rem; margin-top: 4px; }
 @media (max-width: 639px) {
-  .results { grid-template-columns: 1fr; }
+  .results { grid-auto-flow: row; }
   .results > div, .results > div + div { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-left: 0; }
   .results > div + div { border-top: 1px solid var(--rule); }
   .results dt { flex: none; width: 11.5ch; white-space: nowrap; }
@@ -333,7 +346,7 @@ h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; line-height: 
 .minor li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .minor li > a, .minor li .name { font-weight: 600; }
 .minor li p { margin-top: 4px; max-width: var(--measure); }
-.minor li .stack { display: block; margin-top: 6px; }
+.minor li .stack { margin-top: 10px; }
 @media (min-width: 768px) {
   .minor li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 24px; }
   .minor li p, .minor li .stack { grid-column: 2; }

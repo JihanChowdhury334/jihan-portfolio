@@ -47,4 +47,21 @@
   // Printing or saving as PDF: open every case study so it is included.
   addEventListener('beforeprint', () => document.querySelectorAll('details.case').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
   addEventListener('afterprint', () => document.querySelectorAll('details.case').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }));
+  // Highlight the nav link for the section being read.
+  const links = new Map([...document.querySelectorAll('.top nav a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+  if ('IntersectionObserver' in window && links.size) {
+    let current = null;
+    const render = () => {
+      // The last section is short, so it counts as current once the page is scrolled to the bottom.
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const id = atBottom ? 'contact' : current;
+      links.forEach((a, key) => key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    const spy = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) current = links.has(en.target.id) ? en.target.id : null;
+      render();
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(sec => spy.observe(sec));
+    addEventListener('scroll', render, { passive: true });
+  }
 })();
