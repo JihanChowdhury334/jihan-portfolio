@@ -76,6 +76,43 @@
     $('#race').disabled = false;
   };
 
+  const diagram = $('.diagram');
+  const trace = $('#trace');
+  trace.hidden = false;
+  trace.onclick = () => {
+    const playing = diagram.classList.toggle('playing');
+    trace.textContent = playing ? 'Stop walkthrough' : 'Play walkthrough';
+  };
+  diagram.addEventListener('animationend', event => {
+    if (event.animationName === 'k-step6') {
+      diagram.classList.remove('playing');
+      trace.textContent = 'Play walkthrough';
+    }
+  });
+
+  // Without JavaScript all screenshots stay visible as ordinary links.
+  for (const gallery of document.querySelectorAll('.gallery')) {
+    const figures = [...gallery.querySelectorAll('figure')];
+    const controls = document.createElement('div');
+    controls.className = 'gallery-controls';
+    const buttons = figures.map((figure, index) => {
+      const button = document.createElement('button');
+      button.className = 'btn';
+      button.textContent = figure.dataset.view;
+      button.onclick = () => select(index);
+      return controls.appendChild(button);
+    });
+    function select(current) {
+      figures.forEach((figure, index) => {
+        figure.hidden = current !== index;
+        buttons[index].setAttribute('aria-pressed', String(index === current));
+      });
+    }
+    controls.appendChild(document.createElement('small')).textContent = 'Select image to enlarge';
+    gallery.prepend(controls);
+    select(0);
+  }
+
   const dialog = $('dialog');
   for (const link of document.querySelectorAll('.zoom')) {
     link.onclick = e => {

@@ -22,20 +22,20 @@ header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transpar
 .bar,.row{justify-content:space-between}
 .bar{height:76px}
 .logo{color:var(--accent);display:flex;width:50px}
-nav{gap:36px;margin-left:auto;margin-right:38px;color:var(--sub);font-size:15px}
+nav{gap:24px;margin-left:auto;margin-right:38px;color:var(--sub);font-size:15px}
 .actions{gap:18px}
 .icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .btn{border:1px solid color-mix(in srgb,var(--sub) 40%,transparent);border-radius:9px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;gap:12px;align-items:center;justify-content:center;width:auto;height:41px}
 .btn:hover{border-color:var(--accent);transform:translateY(-2px)}
 .btn .icon,.links .icon,.other .icon{width:16px}
-.hero{display:grid;grid-template-columns:51% 49%;align-items:center;position:relative;padding:clamp(58px,6vw,100px) 0}
+.hero{display:grid;grid-template-columns:51% 49%;align-items:center;position:relative;padding:clamp(48px,4vw,72px) 0}
 main{overflow:clip}
 .intro{position:relative;z-index:1;pointer-events:none}
 .intro>*{pointer-events:auto;width:fit-content}
 .status{font:13px/1.5 var(--mono);gap:12px;color:var(--sub)}
 .status i{background:var(--accent);width:8px;height:8px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent),0 0 16px color-mix(in srgb,var(--accent) 40%,transparent);border-radius:50%;flex:none}
 h1,h2,h3,h4,p,dl,dd{margin:0}
-h1{font-size:clamp(70px,7.95vw,109px);line-height:.96;letter-spacing:-.069em;margin:30px 0 20px -0.043em}
+h1{font-size:clamp(66px,7.3vw,98px);line-height:.96;letter-spacing:-.069em;margin:30px 0 20px -0.043em}
 h1 span,.role,.section-title span,.stats b,.incident a,.incident li:last-child,#result,tbody tr:last-child{color:var(--accent)}
 .role{font-size:clamp(24px,2.25vw,34px);letter-spacing:-.038em;line-height:1.3;font-weight:500}
 p,dd{color:var(--sub);margin:16px 0}
@@ -48,13 +48,13 @@ strong,dt{color:var(--ink);font-weight:500}
 .social svg:not(.up,.down){width:22px;height:22px}
 .primary,.primary:hover{background:var(--accent);color:var(--bg)!important;height:49px;padding:0 22px;border:none;margin-right:7px;gap:20px}
 .primary:hover{box-shadow:0 4px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
-.art{position:relative;width:100%;aspect-ratio:1}
+.art{position:relative;justify-self:center;width:88%;aspect-ratio:1}
 .art:before{content:"";position:absolute;inset:-6%;background:radial-gradient(circle, #798fa865 1px, transparent 1.3px) center / 25px 25px;mask-image:radial-gradient(ellipse,#000,transparent 74%)}
 canvas{width:120%;height:120%;position:absolute;left:-10%;top:-10%;background:radial-gradient(ellipse,#147c9421,transparent 66%)}
 .caption{position:absolute;bottom:0;right:0;gap:12px;font:11px var(--mono);letter-spacing:.06em;color:var(--sub);text-transform:uppercase}
 #motion{border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
 #motion .icon{width:14px;stroke-width:2.5}
-section{border-top:1px solid var(--line);padding:68px 0 84px}
+section{border-top:1px solid var(--line);padding:52px 0 64px}
 .section-title{gap:17px;margin-bottom:44px}
 .section-title span{font:15px var(--mono)}
 h2,h3,h4{line-height:1.18;letter-spacing:-.04em}
@@ -77,26 +77,25 @@ details[open] summary:before{content:"−"}
 .links{margin-top:22px;font-weight:500}
 .links a{border-bottom:1px solid var(--line);padding-bottom:4px}
 .links .icon,footer .icon{color:var(--accent)}
-.demo,.gallery{background:var(--panel);padding:clamp(22px,3vw,38px);border:1px solid var(--line);border-radius:18px;min-width:0}
+.demo{background:var(--panel);padding:clamp(22px,3vw,38px);border:1px solid var(--line);border-radius:18px;min-width:0}
 .demo h4{margin:13px 0}
-ol{list-style:none;padding:0;margin:20px 0}
-li{display:flex;align-items:center;gap:16px;font-size:15px;padding:7px 0;transition:opacity .2s}
-li:before{content:"";width:8px;height:8px;border-radius:100%;background:currentColor;flex:none}
+.incident ol{list-style:none;padding:0;margin:20px 0}
+.incident li{display:flex;align-items:center;gap:16px;font-size:15px;padding:7px 0;transition:opacity .2s}
+.incident li:before{content:"";width:8px;height:8px;border-radius:100%;background:currentColor;flex:none}
 time{font:13px var(--mono);width:46px;color:var(--sub)}
 .pending{opacity:.24}
 .wide{grid-column:1/-1}
 .wide p{max-width:74ch}
-table{border-collapse:collapse;width:min(100%,780px);text-align:right;font-size:15px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}
 caption{text-align:left}
 th,td{border-bottom:1px solid var(--line);padding:10px 4px}
 th:first-child{text-align:left}
-.gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr;padding:16px}
-.gallery a:first-child{grid-row:span 2}
+
 .zoom{overflow:hidden;border-radius:7px;cursor:zoom-in;display:block}
-.zoom img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.gallery .zoom{position:relative;min-height:145px}
-.gallery img{position:absolute}
-.zoom:hover img{transform:scale(1.04)}
+.zoom img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .4s}
+
+
+.zoom:hover{outline:2px solid var(--accent);outline-offset:3px}
 details .zoom{margin-bottom:12px}
 dialog{padding:12px;border:none;background:var(--panel);border-radius:14px;max-width:94vw}
 dialog img{display:block;max-width:100%;max-height:76vh;margin:10px auto}
@@ -120,7 +119,7 @@ footer{margin-top:72px;padding:24px 0;border-top:1px solid var(--line);font-size
 .job h3{font-size:24px}
 .project{column-gap:4%}
 .demo{padding:18px}
-li{gap:9px;font-size:14px}
+.incident li{gap:9px;font-size:14px}
 }
 @media(max-width:760px){
 .wrap{width:89%}
@@ -140,7 +139,7 @@ h1{font-size:min(16vw,90px);margin:24px 0 15px}
 .bio{margin:14px 0 22px}
 .social{gap:18px}
 .btn{font-size:14px;padding:0 14px;gap:10px}
-.art{width:min(100%,410px);margin:30px auto 0;aspect-ratio:1.10}
+.art{width:min(86%,345px);margin:30px auto 0;aspect-ratio:1.10}
 canvas{height:auto;aspect-ratio:1;top:-14%}
 .caption{font-size:9px;bottom:-10px}
 section{padding:44px 0}
@@ -153,7 +152,7 @@ h4{font-size:19px}
 .stats{gap:12px;font-size:13px}
 .stats div{padding-left:10px}
 .stats b{font-size:22px}
-.gallery .zoom{min-height:108px}
+
 table{font-size:12px}
 .demo small{font-size:11px}
 dl div{gap:8px}
@@ -178,3 +177,318 @@ button:disabled{cursor:wait;color:var(--sub)}
   #requests{grid-template-columns:repeat(5,1fr)}
   .email{gap:2px}
 }
+
+.degree,.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.degree p{margin:8px 0}
+.honours{display:grid;padding-left:22px;border-left:2px solid var(--accent);min-width:25%}
+.honours strong{font-size:26px;line-height:1.3;color:var(--accent)}
+.honours span{color:var(--sub)}
+.project>*{min-width:0}
+.overview{max-width:78ch}
+.gallery{border-top:1px solid var(--line);padding-top:20px}
+.gallery figure{margin:0}
+.gallery-controls{justify-content:flex-start;gap:8px;margin-bottom:18px}
+.gallery-controls button{font-size:14px;padding:0 14px}
+.gallery-controls [aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:transparent}
+.gallery-controls small{margin-left:auto}
+.gallery .zoom{width:fit-content;max-width:100%;margin:auto}
+.gallery img{width:auto;max-width:100%;height:auto}
+.gallery figcaption{margin-top:12px;color:var(--sub);font-size:14px;text-align:center}
+dialog{max-width:96vw}
+dialog img{max-height:82vh}
+.benchmark{margin-top:14px}
+.benchmark caption{padding-bottom:10px}
+.benchmark td{font-variant-numeric:tabular-nums}
+.benchmark th,.benchmark td{padding-block:14px}
+.benchmark p{max-width:80ch}
+.diagram{
+  --rule:var(--line);--paper:var(--bg);--graphite:var(--sub);--measure:80ch;
+  --signal:var(--accent);--steady:var(--accent);--on-signal:var(--bg);
+  --alert:#ff9478;--alert-tint:color-mix(in srgb,var(--alert) 14%,var(--bg));
+  --signal-tint:color-mix(in srgb,var(--accent) 14%,var(--bg));--steady-tint:var(--signal-tint);
+  margin:8px 0 0;
+}
+[data-theme=light] .diagram{--alert:#ae3516}
+.diagram .row{margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.diagram:not(.playing) .dg *, .diagram:not(.playing) .steps li, .diagram:not(.playing) .steps li::before{animation:none}
+@media(max-width:760px){
+  .gallery-controls small{width:100%}
+  .gallery-controls button{padding:0 10px;font-size:13px}
+  .degree h3{font-size:23px}
+  .art{margin-top:20px}
+  .benchmark table{table-layout:fixed}
+  .benchmark th,.benchmark td{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){#trace{display:none}}
+
+.diagram {
+  padding: 20px 12px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 14px;
+  container: diagram / inline-size;
+}
+@media (min-width: 768px) { .diagram { padding: 32px 32px 24px; } }
+.dg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg-wide { display: none; }
+@container diagram (min-width: 740px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+.dg-tall { max-width: 440px; margin: 0 auto; }
+
+.dg text { font-family: var(--mono); font-size: 13px; fill: var(--ink); text-anchor: middle; }
+.dg .n rect { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25; }
+.dg .agent rect { stroke: var(--ink); stroke-width: 2; }
+.dg .agent text { font-weight: 500; }
+.dg .grp { fill: none; stroke: var(--graphite); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.dg .grp-l, .dg .lbl { font-size: 11.5px; fill: var(--graphite); text-anchor: start; }
+.dg .arr path { fill: none; stroke: var(--graphite); stroke-width: 1.25; }
+.dg .ah { fill: var(--graphite); stroke: none; }
+.dg .flow { fill: none; stroke: var(--signal); stroke-width: 3; stroke-dasharray: 6 4; opacity: 0; }
+.dg .badge { opacity: 0; }
+.dg .badge rect { fill: var(--signal); }
+.dg .badge.ok rect { fill: var(--steady); }
+.dg .b-fault rect, .dg .b-alert rect { fill: var(--alert); }
+.dg .badge text { fill: var(--on-signal); font-size: 11px; font-weight: 500; }
+.dg .pin circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+.dg .pin text { font-size: 11px; font-weight: 500; }
+
+.steps {
+  list-style: none; padding: 0; margin-top: 24px; counter-reset: step;
+  display: grid; grid-template-columns: 1fr; gap: 6px 24px;
+  font-family: var(--mono); font-size: .8125rem; color: var(--graphite);
+}
+@container diagram (min-width: 560px) { .steps { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(3, auto); } }
+.steps li { counter-increment: step; display: flex; gap: 10px; align-items: baseline; }
+.steps li::before {
+  content: counter(step); flex: none; display: inline-grid; place-items: center;
+  width: 20px; height: 20px; border: 1px solid var(--graphite); border-radius: 50%;
+  font-size: .6875rem; font-weight: 500; color: var(--ink); transform: translateY(-1px);
+}
+.diagram figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--graphite); font-size: .875rem; max-width: var(--measure); }
+
+/* Generated windows: see keyframes below. Static (steps labelled) when reduced motion is requested. */
+@keyframes k-svc {
+  0%, 10% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  11%, 69% { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2.5 }
+  70%, 89% { fill: var(--steady-tint); stroke: var(--steady); stroke-width: 2.5 }
+  90%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+}
+@keyframes k-bfault {
+  0%, 10% { opacity: 0 }
+  11%, 69% { opacity: 1 }
+  70%, 100% { opacity: 0 }
+}
+@keyframes k-brecov {
+  0%, 70% { opacity: 0 }
+  71%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
+}
+@keyframes k-obs {
+  0%, 22% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  23%, 69% { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2.5 }
+  70%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+}
+@keyframes k-balert {
+  0%, 22% { opacity: 0 }
+  23%, 69% { opacity: 1 }
+  70%, 100% { opacity: 0 }
+}
+@keyframes k-fread {
+  0%, 34% { opacity: 0 }
+  35%, 47% { opacity: 1 }
+  48%, 100% { opacity: 0 }
+}
+@keyframes k-agent {
+  0%, 34% { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5 }
+  35%, 59% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2.5 }
+  60%, 100% { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5 }
+}
+@keyframes k-bread {
+  0%, 34% { opacity: 0 }
+  35%, 47% { opacity: 1 }
+  48%, 100% { opacity: 0 }
+}
+@keyframes k-issue {
+  0%, 47% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  48%, 89% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2.5 }
+  90%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+}
+@keyframes k-bissue {
+  0%, 47% { opacity: 0 }
+  48%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
+}
+@keyframes k-appr {
+  0%, 59% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+  60%, 69% { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2.5 }
+  70%, 100% { fill: var(--paper); stroke: var(--graphite); stroke-width: 1.25 }
+}
+@keyframes k-bappr {
+  0%, 59% { opacity: 0 }
+  60%, 89% { opacity: 1 }
+  90%, 100% { opacity: 0 }
+}
+@keyframes k-frestart {
+  0%, 63% { opacity: 0 }
+  64%, 71% { opacity: 1 }
+  72%, 100% { opacity: 0 }
+}
+@keyframes k-dash { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+@keyframes k-pin1c {
+  0%, 10% { fill: var(--paper); stroke: var(--ink) }
+  11%, 22% { fill: var(--signal); stroke: var(--signal) }
+  23%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin1t {
+  0%, 10% { fill: var(--ink) }
+  11%, 22% { fill: var(--on-signal) }
+  23%, 100% { fill: var(--ink) }
+}
+@keyframes k-step1 {
+  0%, 10% { color: var(--graphite) }
+  11%, 22% { color: var(--ink) }
+  23%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb1 {
+  0%, 10% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  11%, 22% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  23%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin2c {
+  0%, 22% { fill: var(--paper); stroke: var(--ink) }
+  23%, 34% { fill: var(--signal); stroke: var(--signal) }
+  35%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin2t {
+  0%, 22% { fill: var(--ink) }
+  23%, 34% { fill: var(--on-signal) }
+  35%, 100% { fill: var(--ink) }
+}
+@keyframes k-step2 {
+  0%, 22% { color: var(--graphite) }
+  23%, 34% { color: var(--ink) }
+  35%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb2 {
+  0%, 22% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  23%, 34% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  35%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin3c {
+  0%, 34% { fill: var(--paper); stroke: var(--ink) }
+  35%, 47% { fill: var(--signal); stroke: var(--signal) }
+  48%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin3t {
+  0%, 34% { fill: var(--ink) }
+  35%, 47% { fill: var(--on-signal) }
+  48%, 100% { fill: var(--ink) }
+}
+@keyframes k-step3 {
+  0%, 34% { color: var(--graphite) }
+  35%, 47% { color: var(--ink) }
+  48%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb3 {
+  0%, 34% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  35%, 47% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  48%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin4c {
+  0%, 47% { fill: var(--paper); stroke: var(--ink) }
+  48%, 59% { fill: var(--signal); stroke: var(--signal) }
+  60%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin4t {
+  0%, 47% { fill: var(--ink) }
+  48%, 59% { fill: var(--on-signal) }
+  60%, 100% { fill: var(--ink) }
+}
+@keyframes k-step4 {
+  0%, 47% { color: var(--graphite) }
+  48%, 59% { color: var(--ink) }
+  60%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb4 {
+  0%, 47% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  48%, 59% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  60%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin5c {
+  0%, 59% { fill: var(--paper); stroke: var(--ink) }
+  60%, 69% { fill: var(--signal); stroke: var(--signal) }
+  70%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin5t {
+  0%, 59% { fill: var(--ink) }
+  60%, 69% { fill: var(--on-signal) }
+  70%, 100% { fill: var(--ink) }
+}
+@keyframes k-step5 {
+  0%, 59% { color: var(--graphite) }
+  60%, 69% { color: var(--ink) }
+  70%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb5 {
+  0%, 59% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  60%, 69% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  70%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@keyframes k-pin6c {
+  0%, 69% { fill: var(--paper); stroke: var(--ink) }
+  70%, 89% { fill: var(--signal); stroke: var(--signal) }
+  90%, 100% { fill: var(--paper); stroke: var(--ink) }
+}
+@keyframes k-pin6t {
+  0%, 69% { fill: var(--ink) }
+  70%, 89% { fill: var(--on-signal) }
+  90%, 100% { fill: var(--ink) }
+}
+@keyframes k-step6 {
+  0%, 69% { color: var(--graphite) }
+  70%, 89% { color: var(--ink) }
+  90%, 100% { color: var(--graphite) }
+}
+@keyframes k-stepb6 {
+  0%, 69% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+  70%, 89% { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+  90%, 100% { background: transparent; border-color: var(--graphite); color: var(--ink) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dg .svc rect { animation: k-svc 8s linear 1; }
+  .dg .b-fault { animation: k-bfault 8s linear 1; }
+  .dg .b-recov { animation: k-brecov 8s linear 1; }
+  .dg .obs rect { animation: k-obs 8s linear 1; }
+  .dg .b-alert { animation: k-balert 8s linear 1; }
+  .dg .f-read { animation: k-fread 8s linear 1, k-dash .5s linear 16; }
+  .dg .agent rect { animation: k-agent 8s linear 1; }
+  .dg .b-read { animation: k-bread 8s linear 1; }
+  .dg .issue rect { animation: k-issue 8s linear 1; }
+  .dg .b-issue { animation: k-bissue 8s linear 1; }
+  .dg .approve rect { animation: k-appr 8s linear 1; }
+  .dg .b-appr { animation: k-bappr 8s linear 1; }
+  .dg .f-restart { animation: k-frestart 8s linear 1, k-dash .5s linear 16; }
+  .dg .pin:nth-last-of-type(6) circle { animation: k-pin1c 8s linear 1; }
+  .dg .pin:nth-last-of-type(6) text { animation: k-pin1t 8s linear 1; }
+  .steps li:nth-child(1) { animation: k-step1 8s linear 1; }
+  .steps li:nth-child(1)::before { animation: k-stepb1 8s linear 1; }
+  .dg .pin:nth-last-of-type(5) circle { animation: k-pin2c 8s linear 1; }
+  .dg .pin:nth-last-of-type(5) text { animation: k-pin2t 8s linear 1; }
+  .steps li:nth-child(2) { animation: k-step2 8s linear 1; }
+  .steps li:nth-child(2)::before { animation: k-stepb2 8s linear 1; }
+  .dg .pin:nth-last-of-type(4) circle { animation: k-pin3c 8s linear 1; }
+  .dg .pin:nth-last-of-type(4) text { animation: k-pin3t 8s linear 1; }
+  .steps li:nth-child(3) { animation: k-step3 8s linear 1; }
+  .steps li:nth-child(3)::before { animation: k-stepb3 8s linear 1; }
+  .dg .pin:nth-last-of-type(3) circle { animation: k-pin4c 8s linear 1; }
+  .dg .pin:nth-last-of-type(3) text { animation: k-pin4t 8s linear 1; }
+  .steps li:nth-child(4) { animation: k-step4 8s linear 1; }
+  .steps li:nth-child(4)::before { animation: k-stepb4 8s linear 1; }
+  .dg .pin:nth-last-of-type(2) circle { animation: k-pin5c 8s linear 1; }
+  .dg .pin:nth-last-of-type(2) text { animation: k-pin5t 8s linear 1; }
+  .steps li:nth-child(5) { animation: k-step5 8s linear 1; }
+  .steps li:nth-child(5)::before { animation: k-stepb5 8s linear 1; }
+  .dg .pin:nth-last-of-type(1) circle { animation: k-pin6c 8s linear 1; }
+  .dg .pin:nth-last-of-type(1) text { animation: k-pin6t 8s linear 1; }
+  .steps li:nth-child(6) { animation: k-step6 8s linear 1; }
+  .steps li:nth-child(6)::before { animation: k-stepb6 8s linear 1; }
+}
+
+

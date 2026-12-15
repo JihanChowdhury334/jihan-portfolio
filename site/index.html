@@ -33,7 +33,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
   <a href="#top" aria-label="Jihan Chowdhury home" class="logo"><svg viewBox="0 0 43 32"><path fill="currentColor" d="M12 4h7l-9 24H3l2-6h3zM23 4h17l-2 6H27l-4.5 12H33l-2 6H13z"/></svg></a>
-  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <div class="actions">
     <button id="theme" aria-label="Switch theme"><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
     <a class="btn" href="/Jihan_Chowdhury_Resume.pdf">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -52,7 +52,7 @@
   </div>
   <div class="art">
     <canvas aria-hidden="true"></canvas>
-    <div class="caption"><span>FIG. 01 &nbsp; / &nbsp; Torus knot</span><button id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg></button></div>
+    <div class="caption"><button id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg></button></div>
   </div>
 </div>
 <section id="experience" class="wrap">
@@ -60,9 +60,10 @@
 <article class="job">
   <div><h3>Hitachi Rail</h3><small>Feb 2026 — Present · Toronto</small></div>
   <div><h4>AI Intern · Software Engineering &amp; Automation</h4>
-    <p>I took at least five procurement tools from requirements through deployment and support as the team’s sole engineer.</p>
+    <p>As the sole engineer on the procurement team, I designed, deployed and supported 5+ automation tools.</p>
     <div class="stats"><div><b>20–30 hrs</b>estimated monthly savings on invoice coding</div><div><b>83 → 161</b>files per hour in an extraction benchmark</div></div>
     <details><summary>Engineering decisions</summary>
+      <p>I recovered missing fields in 49% of 14,653 incomplete records using targeted retries and rules that filled only empty fields.</p>
       <p>I restricted invoice assignments to a list of valid projects and used read-only SAP lookups to check the model’s choices. For extraction, I gave six parallel workers their own state and added tiered retries.</p>
       <p>For scanned documents, the model selects OCR word IDs. Python handles the actual edits, cutting batch processing from hours to minutes.</p>
     </details>
@@ -74,14 +75,23 @@
   <small>Next.js &nbsp; TypeScript &nbsp; PostgreSQL</small></div>
 </article>
 </section>
+<section id="education" class="wrap">
+  <div class="section-title"><span>02 /</span><h2>Education</h2></div>
+  <div class="degree">
+    <div><h3>Toronto Metropolitan University</h3>
+    <p>B.Eng. in Computer Engineering · Software Option</p>
+    <small>Sep 2023 — Apr 2028 (expected)</small></div>
+    <div class="honours"><strong>GPA 3.77</strong><span>Dean’s List · 3 terms</span></div>
+  </div>
+</section>
 <section id="projects" class="wrap">
-<div class="section-title"><span>02 /</span><h2>Selected projects</h2></div>
+<div class="section-title"><span>03 /</span><h2>Selected projects</h2></div>
 <article class="project" id="p-sre">
   <div>
     <small>Infrastructure / Machine learning</small>
     <h3>AI SRE Agent</h3>
-    <p>I built a small online store and broke it on purpose. My agent investigates failures using metrics, logs and deploy history, then asks a human to approve the fix.</p>
-    <p>Routing only uncertain cases to an LLM cut average diagnosis time from <strong>45.6 to 17.2 seconds</strong> in a 37-scenario benchmark.</p>
+    <p>I injected six types of failures into a test store under load. My agent investigates failures using metrics, logs and deploy history, then asks a human to approve the fix.</p>
+    <p>Seven Prometheus rules caught 54 of 58 injected faults in a median of 20 seconds. Routing only uncertain cases to an LLM cut average diagnosis time from <strong>45.6 to 17.2 seconds</strong> in a 37-scenario benchmark.</p>
     <small>Python · Spring Boot · XGBoost · Docker · Prometheus</small>
     <div class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/results/hybrid/REPORT.md">Report <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
   </div>
@@ -96,23 +106,132 @@
     </ol>
     <div class="row"><button class="btn" id="replay" hidden><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg> Replay</button><small>Rule-based agent</small></div>
   </div>
-  <details class="wide"><summary>When does the agent need an LLM?</summary>
+  <figure class="diagram wide">
+      <div class="row"><h4>System architecture</h4><button class="btn" id="trace" hidden>Play walkthrough</button></div>
+      <!-- Wide layout (tablet and desktop) -->
+      <svg class="dg dg-wide" viewBox="0 0 840 320" role="img" aria-labelledby="dg-t1">
+        <title id="dg-t1">Architecture of the AI SRE Agent. k6 sends load to the users, orders and payments services, which use Postgres. Prometheus scrapes metrics, logs and deploys. The agent reads them, opens a GitHub Issue, and restarts the container after a human comments /approve.</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 1 L9 5 L0 9 z"/></marker>
+        </defs>
+        <text class="grp-l" x="140" y="18">services</text>
+        <rect class="grp" x="140" y="26" width="340" height="72" rx="4"/>
+        <g class="n"><rect x="0" y="40" width="110" height="44" rx="3"/><text x="55" y="66">k6 load</text></g>
+        <g class="n"><rect x="152" y="40" width="96" height="44" rx="3"/><text x="200" y="66">users</text></g>
+        <g class="n"><rect x="262" y="40" width="96" height="44" rx="3"/><text x="310" y="66">orders</text></g>
+        <g class="n svc"><rect x="372" y="40" width="96" height="44" rx="3"/><text x="420" y="66">payments</text></g>
+        <g class="n"><rect x="520" y="40" width="120" height="44" rx="3"/><text x="580" y="66">Postgres</text></g>
+        <g class="n obs"><rect x="140" y="160" width="340" height="44" rx="3"/><text x="310" y="186">Prometheus · logs · deploys</text></g>
+        <g class="n agent"><rect x="520" y="160" width="120" height="44" rx="3"/><text x="580" y="186">Agent</text></g>
+        <g class="n issue"><rect x="690" y="160" width="130" height="44" rx="3"/><text x="755" y="186">GitHub Issue</text></g>
+        <g class="n approve"><rect x="520" y="260" width="300" height="44" rx="3"/><text x="670" y="286">human /approve → restart container</text></g>
+
+        <g class="arr">
+          <path d="M110 62 H138" marker-end="url(#ah)"/>
+          <path d="M480 62 H518" marker-end="url(#ah)"/>
+          <path d="M200 98 V158" marker-end="url(#ah)"/>
+          <path d="M480 182 H518" marker-end="url(#ah)"/>
+          <path d="M640 182 H688" marker-end="url(#ah)"/>
+          <path d="M755 204 V258" marker-end="url(#ah)"/>
+          <path d="M820 282 H830 V124 H420 V86" marker-end="url(#ah)"/>
+        </g>
+        <text class="lbl" x="208" y="134">scrape</text>
+        <text class="lbl" x="552" y="116">restart</text>
+        <path class="flow f-read" d="M480 182 H516"/>
+        <path class="flow f-restart" d="M820 282 H830 V124 H420 V88"/>
+
+        <g class="badge b-fault"><rect x="414" y="31" width="56" height="18" rx="2"/><text x="442" y="44">fault</text></g>
+        <g class="badge ok b-recov"><rect x="394" y="31" width="76" height="18" rx="2"/><text x="432" y="44">recovered</text></g>
+        <g class="badge b-alert"><rect x="378" y="151" width="100" height="18" rx="2"/><text x="428" y="164">alert firing</text></g>
+        <g class="badge b-read"><rect x="570" y="151" width="68" height="18" rx="2"/><text x="604" y="164">reading</text></g>
+        <g class="badge b-issue"><rect x="752" y="151" width="66" height="18" rx="2"/><text x="785" y="164">opened</text></g>
+        <g class="badge b-appr"><rect x="736" y="251" width="82" height="18" rx="2"/><text x="777" y="264">approved</text></g>
+
+        <g class="pin"><circle cx="372" cy="40" r="10"/><text x="372" y="44">1</text></g>
+        <g class="pin"><circle cx="140" cy="160" r="10"/><text x="140" y="164">2</text></g>
+        <g class="pin"><circle cx="499" cy="182" r="10"/><text x="499" y="186">3</text></g>
+        <g class="pin"><circle cx="690" cy="160" r="10"/><text x="690" y="164">4</text></g>
+        <g class="pin"><circle cx="520" cy="260" r="10"/><text x="520" y="264">5</text></g>
+        <g class="pin"><circle cx="640" cy="124" r="10"/><text x="640" y="128">6</text></g>
+      </svg>
+
+      <!-- Tall layout (phones) -->
+      <svg class="dg dg-tall" viewBox="0 0 376 484" role="img" aria-labelledby="dg-t2">
+        <title id="dg-t2">Architecture of the AI SRE Agent. k6 sends load to the users, orders and payments services, which use Postgres. Prometheus scrapes metrics, logs and deploys. The agent reads them, opens a GitHub Issue, and restarts the container after a human comments /approve.</title>
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 1 L9 5 L0 9 z"/></marker>
+        </defs>
+        <g class="n"><rect x="10" y="12" width="140" height="44" rx="3"/><text x="80" y="38">k6 load</text></g>
+        <g class="n"><rect x="210" y="12" width="140" height="44" rx="3"/><text x="280" y="38">Postgres</text></g>
+        <text class="grp-l" x="10" y="100">services</text>
+        <rect class="grp" x="4" y="108" width="352" height="64" rx="4"/>
+        <g class="n"><rect x="12" y="118" width="104" height="44" rx="3"/><text x="64" y="144">users</text></g>
+        <g class="n"><rect x="128" y="118" width="104" height="44" rx="3"/><text x="180" y="144">orders</text></g>
+        <g class="n svc"><rect x="244" y="118" width="104" height="44" rx="3"/><text x="296" y="144">payments</text></g>
+        <g class="n obs"><rect x="10" y="218" width="340" height="44" rx="3"/><text x="180" y="244">Prometheus · logs · deploys</text></g>
+        <g class="n agent"><rect x="10" y="318" width="140" height="44" rx="3"/><text x="80" y="344">Agent</text></g>
+        <g class="n issue"><rect x="210" y="318" width="140" height="44" rx="3"/><text x="280" y="344">GitHub Issue</text></g>
+        <g class="n approve"><rect x="10" y="418" width="340" height="44" rx="3"/><text x="180" y="444">human /approve → restart container</text></g>
+
+        <g class="arr">
+          <path d="M80 56 V106" marker-end="url(#ah2)"/>
+          <path d="M280 108 V58" marker-end="url(#ah2)"/>
+          <path d="M64 172 V216" marker-end="url(#ah2)"/>
+          <path d="M80 262 V316" marker-end="url(#ah2)"/>
+          <path d="M150 340 H208" marker-end="url(#ah2)"/>
+          <path d="M280 362 V416" marker-end="url(#ah2)"/>
+          <path d="M350 440 H368 V140 H350" marker-end="url(#ah2)"/>
+        </g>
+        <text class="lbl" x="72" y="198" style="text-anchor:start">scrape</text>
+        <path class="flow f-read" d="M80 262 V314"/>
+        <path class="flow f-restart" d="M350 440 H368 V140 H352"/>
+
+        <g class="badge b-fault"><rect x="290" y="109" width="56" height="18" rx="2"/><text x="318" y="122">fault</text></g>
+        <g class="badge ok b-recov"><rect x="270" y="109" width="76" height="18" rx="2"/><text x="308" y="122">recovered</text></g>
+        <g class="badge b-alert"><rect x="248" y="209" width="100" height="18" rx="2"/><text x="298" y="222">alert firing</text></g>
+        <g class="badge b-read"><rect x="80" y="309" width="68" height="18" rx="2"/><text x="114" y="322">reading</text></g>
+        <g class="badge b-issue"><rect x="282" y="309" width="66" height="18" rx="2"/><text x="315" y="322">opened</text></g>
+        <g class="badge b-appr"><rect x="266" y="409" width="82" height="18" rx="2"/><text x="307" y="422">approved</text></g>
+
+        <g class="pin"><circle cx="244" cy="118" r="10"/><text x="244" y="122">1</text></g>
+        <g class="pin"><circle cx="10" cy="218" r="10"/><text x="10" y="222">2</text></g>
+        <g class="pin"><circle cx="80" cy="289" r="10"/><text x="80" y="293">3</text></g>
+        <g class="pin"><circle cx="210" cy="318" r="10"/><text x="210" y="322">4</text></g>
+        <g class="pin"><circle cx="10" cy="418" r="10"/><text x="10" y="422">5</text></g>
+        <g class="pin"><circle cx="368" cy="290" r="10"/><text x="368" y="294">6</text></g>
+      </svg>
+
+      <ol class="steps">
+        <li>A fault hits a service</li>
+        <li>A Prometheus alert fires</li>
+        <li>The agent reads metrics, logs and deploys</li>
+        <li>The agent opens a GitHub Issue</li>
+        <li>A human comments /approve</li>
+        <li>The container restarts and the service recovers</li>
+      </ol>
+      <figcaption>Faults are injected into the services under load. The agent only sees what an on-call engineer would see.</figcaption>
+    </figure>
+
+  <div class="wide benchmark">
+    <h4>Benchmark results</h4>
     <p>An XGBoost classifier handles cases with confidence of at least 0.8. In one run it sent 13 of 37 incidents to the LLM, reducing mean token use by 67% compared with the LLM-only agent.</p>
-    <table><caption>One run per approach on 37 injected faults</caption><thead><tr><th>Agent</th><th>Correct cause + fix</th><th>Mean time</th><th>Tokens / case</th></tr></thead>
+    <table><caption>37 held-out scenarios · One run per approach</caption><thead><tr><th>Agent</th><th>Correct cause + fix</th><th>Mean latency</th><th>Tokens / case</th></tr></thead>
     <tbody><tr><th>Rules</th><td>33/37</td><td>6.2s</td><td>0</td></tr><tr><th>ML</th><td>26/37</td><td>5.4s</td><td>0</td></tr><tr><th>LLM</th><td>28/37</td><td>45.6s</td><td>17,482</td></tr><tr><th>Hybrid</th><td>37/37</td><td>17.2s</td><td>5,744</td></tr></tbody></table>
     <p>Timing affected the signals the classifier saw. Reusing predictions from the ML-only run gave a more conservative 35/37. I’d repeat the trials before drawing conclusions about accuracy.</p>
-  </details>
+  </div>
 </article>
 <article class="project" id="p-league">
-  <div><small>Product / Data engineering</small><h3>League Insights AI</h3>
+  <div class="wide overview"><small>Product / Data engineering</small><h3>League Insights AI</h3>
   <p>Where do you keep losing fights? I led a team of three building season reports for <strong>200+ monthly users</strong>. The maps show where fights happened, and the reports explain patterns across a year of matches.</p>
-  <p>I built the backend to fetch 1,000+ match records per player under Riot’s API limits, using bounded concurrency and backoff. I also built the report generator with Amazon Bedrock.</p>
+  <p>I built the backend to fetch 1,000+ match records per player under Riot’s API limits, using bounded concurrency and backoff. I added integrity checks and batched database writes so partial fetches wouldn’t skew the reports generated with Amazon Bedrock.</p>
   <small>Python · Flask · PostgreSQL · AWS Bedrock</small>
   <div class="links"><a href="https://league-insights-ai.vercel.app/">Demo <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
   <p class="note">Try the cached player <code>EMP#2005</code> for a faster demo.</p></div>
-  <div class="gallery"><a class="zoom" href="/images/project-2.webp"><img src="/images/project-2.webp" width="557" height="573" alt="Kill heatmap plotting 3,964 kill positions on the Summoner's Rift map" loading="lazy" decoding="async"></a>
-<a class="zoom" href="/images/project-1.webp"><img src="/images/project-1.webp" width="806" height="471" alt="Stats dashboard across 808 games" loading="lazy" decoding="async"></a>
-<a class="zoom" href="/images/project-3.webp"><img src="/images/project-3.webp" width="695" height="573" alt="Generated season recap" loading="lazy" decoding="async"></a></div>
+  <div class="gallery wide" role="group" aria-label="League Insights screenshots">
+    <figure data-view="Dashboard"><a class="zoom" href="/images/project-1.webp"><img src="/images/project-1.webp" width="806" height="471" alt="Stats dashboard across 808 games" loading="lazy" decoding="async"></a><figcaption>Season statistics across 808 games.</figcaption></figure>
+    <figure data-view="Heatmap"><a class="zoom" href="/images/project-2.webp"><img src="/images/project-2.webp" width="557" height="573" alt="Kill heatmap plotting 3,964 kill positions on the Summoner's Rift map" loading="lazy" decoding="async"></a><figcaption>3,964 kill locations plotted on the map.</figcaption></figure>
+    <figure data-view="Season recap"><a class="zoom" href="/images/project-3.webp"><img src="/images/project-3.webp" width="695" height="573" alt="Generated season recap" loading="lazy" decoding="async"></a><figcaption>A generated report based on the player’s match history.</figcaption></figure>
+  </div>
 </article>
 <article class="project" id="p-lib">
   <div><small>Full stack / Databases</small><h3>Library Platform</h3>
@@ -120,10 +239,14 @@
   <p>I moved the availability check into the same PostgreSQL statement that decrements inventory. A partial unique index also prevents duplicate active loans for the same reader and book.</p>
   <small>TypeScript · Next.js · PostgreSQL · Drizzle ORM</small>
   <div class="links"><a href="https://nextjs-university-library-ten.vercel.app/">Demo <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform">Source <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-  <details><summary>Product screenshots</summary><a class="zoom" href="/images/project-4.webp"><img src="/images/project-4.webp" width="1484" height="850" alt="Collection page with live availability" loading="lazy" decoding="async"></a><a class="zoom" href="/images/project-5.webp"><img src="/images/project-5.webp" width="1199" height="535" alt="Book detail page with borrow actions" loading="lazy" decoding="async"></a></details></div>
+  </div>
   <div class="demo race"><small>Concurrency test / Illustration</small><h4>20 requests, one copy</h4>
   <div id="requests" aria-hidden="true"></div><p aria-live="polite" id="result">1 loan created · 19 unavailable</p>
   <button class="btn" id="race" hidden><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg> Simulate requests</button></div>
+<div class="gallery wide" role="group" aria-label="Library Platform screenshots">
+    <figure data-view="Collection"><a class="zoom" href="/images/project-4.webp"><img src="/images/project-4.webp" width="1484" height="850" alt="Collection page with live availability" loading="lazy" decoding="async"></a><figcaption>Book catalogue with live availability.</figcaption></figure>
+    <figure data-view="Book details"><a class="zoom" href="/images/project-5.webp"><img src="/images/project-5.webp" width="1199" height="535" alt="Book detail page with borrow actions" loading="lazy" decoding="async"></a><figcaption>Borrowing options for a selected book.</figcaption></figure>
+  </div>
 </article>
 <details class="other"><summary>More work in hardware &amp; systems</summary>
 <p><a href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch">8-bit CPU <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · I built the registers, ALU and controller in VHDL and checked the FPGA design against simulation waveforms.</p>
@@ -131,14 +254,14 @@
 <p><a href="https://github.com/JihanChowdhury334/E-Commerce-DBMS">E-commerce database <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a> · An 11-table Oracle schema with a PHP interface and shell scripts to rebuild the database.</p></details>
 </section>
 <section id="skills" class="wrap">
-<div class="section-title"><span>03 /</span><h2>Skills & education</h2></div>
+<div class="section-title"><span>04 /</span><h2>Technical skills</h2></div>
 <dl><div><dt>Languages</dt><dd>Python, Java, C++, C, TypeScript, JavaScript, SQL, Bash</dd></div>
 <div><dt>Frameworks</dt><dd>FastAPI, Spring Boot, Flask, React, Next.js, pytest, JUnit</dd></div>
 <div><dt>Data & infrastructure</dt><dd>PostgreSQL, Oracle, Docker, Prometheus, GitHub Actions, AWS, Azure OpenAI</dd></div>
-<div><dt>Education</dt><dd>B.Eng. Computer Engineering (Software) · Toronto Metropolitan University<br>Expected April 2028 · GPA 3.77 / 4.33 · Dean’s List</dd></div></dl>
+</dl>
 </section>
 <section id="contact" class="wrap">
-<div class="section-title"><span>04 /</span><h2>Contact</h2></div>
+<div class="section-title"><span>05 /</span><h2>Contact</h2></div>
 <p>Based in Toronto. Open to Winter and Summer 2027 software engineering internships.</p>
 <div class="email"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a><button aria-label="Copy email" id="copy" hidden><svg aria-hidden="true" class="icon copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg></button><small role="status"></small></div>
 <footer class="row"><div class="social"><a href="https://github.com/JihanChowdhury334" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.14-2.96-.11-.28-.5-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.62 1.51.23 2.63.12 2.91.71.77 1.14 1.76 1.14 2.96 0 4.23-2.58 5.15-5.03 5.43.4.35.75 1 .75 2.04v3c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
