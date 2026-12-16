@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI SRE Agent | Jihan Chowdhury</title>
+    <meta
+      name="description"
+      content="Rules beat the LLM in one comparison. The hybrid used 67% fewer tokens than the LLM alone.">
+    <link
+      rel="canonical"
+      href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
+    <meta
+      name="theme-color"
+      content="#0b0e14"
+      media="(prefers-color-scheme:dark)">
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme:light)">
+    <meta property="og:type" content="website">
+    <meta
+      property="og:url"
+      content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
+    <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
+    <meta
+      property="og:description"
+      content="Rules beat the LLM in one comparison. The hybrid used 67% fewer tokens than the LLM alone.">
+    <meta
+      property="og:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
+    <meta
+      property="og:image:alt"
+      content="AI SRE Agent. Rules 33/37, LLM 28/37. The hybrid resolved 36/37.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI SRE Agent | Jihan Chowdhury">
+    <meta
+      name="twitter:description"
+      content="Rules beat the LLM in one comparison. The hybrid used 67% fewer tokens than the LLM alone.">
+    <meta
+      name="twitter:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
+    <meta
+      name="twitter:image:alt"
+      content="AI SRE Agent. Rules 33/37, LLM 28/37. The hybrid resolved 36/37.">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <link
+      rel="preload"
+      href="/fonts/geist-mono.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (["dark", "light"].includes(t))
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip btn" href="#main">Skip to content</a>
+    <header>
+      <div class="bar">
+        <a href="/" class="brand" aria-label="JC Jihan Chowdhury home"
+          ><span>JC</span><b>Jihan Chowdhury</b></a
+        >
+        <nav aria-label="Sections">
+          <a href="/#experience">Experience</a><a href="/#projects">Projects</a
+          ><a href="/#education">Education</a><a href="/#contact">Contact</a>
+        </nav>
+        <select hidden aria-label="Colour theme">
+          <option value="auto">System</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+        <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+        <details>
+          <summary>Menu</summary>
+          <nav aria-label="Mobile sections">
+            <a href="/#experience">Experience</a
+            ><a href="/#projects">Projects</a><a href="/#education">Education</a
+            ><a href="/#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="detail" id="main">
+      <section>
+        <a class="back" href="/#sre">← Jihan Chowdhury · Projects</a>
+        <h1>AI SRE Agent</h1>
+        <p class="lead">
+          Rules beat the LLM in one comparison. The hybrid used 67% fewer tokens
+          than the LLM alone.
+        </p>
+        <div class="row actions">
+          <a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/tree/0bbb10197515496c5825f1d0d73a3de2a6bf7136"
+            >Source ↗</a
+          ><a href="mailto:jihanchowdhury334@gmail.com">Email</a
+          ><button type="button" hidden data-copy>Copy link</button
+          ><span role="status"></span
+          ><input type="text" aria-label="Project URL" readonly hidden>
+        </div>
+      </section>
+      <section id="benchmark" class="flow">
+        <h2>Did the fix actually work?</h2>
+        <p>
+          I injected six types of failures into a test store under load. I ran
+          each method once on the same 37 held-out scenarios. A correct service,
+          fault and action earned a point. The grader checked recovery
+          separately.
+        </p>
+        <div class="pair">
+          <table>
+            <caption>
+              December 9 · 37 scenarios
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Agent</th>
+                <th scope="col">Correct</th>
+                <th scope="col">Resolved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rules</th>
+                <td>33/37</td>
+                <td>32/37</td>
+              </tr>
+              <tr>
+                <th scope="row">ML</th>
+                <td>26/37</td>
+                <td>33/37</td>
+              </tr>
+              <tr>
+                <th scope="row">LLM</th>
+                <td>28/37</td>
+                <td>31/37</td>
+              </tr>
+              <tr>
+                <th scope="row">Hybrid</th>
+                <td>37/37</td>
+                <td>36/37</td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>
+              Mean cost per incident
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Agent</th>
+                <th scope="col">Time</th>
+                <th scope="col">Tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rules</th>
+                <td>6.2 s</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">ML</th>
+                <td>5.4 s</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">LLM</th>
+                <td>45.6 s</td>
+                <td>17,482</td>
+              </tr>
+              <tr>
+                <th scope="row">Hybrid</th>
+                <td>17.2 s</td>
+                <td>5,744</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b>Why 37 correct and only 36 resolved?</b> In
+          <a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json"
+            >one two-fault scenario</a
+          >, the hybrid rolled back a bad payments deploy but missed a memory
+          leak in users. The grader credited the rollback. The incident stayed
+          unresolved.
+        </p>
+        <p>
+          <b>35/37 is the more conservative estimate.</b> Timing changed the
+          classifier’s inputs. Combining predictions from the separate ML and
+          LLM runs offline gives 35/37 correct. Routing agreed with the live
+          hybrid in 32/37 cases. I’d repeat the trials before drawing
+          conclusions about accuracy.
+        </p>
+        <h3>When to call the model</h3>
+        <p>
+          XGBoost handles a case when confidence is at least 0.8 and its
+          prediction agrees with the anomaly signal. The hybrid sent 13/37 cases
+          to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds.
+        </p>
+        <div class="row">
+          <a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md"
+            >Benchmark report</a
+          ><a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/eval/grader.py"
+            >Grader</a
+          ><a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/agent/sre_agent/ml_agent.py"
+            >Routing code</a
+          >
+        </div>
+        <details>
+          <summary>Run settings and raw results</summary>
+          <p>
+            Each run used 20 requests per second, 60 seconds to settle and 30
+            seconds for the fault to develop. The rules run used commit
+            <code>80e1e98</code>. The others used <code>822f7f4</code>.
+            Evaluations automatically approved proposed actions.
+          </p>
+          <p>
+            I used 38 development scenarios. Two slow-database misses had
+            already informed a prompt change before they became part of the
+            held-out set. The rules were tuned on the same fault generator.
+          </p>
+          <div class="row">
+            <a
+              href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_baseline-test_20261209T175257Z.json"
+              >Rules JSON</a
+            ><a
+              href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_ml-test_20261209T190116Z.json"
+              >ML JSON</a
+            ><a
+              href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_llm-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T201010Z.json"
+              >LLM JSON</a
+            ><a
+              href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json"
+              >Hybrid JSON</a
+            >
+          </div>
+          <p>
+            In the separate three-model comparison with 12 seconds of fault
+            development, the best LLM score was 29/37. A later Ultra revision
+            scored 35/37 after changes to telemetry and prompts. That result is
+            independent of the hybrid sensitivity check above.
+          </p>
+          <div class="row">
+            <a
+              href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/README.md"
+              >Model comparison and later revisions</a
+            >
+          </div>
+        </details>
+      </section>
+      <section id="incident" class="flow">
+        <h2>A connection leak in payments</h2>
+        <p>
+          Replay of a real incident in the test store. The rule baseline
+          proposed the restart. I approved it on
+          <a href="https://github.com/JihanChowdhury334/ai-sre-agent/issues/6"
+            >GitHub Issue #6</a
+          >.
+        </p>
+        <div class="exhibit" id="replay">
+          <b>Payments · 5xx error rate above 5%</b>
+          <div class="pool" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p>All five connections were busy. 203 requests were waiting.</p>
+          <ol class="events">
+            <li>
+              <span class="time">+63s</span>
+              <div>
+                <b>Issue #6 opened</b><br>The rule baseline identifies a
+                connection leak in payments and proposes a restart.
+              </div>
+            </li>
+            <li>
+              <span class="time">+104s</span>
+              <div>
+                <b>Fix approved</b><br>I comment <code>/approve</code> on
+                GitHub to authorize the restart.
+              </div>
+            </li>
+            <li>
+              <span class="time">+111s</span>
+              <div>
+                <b>Payments restarted</b><br>The agent restarts the payments
+                container.
+              </div>
+            </li>
+            <li>
+              <span class="time">+113s</span>
+              <div>
+                <b>Service recovered</b><br>The agent verifies recovery and
+                closes the incident.
+              </div>
+            </li>
+          </ol>
+          <div hidden id="player">
+            <div class="row">
+              <button type="button">Replay</button
+              ><button type="button">Pause</button
+              ><button type="button">Previous</button
+              ><button type="button">Next</button
+              ><button type="button">Restart</button>
+            </div>
+            <p role="status"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Read the incident log</summary>
+          <pre>
+[incident] payments: db_connection_leak - payments: 5xx error rate above 5%
+Root cause: payments / db_connection_leak (confidence 0.6)
+restart payments: pool 5/5 in use, timeouts
+agent baseline, 10 tool calls, incident a415cb49
++63s  ticket opened  #6
++104s fix approved   @JihanChowdhury334
++111s fix applied    restart payments: ok
++113s resolved</pre>
+        </details>
+      </section>
+      <section class="flow">
+        <h2>How the agent investigates</h2>
+        <figure class="diagram exhibit">
+          <div><span>k6 load</span> → <span>orders</span></div>
+          <b>↙　↘</b>
+          <div><span>users</span><span>payments</span></div>
+          <b>↓</b>
+          <div><span>Postgres</span></div>
+          <small>All three services use Postgres.</small>
+          <hr>
+          <div>
+            <span>Prometheus metrics</span><span>Logs</span
+            ><span>Deploy history</span>
+          </div>
+          <b>↓</b>
+          <div><span>Agent</span> → <span>GitHub Issue</span></div>
+          <b>↓</b>
+          <div><span>Human approval</span> → <span>Restart</span></div>
+        </figure>
+        <p>
+          k6 sends requests to orders, which calls users and payments. Each
+          service connects to Postgres. Prometheus scrapes metrics. The agent
+          checks those metrics alongside logs and deployment history before it
+          proposes a fix.
+        </p>
+        <h3>Alert coverage</h3>
+        <p>
+          In the expanded December evaluation, seven rules detected
+          <b>65 of 70 fault scenarios</b> with a median detection time of 20.2
+          seconds. All five healthy controls stayed quiet. CPU saturation
+          accounted for the misses. The résumé reports an earlier 54/58 cohort.
+        </p>
+        <p>
+          I also ported the orders service to Java with Spring Boot. GitHub
+          Actions runs automated tests and evaluation gates against the running
+          stack.
+        </p>
+        <div class="row">
+          <a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/README.md"
+            >Alert evaluation</a
+          ><a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml"
+            >CI workflow</a
+          ><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions"
+            >Workflow runs</a
+          ><a
+            href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java"
+            >Java tests</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Jihan Chowdhury · Updated Dec 2026</span
+      ><a href="mailto:jihanchowdhury334@gmail.com">Email Jihan</a
+      ><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Library Platform | Jihan Chowdhury</title>
+    <meta
+      name="description"
+      content="Twenty readers tried to borrow the last copy at once. Only one loan was created.">
+    <link
+      rel="canonical"
+      href="https://jihan-portfolio-theta.vercel.app/projects/library/">
+    <meta
+      name="theme-color"
+      content="#0b0e14"
+      media="(prefers-color-scheme:dark)">
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme:light)">
+    <meta property="og:type" content="website">
+    <meta
+      property="og:url"
+      content="https://jihan-portfolio-theta.vercel.app/projects/library/">
+    <meta property="og:title" content="Library Platform | Jihan Chowdhury">
+    <meta
+      property="og:description"
+      content="Twenty readers tried to borrow the last copy at once. Only one loan was created.">
+    <meta
+      property="og:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/library/og.png">
+    <meta
+      property="og:image:alt"
+      content="Library Platform. Twenty concurrent requests, one copy and one loan.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Library Platform | Jihan Chowdhury">
+    <meta
+      name="twitter:description"
+      content="Twenty readers tried to borrow the last copy at once. Only one loan was created.">
+    <meta
+      name="twitter:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/library/og.png">
+    <meta
+      name="twitter:image:alt"
+      content="Library Platform. Twenty concurrent requests, one copy and one loan.">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <link
+      rel="preload"
+      href="/fonts/geist-mono.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (["dark", "light"].includes(t))
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip btn" href="#main">Skip to content</a>
+    <header>
+      <div class="bar">
+        <a href="/" class="brand" aria-label="JC Jihan Chowdhury home"
+          ><span>JC</span><b>Jihan Chowdhury</b></a
+        >
+        <nav aria-label="Sections">
+          <a href="/#experience">Experience</a><a href="/#projects">Projects</a
+          ><a href="/#education">Education</a><a href="/#contact">Contact</a>
+        </nav>
+        <select hidden aria-label="Colour theme">
+          <option value="auto">System</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+        <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+        <details>
+          <summary>Menu</summary>
+          <nav aria-label="Mobile sections">
+            <a href="/#experience">Experience</a
+            ><a href="/#projects">Projects</a><a href="/#education">Education</a
+            ><a href="/#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="detail" id="main">
+      <section>
+        <a class="back" href="/#library">← Jihan Chowdhury · Projects</a>
+        <h1>Library Platform</h1>
+        <p class="lead">
+          Twenty readers tried to borrow the last copy at once. Only one loan
+          was created.
+        </p>
+        <div class="row actions">
+          <a
+            href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/src/lib/loans.ts"
+            >Source ↗</a
+          ><a href="mailto:jihanchowdhury334@gmail.com">Email</a
+          ><button type="button" hidden data-copy>Copy link</button
+          ><span role="status"></span
+          ><input type="text" aria-label="Project URL" readonly hidden>
+        </div>
+      </section>
+      <section class="flow">
+        <h2>Make the inventory check atomic</h2>
+        <p>
+          Checking availability first and writing later leaves a window where
+          two requests can see the same copy. I used a conditional PostgreSQL
+          update that checks availability and decrements inventory in one
+          statement.
+        </p>
+        <div class="exhibit">
+          <b>Concurrency test expectation</b>
+          <p>
+            20 distinct readers → 1 copy → 1 successful loan and 19 unavailable
+            responses.
+          </p>
+        </div>
+        <p>
+          The inventory update and loan insert share a transaction. A partial
+          unique index prevents the same reader from holding two active loans
+          for one book. If that insert fails, the transaction rolls back the
+          inventory change too.
+        </p>
+        <div class="row">
+          <a
+            href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/src/lib/loans.ts#L67"
+            >Transaction</a
+          ><a
+            href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/drizzle/0001_invariants_and_indexes.sql"
+            >Index migration</a
+          ><a
+            href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/tests/loans.test.ts"
+            >Concurrency tests</a
+          >
+        </div>
+        <h3>Catalogue and borrowing</h3>
+        <p>
+          The
+          <a href="https://nextjs-university-library-ten.vercel.app/"
+            >UI demo</a
+          >
+          shows the catalogue. The transaction and tests above are pinned to
+          commit <code>6a1f6cb</code>. I haven’t verified which revision the
+          demo runs.
+        </p>
+        <figure class="shot">
+          <a class="zoom" href="/images/project-4.webp"
+            ><img
+              src="/images/project-4.webp"
+              width="1484"
+              height="850"
+              alt="Book catalogue with availability"
+              loading="lazy"></a>
+          <figcaption>
+            Book catalogue with availability · Select to enlarge
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="zoom" href="/images/project-5.webp"
+            ><img
+              src="/images/project-5.webp"
+              width="1199"
+              height="535"
+              alt="Borrowing options on the book detail page"
+              loading="lazy"></a>
+          <figcaption>
+            Borrowing options on the book detail page · Select to enlarge
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Jihan Chowdhury · Updated Dec 2026</span
+      ><a href="mailto:jihanchowdhury334@gmail.com">Email Jihan</a
+      ><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
