@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>League Insights AI | Jihan Chowdhury</title>
+    <meta
+      name="description"
+      content="Where do you keep losing fights? I led a team of three building season reports for 200+ monthly users.">
+    <link
+      rel="canonical"
+      href="https://jihan-portfolio-theta.vercel.app/projects/league/">
+    <meta
+      name="theme-color"
+      content="#0b0e14"
+      media="(prefers-color-scheme:dark)">
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme:light)">
+    <meta property="og:type" content="website">
+    <meta
+      property="og:url"
+      content="https://jihan-portfolio-theta.vercel.app/projects/league/">
+    <meta property="og:title" content="League Insights AI | Jihan Chowdhury">
+    <meta
+      property="og:description"
+      content="Where do you keep losing fights? I led a team of three building season reports for 200+ monthly users.">
+    <meta
+      property="og:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
+    <meta
+      property="og:image:alt"
+      content="League Insights AI. A map of 3,964 kill locations and season reports.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="League Insights AI | Jihan Chowdhury">
+    <meta
+      name="twitter:description"
+      content="Where do you keep losing fights? I led a team of three building season reports for 200+ monthly users.">
+    <meta
+      name="twitter:image"
+      content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
+    <meta
+      name="twitter:image:alt"
+      content="League Insights AI. A map of 3,964 kill locations and season reports.">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <link
+      rel="preload"
+      href="/fonts/geist-mono.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (["dark", "light"].includes(t))
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip btn" href="#main">Skip to content</a>
+    <header>
+      <div class="bar">
+        <a href="/" class="brand" aria-label="JC Jihan Chowdhury home"
+          ><span>JC</span><b>Jihan Chowdhury</b></a
+        >
+        <nav aria-label="Sections">
+          <a href="/#experience">Experience</a><a href="/#projects">Projects</a
+          ><a href="/#education">Education</a><a href="/#contact">Contact</a>
+        </nav>
+        <select hidden aria-label="Colour theme">
+          <option value="auto">System</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+        <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+        <details>
+          <summary>Menu</summary>
+          <nav aria-label="Mobile sections">
+            <a href="/#experience">Experience</a
+            ><a href="/#projects">Projects</a><a href="/#education">Education</a
+            ><a href="/#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main class="detail" id="main">
+      <section>
+        <a class="back" href="/#league">← Jihan Chowdhury · Projects</a>
+        <h1>League Insights AI</h1>
+        <p class="lead">
+          Where do you keep losing fights? I led a team of three building season
+          reports for 200+ monthly users.
+        </p>
+        <div class="row actions">
+          <a
+            href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py"
+            >Source ↗</a
+          ><a href="mailto:jihanchowdhury334@gmail.com">Email</a
+          ><button type="button" hidden data-copy>Copy link</button
+          ><span role="status"></span
+          ><input type="text" aria-label="Project URL" readonly hidden>
+        </div>
+      </section>
+      <section class="flow">
+        <h2>Where fights happened</h2>
+        <p>
+          This map plots kills, so dense areas show frequent kills. To tell
+          whether a player is losing fights there, I’d also need to compare
+          deaths and opportunities to fight.
+        </p>
+        <figure class="heat">
+          <a class="zoom" href="/images/project-2.webp"
+            ><img
+              src="/images/project-2.webp"
+              width="557"
+              height="573"
+              alt="3,964 kill locations on Summoner’s Rift. Brighter areas contain more kills."
+              loading="lazy"></a>
+          <figcaption>
+            3,964 kill locations on Summoner’s Rift. Brighter areas contain more
+            kills. · Select to enlarge
+          </figcaption>
+        </figure>
+        <h2>Working within Riot’s API limits</h2>
+        <p>
+          I built the Flask backend to fetch 1,000+ match records per player. A
+          semaphore limits concurrent work to 15. Requests back off on rate
+          limits, and the backend writes batches of 50 rows to PostgreSQL.
+        </p>
+        <p>
+          Amazon Bedrock generates the season recap from the collected records.
+          A partial history can skew the report even when the requests that
+          returned passed integrity checks.
+        </p>
+        <div class="row">
+          <a href="https://league-insights-ai.vercel.app/">Demo ↗</a
+          ><a
+            href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L417"
+            >Concurrency and batching</a
+          ><a
+            href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L56"
+            >Bedrock client</a
+          >
+        </div>
+        <figure class="shot">
+          <a class="zoom" href="/images/project-1.webp"
+            ><img
+              src="/images/project-1.webp"
+              width="806"
+              height="471"
+              alt="Season dashboard showing stats across 808 games"
+              loading="lazy"></a>
+          <figcaption>
+            Season dashboard showing stats across 808 games · Select to enlarge
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="zoom" href="/images/project-3.webp"
+            ><img
+              src="/images/project-3.webp"
+              width="695"
+              height="573"
+              alt="Generated recap of patterns in the player’s match history"
+              loading="lazy"></a>
+          <figcaption>
+            Generated recap of patterns in the player’s match history · Select
+            to enlarge
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Jihan Chowdhury · Updated Dec 2026</span
+      ><a href="mailto:jihanchowdhury334@gmail.com">Email Jihan</a
+      ><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
