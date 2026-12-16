@@ -623,7 +623,7 @@ dialog .canvas {
 html:has(dialog[open]) {
   overflow: hidden;
 }
-@media (min-width: 600px) {
+@container page (min-width: 600px) {
   main,
   .bar,
   footer {
@@ -653,7 +653,7 @@ html:has(dialog[open]) {
     font-size: 16px;
   }
 }
-@media (min-width: 960px) {
+@container page (min-width: 960px) {
   main,
   .bar,
   footer {
@@ -695,7 +695,7 @@ html:has(dialog[open]) {
     object-fit: contain;
   }
 }
-@media (min-width: 1100px) {
+@container page (min-width: 1100px) {
   #tldr {
     display: grid;
     grid-template-columns: 55fr 45fr;
@@ -709,7 +709,7 @@ html:has(dialog[open]) {
     font-size: 14px;
   }
 }
-@media (max-width: 365px) {
+@container page (max-width: 365px) {
   .bar {
     gap: 4px;
   }
@@ -873,7 +873,7 @@ dd + dt,
 #tldr h1 {
   font-size: clamp(36px, 9vw, 66px);
 }
-@media (min-width: 1100px) {
+@container page (min-width: 1100px) {
   #tldr h1 {
     font-size: clamp(54px, 5.15vw, 62px);
   }
@@ -906,7 +906,7 @@ dd + dt,
 .detail section p a {
   overflow-wrap: anywhere;
 }
-@media (min-width: 1100px) {
+@container page (min-width: 1100px) {
   .outcomes {
     font-size: 17px;
   }
@@ -920,9 +920,19 @@ dd + dt,
     font-size: 16px;
   }
 }
-@media (max-width: 380px) {
+@container page (max-width: 380px) {
   th,
   td {
     font-size: 13px;
   }
+}
+/* The layout follows effective content width, including magnified views. */
+body {
+  container: page / inline-size;
+}
+@container page (max-width: 480px) {
+  #tldr h1 {font-size: clamp(36px, 9cqw, 44px)}
+  .detail h1 {font-size:36px}
+  .role {font-size:17px}
+  .contact {font-size:18px}
 }
