@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const darkMq = matchMedia('(prefers-color-scheme: dark)');
-  root.classList.add('js');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* Theme: follows the system until the visitor picks one. */
   const themeBtn = $('#theme');
@@ -18,16 +18,16 @@
   darkMq.addEventListener('change', syncTheme);
   syncTheme();
 
-  /* Header border once scrolled, and the current section in the nav. */
+  /* Floating header and the current section in the nav. */
   const top = $('.top');
   const links = $$('nav a');
   const onScroll = () => {
-    top.classList.toggle('scrolled', scrollY > 8);
+    top.classList.toggle('scrolled', scrollY > 40);
     const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
     let current = null;
     for (const a of links) {
       const el = $(a.hash);
-      if (el && el.getBoundingClientRect().top < 140) current = a;
+      if (el && el.getBoundingClientRect().top < 160) current = a;
     }
     if (atEnd) current = links[links.length - 1];
     links.forEach(a => a === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -35,15 +35,81 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Gentle entrance for sections below the fold. */
+  /* Pointer spotlight: every card in a group lights up relative to the cursor. */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const group of $$('.bento, .timeline, #projects, .edu-grid, #contact')) {
+      const cards = $$('.tile, .card', group);
+      let frame = 0, px = 0, py = 0;
+      const paint = () => {
+        frame = 0;
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', (px - r.left) + 'px');
+          c.style.setProperty('--my', (py - r.top) + 'px');
+        }
+      };
+      group.addEventListener('pointermove', e => {
+        px = e.clientX; py = e.clientY;
+        if (!frame) frame = requestAnimationFrame(paint);
+      });
+      group.addEventListener('pointerenter', () => group.classList.add('spot'));
+      group.addEventListener('pointerleave', () => group.classList.remove('spot'));
+    }
+  }
+
+  /* Entrance for content below the fold, and the metric bars. */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.proof, .job, .project, .more, .two > div, .contact').forEach(el => {
-      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); }
+    $$('.sec-head, .job, .project, .more, .edu-grid > .card, .contact').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) el.classList.add('reveal');
+      io.observe(el);
     });
+    $$('.bars').forEach(el => io.observe(el));
+  } else {
+    $$('.bars').forEach(el => el.classList.add('in'));
   }
+
+  /* Terminal: replays the real incident output line by line. */
+  const term = $('.term');
+  const lines = $$('.ln', term);
+  const replay = $('#replay');
+  let playing = false;
+  const play = async () => {
+    if (playing) return;
+    playing = true;
+    replay.disabled = true;
+    lines.forEach(l => l.classList.remove('on'));
+    term.classList.add('typing');
+    await wait(350);
+    for (const l of lines) {
+      const n = Math.max(1, l.textContent.length);
+      const ms = l.classList.contains('gap') ? 0 : l.classList.contains('ev') ? 200 : Math.min(600, n * 9);
+      l.style.setProperty('--n', n);
+      l.style.setProperty('--d', ms + 'ms');
+      l.classList.add('on');
+      await wait(ms + (l.classList.contains('ev') ? 320 : 110));
+    }
+    term.classList.remove('typing');
+    lines.forEach(l => l.classList.remove('on'));
+    playing = false;
+    replay.disabled = false;
+  };
+  if (!reduced.matches) {
+    replay.hidden = false;
+    replay.onclick = play;
+    play();
+  }
+
+  /* Local time in Toronto. */
+  const clock = $('#clock');
+  try {
+    const fmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
+    const tick = () => { clock.textContent = fmt.format(new Date()).replace('a.m.', 'AM').replace('p.m.', 'PM'); };
+    tick();
+    setInterval(tick, 30000);
+  } catch (e) {}
 
   /* Architecture walkthrough: steps 1-6 while the figure is on screen. */
   const diagram = $('#diagram');
@@ -77,13 +143,16 @@
   };
   settle(0);
   raceBtn.hidden = false;
-  raceBtn.onclick = () => {
+  raceBtn.onclick = async () => {
     const winner = Math.floor(Math.random() * 20);
     if (reduced.matches) { settle(winner); return; }
     raceBtn.disabled = true;
-    nodes.forEach(n => { n.className = 'try'; });
+    nodes.forEach(n => { n.className = ''; });
     out.textContent = '20 requests in flight…';
-    setTimeout(() => { settle(winner); raceBtn.disabled = false; }, 650);
+    for (const n of nodes) { n.className = 'try'; await wait(18); }
+    await wait(350);
+    settle(winner);
+    raceBtn.disabled = false;
   };
 
   /* Lightbox for screenshots and the CPU schematic. */
@@ -124,5 +193,5 @@
     };
   }
 
-  addEventListener('beforeprint', () => $$('.reveal').forEach(el => el.classList.add('in')));
+  addEventListener('beforeprint', () => $$('.reveal, .bars').forEach(el => el.classList.add('in')));
 })();
