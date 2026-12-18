@@ -237,8 +237,7 @@ nav a:hover {
   text-decoration: underline;
 }
 select {
-  width: 78px;
-  padding-inline: 5px;
+  padding-inline: 8px 4px;
 }
 .skip {
   position: fixed;
@@ -457,6 +456,18 @@ td {
   width: var(--score);
   height: 14px;
   background: var(--accent);
+}
+.chart .rules {
+  --score: calc(33 / 37 * 100%);
+}
+.chart .ml {
+  --score: calc(26 / 37 * 100%);
+}
+.chart .llm {
+  --score: calc(28 / 37 * 100%);
+}
+.chart .hybrid {
+  --score: 100%;
 }
 .chart .hybrid:after {
   background: var(--good);
