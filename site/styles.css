@@ -1062,7 +1062,7 @@ main {
   background: transparent;
 }
 .bars th:first-child {
-  width: 6.4em;
+  width: 6.8em;
 }
 .bars th.num,
 .bars td.num {
@@ -1071,6 +1071,7 @@ main {
 .bars tbody th {
   color: var(--sub);
   font-weight: 400;
+  white-space: nowrap;
 }
 .sr {
   position: absolute;
@@ -2124,6 +2125,7 @@ details.more-info pre {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
   .js .rv {
     opacity: 1;
