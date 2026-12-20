@@ -1218,6 +1218,9 @@ main {
 .race .btn {
   justify-self: start;
 }
+.doc .race {
+  max-width: 460px;
+}
 
 /* more */
 .sub-h {
