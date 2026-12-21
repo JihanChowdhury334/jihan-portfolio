@@ -1808,6 +1808,8 @@ details.more-info pre {
 .gallery .shot img,
 .wide-shot img {
   aspect-ratio: auto;
+  /* Fall back to the width/height attributes so space is reserved before the image loads */
+  aspect-ratio: revert-layer;
   object-fit: contain;
 }
 .gallery {
