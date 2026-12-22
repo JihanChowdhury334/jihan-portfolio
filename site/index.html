@@ -6,8 +6,8 @@
 <title>Jihan Chowdhury | AI and Backend Software Engineer</title>
 <meta name="description" content="Jihan Chowdhury builds production LLM tools and the tests, evals and checks that keep them correct. AI Engineer Intern at Hitachi, Computer Software Engineering at TMU, 3.77 GPA. Open to Winter and Summer 2027 internships.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/">
-<meta name="theme-color" content="#08090c" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/">
 <meta property="og:title" content="Jihan Chowdhury | AI and Backend Software Engineer">
@@ -35,16 +35,16 @@
 }
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add("js");
 try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
 </script>
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/site.js"></script>
+<script type="module" src="/home.js"></script>
 </head>
-<body>
+<body class="home">
 <svg class="sprite" width="0" height="0" aria-hidden="true">
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -60,276 +60,237 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-<section class="mbar" aria-label="Quick links">
-  <a class="brand" href="#top"><span class="mono-mark" aria-hidden="true">JC</span><span class="brand-name">Jihan Chowdhury</span></a>
-  <div class="mbar-actions">
-    <button class="icon-btn" type="button" data-palette hidden aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
-    <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
-    <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Jihan Chowdhury</a>
+    <nav class="toc" aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <div class="bar-actions">
+      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
+      <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero field" id="top" aria-label="Introduction">
+  <div class="wrap hero-in">
+    <div class="who">
+      <p class="open">Open to Winter and Summer 2027 internships</p>
+      <h1>Jihan Chowdhury</h1>
+      <p class="role">AI Engineer Intern at Hitachi. Computer Software Engineering at Toronto Metropolitan University.</p>
+      <ul class="facts">
+        <li><b class="gpa">3.77</b><span>GPA</span></li>
+        <li><b>4 terms</b><span>on the Dean’s List</span></li>
+        <li><b>Apr 2028</b><span>graduation</span></li>
+      </ul>
+      <p class="pitch">I build production LLM tools and the tests, evals and checks that keep them correct.</p>
+      <div class="cta">
+        <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf"><svg><use href="#i-doc"/></svg>Résumé</a>
+        <a class="btn" href="mailto:jihanchowdhury334@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a>
+        <a class="btn quiet" href="https://github.com/JihanChowdhury334">GitHub</a>
+      </div>
+    </div>
+
+    <section class="sys" id="system" aria-label="Live system" data-mode="idle">
+      <div class="sys-msg" role="status">
+        <p class="sys-t">My AI agent keeps this test shop running.</p>
+        <p class="sys-d">Each dot is a customer request. When something breaks, the agent finds which service caused it.</p>
+      </div>
+      <div class="sys-map">
+        <canvas aria-hidden="true"></canvas>
+        <button class="node n-orders" type="button" data-svc="orders" disabled><b>orders</b><span>healthy</span></button>
+        <button class="node n-users" type="button" data-svc="users" disabled><b>users</b><span>healthy</span></button>
+        <button class="node n-payments" type="button" data-svc="payments" disabled><b>payments</b><span>healthy</span></button>
+        <button class="node n-postgres" type="button" data-svc="postgres" disabled><b>postgres</b><span>shared database</span></button>
+      </div>
+      <div class="sys-foot">
+        <button class="btn primary" type="button" data-break hidden>Break something</button>
+        <button class="btn quiet" type="button" data-pause hidden>Pause</button>
+        <p class="score" hidden></p>
+      </div>
+      <p class="sys-src">Alerts, readings and agent answers come from <a href="/projects/sre/">recorded test runs</a>. The moving dots are an illustration.</p>
+    </section>
   </div>
 </section>
-<div class="shell" id="top">
-  <header class="side">
-    <div class="side-main">
-      <p class="status"><span class="dot" aria-hidden="true"></span>Open to Winter &amp; Summer 2027 internships</p>
-      <h1>Jihan Chowdhury</h1>
-      <p class="role">AI Engineer Intern at <b>Hitachi</b></p>
-      <p class="pitch">I build production LLM tools and the tests, evals and checks that keep them correct.</p>
-      <ul class="facts">
-        <li><b class="gpa">3.77 GPA</b><span>Computer Software Engineering, Toronto Metropolitan University</span></li>
-        <li><b>Dean’s List</b><span>4 terms · Graduating Apr 2028</span></li>
-      </ul>
-      <nav class="toc" aria-label="Sections">
-        <a href="#experience"><span class="n">01</span><span class="ln" aria-hidden="true"></span>Experience</a>
-        <a href="#projects"><span class="n">02</span><span class="ln" aria-hidden="true"></span>Projects</a>
-        <a href="#education"><span class="n">03</span><span class="ln" aria-hidden="true"></span>Education &amp; skills</a>
-        <a href="#contact"><span class="n">04</span><span class="ln" aria-hidden="true"></span>Contact</a>
-      </nav>
-    </div>
-    <div class="side-foot">
-      <div class="cta">
-        <a class="btn primary" href="/Jihan_Chowdhury_Resume.pdf"><svg><use href="#i-doc"/></svg>Résumé (PDF)</a>
-        <a class="btn" href="mailto:jihanchowdhury334@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
-      </div>
-      <div class="socials">
-        <a class="icon-btn" href="https://github.com/JihanChowdhury334" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/jihanchowdhury334/" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
-        <span class="sep desk" aria-hidden="true"></span>
-        <button class="icon-btn desk" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
-        <button class="kbd-btn" type="button" data-palette hidden><svg><use href="#i-search"/></svg>Search<kbd data-kbd>Ctrl K</kbd></button>
-      </div>
-    </div>
-  </header>
 
-  <main id="main">
-    <section id="about" class="sec" aria-label="About">
-      <p class="intro">I’m the sole engineer building LLM tools for <b>Hitachi Rail’s</b> procurement and supply chain team, and a Computer Software Engineering student at <b>Toronto Metropolitan University</b>. I care most about what happens after the demo: evals, validation and guardrails that catch the model when it’s wrong.</p>
-      <ul class="stats">
-        <li class="stat"><b>4</b><span>production LLM tools shipped at Hitachi</span></li>
-        <li class="stat"><b>20–30h</b><span>saved per month (estimated)</span></li>
-        <li class="stat"><b>0→235</b><span>tests across 3 untested codebases</span></li>
-        <li class="stat"><b>37/37</b><span>held-out incidents diagnosed by my hybrid agent</span></li>
-      </ul>
-    </section>
-
-    <section id="experience" class="sec" aria-labelledby="h-exp">
-      <h2 id="h-exp" class="sec-h"><span class="n">01</span>Experience</h2>
-      <article class="card job spot">
-        <header class="job-h">
-          <div>
-            <h3>AI Engineer Intern <span class="at">· Hitachi</span></h3>
-            <p class="meta">Hitachi Rail procurement &amp; supply chain · Full-time · Toronto, ON</p>
-          </div>
-          <p class="when">Feb 2026 – Present</p>
-        </header>
+<section id="experience" class="band" aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp">Experience</h2>
+    <div class="job">
+      <header class="job-h">
+        <h3>AI Engineer Intern, Hitachi</h3>
+        <p class="meta">Hitachi Rail procurement and supply chain<br>Full-time, Toronto, ON<br>Feb 2026 – Present</p>
         <p class="lead">I built and shipped <b>4 production LLM tools</b> as the team’s sole engineer. They process invoices, supplier replies, shipping documents and vendor quotes.</p>
-        <ul class="wins">
-          <li><b>20–30 hours a month saved</b> (estimated) across 300–500 invoices a month. An LLM pipeline reads emailed invoices, queries SAP read-only and may only assign projects from an approved code list.</li>
-          <li><b>Caught a silent LLM regression</b> after a model update, then added checksum and PDF-text validation to catch misreads.
-            <figure class="regress" aria-label="Regression and validation results">
-              <div class="rg-row"><span class="rg-k">Before update</span><span class="rg-bar"><i class="w100"></i></span><span class="rg-v">150/150</span></div>
-              <div class="rg-row bad"><span class="rg-k">After update</span><span class="rg-bar"><i class="w77"></i></span><span class="rg-v">115/150</span></div>
-              <figcaption>Tracking IDs read correctly. The validation flags <b>36/36 misreads with 0 false positives</b>.</figcaption>
-            </figure>
-          </li>
-          <li><b>0 → 235 tests</b> across 3 untested codebases. I built offline eval harnesses that replay recorded model outputs in CI, proving refactors output-identical on <b>30,484 rows</b>.</li>
-          <li><b>A shared LLM client library</b> for all 4 tools: retries, a circuit breaker, schema-enforced JSON, a response cache and a cost and latency ledger, with <b>96% test coverage</b>.</li>
-          <li><b>A PDF redaction editor</b> where the LLM only selects OCR word IDs and code makes every pixel edit. A geometric check over <b>542 replayed pages</b> caught a leak the LLM verifier missed.</li>
-        </ul>
-        <ul class="chips">
-          <li>Python</li><li>Azure OpenAI</li><li>Pydantic</li><li>SQLite</li><li>pytest</li><li>SAP</li><li>OCR</li>
-        </ul>
-      </article>
-    </section>
+        <p class="stack">Python, Azure OpenAI, Pydantic, SQLite, pytest, SAP, OCR</p>
+      </header>
 
-    <section id="projects" class="sec" aria-labelledby="h-proj">
-      <h2 id="h-proj" class="sec-h"><span class="n">02</span>Projects</h2>
+      <figure class="regress" id="regress" data-view="after">
+        <div class="fig-h">
+          <h4>I caught a silent LLM regression</h4>
+          <div class="seg" role="group" aria-label="Model version" hidden>
+            <button type="button" data-view="before" aria-pressed="false">Before the update</button>
+            <button type="button" data-view="after" aria-pressed="true">After the update</button>
+          </div>
+        </div>
+        <div class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i></div>
+        <p class="rg-out"><b data-rg>115 of 150</b> tracking IDs read correctly <span data-rg-when>after a model update</span>, down from 150 of 150.</p>
+        <figcaption>I then added checksum and PDF-text validation, which flags <b>36 of 36 misreads with 0 false positives</b>. One square is one tracking ID. Which squares turn orange is illustrative.</figcaption>
+      </figure>
+    </div>
 
-      <article id="sre" class="card project feature spot">
-        <header class="p-h">
-          <p class="kicker">Applied AI · Infrastructure <span class="when">Dec 2026 – Present</span></p>
+    <dl class="proof">
+      <div><dt>20–30 h</dt><dd><b>saved a month (estimated)</b> across 300–500 invoices a month. An LLM pipeline reads emailed invoices, queries SAP read-only and may only assign projects from an approved code list.</dd></div>
+      <div><dt>0 to 235</dt><dd><b>tests across 3 untested codebases.</b> I built offline eval harnesses that replay recorded model outputs in CI, proving refactors output-identical on 30,484 rows.</dd></div>
+      <div><dt>96%</dt><dd><b>test coverage on the LLM client library all 4 tools share.</b> It handles retries, a circuit breaker, schema-enforced JSON, a response cache and a cost and latency ledger.</dd></div>
+      <div><dt>542</dt><dd><b>replayed pages checked for redaction leaks.</b> In my PDF editor the LLM only selects OCR word IDs and code makes every pixel edit. A geometric check caught a leak the LLM verifier missed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="projects" class="band alt" aria-labelledby="h-proj">
+  <div class="wrap">
+    <h2 id="h-proj">Projects</h2>
+
+    <article id="sre" class="proj">
+      <header class="proj-h">
+        <div>
           <h3><a href="/projects/sre/">AI SRE Agent</a></h3>
-          <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. It is paged with only the alert text, finds the root cause and proposes a fix that a human approves.</p>
-        </header>
-
-        <div class="term" id="run" data-state="done">
-          <div class="term-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="term-title">Recorded run · connection leak in orders</span>
-            <span class="pill" data-pill>Recovered</span>
-          </div>
-          <ol class="run">
-            <li class="ev ok" data-t="0"><span class="t">t0</span><span class="c">Normal traffic</span><span class="r"><b class="good">100.0%</b> of 120 customer requests succeeded</span></li>
-            <li class="ev bad" data-t="0"><span class="t">fault</span><span class="c">Injected: <b>db_conn_leak</b> in orders</span><span class="r">The agent can’t see this. <b class="bad">31.1%</b> of 212 requests succeeded</span></li>
-            <li class="ev page" data-t="0"><span class="t">page</span><span class="c">“orders: 5xx error rate above 5%”</span><span class="r">The only text the agent receives</span></li>
-            <li data-t="2.9"><span class="t">2.9s</span><span class="c">list_services()</span><span class="r">users=up orders=up payments=up</span></li>
-            <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(orders)</span><span class="r">p95 <b class="bad">4850 ms</b> · 5xx <b class="bad">100%</b> · pool <b class="bad">5/5</b>, 363 waiting</span></li>
-            <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(users)</span><span class="r">p95 9 ms · 5xx 0% · pool 0/5</span></li>
-            <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(payments)</span><span class="r">p95 10 ms · 5xx 0% · pool 0/5</span></li>
-            <li data-t="22.6"><span class="t">22.6s</span><span class="c">get_error_logs(orders)</span><span class="r">501 lines · PoolTimeout: couldn’t get a connection after 2.00 sec</span></li>
-            <li data-t="22.6"><span class="t">22.6s</span><span class="c">get_recent_deploys(orders)</span><span class="r">no deploys in window</span></li>
-            <li class="ev act" data-t="34.3"><span class="t">34.3s</span><span class="c">propose_remediation(orders, restart)</span><span class="r"><b class="good">approved</b> · container restarted, healthy after 6.3 s</span></li>
-            <li data-t="41.2"><span class="t">41.2s</span><span class="c">get_service_metrics(orders)</span><span class="r">p95 10 ms · 5xx 0% · pool 0/5</span></li>
-            <li data-t="47.9"><span class="t">47.9s</span><span class="c">submit_diagnosis(orders, db_connection_leak, 0.95)</span><span class="r">9 tool calls in 47.93 s</span></li>
-            <li class="ev ok" data-t="47.9"><span class="t">done</span><span class="c">Root cause matches the injected fault</span><span class="r"><b class="good">100.0%</b> of 120 requests succeeded after the fix</span></li>
-          </ol>
-          <div class="term-foot">
-            <span class="clock" aria-hidden="true">t = <b data-clock>47.9</b>s</span>
-            <button class="btn ghost sm" type="button" data-replay hidden><svg><use href="#i-play"/></svg>Replay run</button>
-          </div>
+          <p class="meta">Applied AI and infrastructure, Dec 2026 – Present</p>
         </div>
-        <p class="src">Transcript of <a href="https://github.com/JihanChowdhury334/ai-sre-agent#ai-sre-agent">one real run</a> of the LLM agent against the Docker stack. The replay runs about 4× faster than real time.</p>
+        <p class="lead">An AI on-call engineer. It is paged with only the alert text, finds the root cause and proposes a fix that a human approves. I scored four versions of it on 37 held-out incidents, including three false alarms.</p>
+      </header>
 
-        <div class="bench">
-          <p class="bench-h">Same 37 held-out fault scenarios, one run each</p>
-          <table class="bars">
-            <caption class="sr">Scenarios fully correct out of 37, and LLM tokens used per incident</caption>
-            <thead><tr><th scope="col">Agent</th><th scope="col">Fully correct</th><th scope="col" class="num">Tokens</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Rule-based</th><td class="br-cell"><i class="br w89"></i><b>33/37</b></td><td class="num">0</td></tr>
-              <tr><th scope="row">ML only</th><td class="br-cell"><i class="br w70"></i><b>26/37</b></td><td class="num">0</td></tr>
-              <tr><th scope="row">LLM only</th><td class="br-cell"><i class="br w76"></i><b>28/37</b></td><td class="num">17,482</td></tr>
-              <tr class="win"><th scope="row">Hybrid</th><td class="br-cell"><i class="br w100"></i><b>37/37</b></td><td class="num">5,744</td></tr>
-            </tbody>
-          </table>
-          <p class="note">The hybrid answers from the ML model when it is at least 80% confident and hands the rest to the LLM, using 3× fewer tokens. With one run of 37 scenarios, part of that is luck: combining the separate runs gives a more careful <b>35/37</b>.</p>
+      <div class="mx-wrap">
+        <table class="mx" id="matrix">
+          <caption>37 held-out incidents, one run each. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Tokens each</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rules</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>33/37</td><td>0</td></tr>
+            <tr><th scope="row">ML only</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>26/37</td><td>0</td></tr>
+            <tr><th scope="row">LLM only</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>28/37</td><td>17,482</td></tr>
+            <tr class="win"><th scope="row">My hybrid</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>37/37</td><td>5,744</td></tr>
+          </tbody>
+          <tfoot hidden><tr><th scope="row"><label for="scrub">Look closer</label></th><td><input id="scrub" type="range" min="1" max="37" value="4"></td></tr></tfoot>
+        </table>
+        <div class="mx-read" id="mx-read"><div class="rd-q"><p><b>Incident 4 of 37</b></p><p>Alert: “orders: checkout p95 latency above 300 ms”</p><p>Real cause: postgres, slow database</p></div><ul class="rd-a"><li class="x"><b>Rules</b><span>orders, connection leak</span><span>restart</span><span>8.6 s</span></li><li class="ok"><b>ML only</b><span>postgres, slow database</span><span>page a human</span><span>0.9 s</span></li><li class="x"><b>LLM only</b><span>orders, connection leak</span><span>restart</span><span>51.3 s</span></li><li class="ok"><b>My hybrid</b><span>postgres, slow database</span><span>page a human</span><span>0.8 s</span></li></ul></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p><b>Why the hybrid wins.</b> It answers from the ML model when that is at least 80% confident and hands the rest to the LLM, using 3× fewer tokens. With one run of 37 incidents, part of the perfect score is luck: combining the separate runs gives a more careful <b>35/37</b>.</p>
+          <p class="stack">Python, XGBoost, LLMs, Docker, Prometheus, Spring Boot, GitHub Actions</p>
+          <p class="links"><a class="go" href="/projects/sre/">Read the case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a></p>
         </div>
-
-        <ul class="wins compact">
-          <li>Trained an <b>XGBoost root-cause classifier to 98% accuracy</b> on 300 synthetic incidents.</li>
+        <ul class="wins">
+          <li>Trained an XGBoost root-cause classifier to <b>98% accuracy</b> on 300 synthetic incidents.</li>
           <li>Seven Prometheus alert rules caught <b>65 of 70</b> fault scenarios, with a median detection time of 20.2 s.</li>
-          <li>Calls tools through Claude, Bedrock or OpenAI and needs <b>human approval</b> before any fix. An MCP server exposes the same tools, observe and propose only.</li>
+          <li>Calls tools through Claude, Bedrock or OpenAI. <b>A human approves every fix.</b> An MCP server exposes the same tools, observe and propose only.</li>
           <li>GitHub Actions CI with an <b>eval accuracy gate</b>, a Spring Boot build and Trivy image scans.</li>
         </ul>
-        <div class="p-foot">
-          <ul class="chips"><li>Python</li><li>XGBoost</li><li>LLMs</li><li>Docker</li><li>Prometheus</li><li>Spring Boot</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a class="go" href="/projects/sre/">Case study<svg><use href="#i-arrow"/></svg></a>
-            <a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article id="league" class="card project spot">
-        <a class="shot zoom" href="/images/project-2.webp"><img src="/images/project-2.webp" width="557" height="573" alt="Heatmap of 3,964 kill locations on Summoner’s Rift. Brighter areas contain more kills." loading="lazy"></a>
-        <div class="p-body">
-          <p class="kicker">Full-stack · Data <span class="when">Nov 2025 – Jan 2026</span></p>
-          <h3><a href="/projects/league/">League Insights AI</a></h3>
-          <p class="lead">Season reports for League of Legends players, with <b>200+ monthly users</b>. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports.</p>
-          <ul class="wins compact">
-            <li>Pulls <b>1,000+ matches per player</b> from Riot’s rate-limited API with async requests, bounded concurrency and exponential backoff.</li>
-            <li>The heatmap plots 3,964 kills from one player’s season.</li>
-          </ul>
-          <div class="p-foot">
-            <ul class="chips"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>AWS Bedrock</li><li>Next.js</li></ul>
-            <div class="links">
-              <a class="go" href="/projects/league/">Case study<svg><use href="#i-arrow"/></svg></a>
-              <a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a>
-              <a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source<svg><use href="#i-ext"/></svg></a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article id="library" class="card project spot">
-        <div class="race" id="race">
-          <p class="race-h">20 readers, 1 copy left</p>
-          <ol class="cells" aria-hidden="true">
-            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-            <li></li><li></li><li></li><li class="won"></li><li></li><li></li><li></li><li></li><li></li><li></li>
-          </ol>
-          <p class="race-out" role="status"><b>1 loan created</b> · 19 told “unavailable”</p>
-          <button class="btn ghost sm" type="button" data-race hidden><svg><use href="#i-play"/></svg>Send 20 requests</button>
-        </div>
-        <div class="p-body">
-          <p class="kicker">Backend · Concurrency <span class="when">Oct – Nov 2025</span></p>
-          <h3><a href="/projects/library/">Library Platform</a></h3>
-          <p class="lead">A university library app where the copy count has to stay correct under load.</p>
-          <ul class="wins compact">
-            <li><b>Prevented double-booking</b> with a conditional UPDATE and a partial unique index. A test firing 20 simultaneous requests for one copy creates exactly one loan.</li>
-            <li><b>Closed 3 authorization gaps</b>, including an endpoint leaking other users’ names and emails.</li>
-          </ul>
-          <div class="p-foot">
-            <ul class="chips"><li>Next.js 15</li><li>TypeScript</li><li>PostgreSQL</li><li>Drizzle ORM</li><li>NextAuth</li></ul>
-            <div class="links">
-              <a class="go" href="/projects/library/">Case study<svg><use href="#i-arrow"/></svg></a>
-              <a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/tests/loans.test.ts">The test<svg><use href="#i-ext"/></svg></a>
-              <a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/tree/6a1f6cb738a585e55426b474c2d8f94219cf3c6d">Source<svg><use href="#i-ext"/></svg></a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <h3 class="sub-h">Earlier work</h3>
-      <div class="more">
-        <article class="card mini spot" id="cpu">
-          <p class="kicker">Hardware · VHDL</p>
-          <h4>8-bit CPU on an FPGA</h4>
-          <p>Registers, a state machine, a 3-to-8 decoder and an ALU in VHDL, with seven-segment output.</p>
-          <a class="zoom mini-shot" href="/images/waveform.png"><img src="/images/waveform.png" width="1786" height="634" alt="ALU timing trace. The opcode steps through each operation while the register inputs stay fixed." loading="lazy"></a>
-          <a class="go" href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch">Source<svg><use href="#i-ext"/></svg></a>
-        </article>
-        <article class="card mini spot" id="database">
-          <p class="kicker">Databases · Oracle SQL</p>
-          <h4>E-commerce database</h4>
-          <p>A normalized Oracle schema with a PHP interface and Unix scripts that create the tables and seed the data.</p>
-          <a class="go" href="https://github.com/JihanChowdhury334/E-Commerce-DBMS">Source<svg><use href="#i-ext"/></svg></a>
-        </article>
-        <article class="card mini spot" id="maze">
-          <p class="kicker">Embedded · Assembly</p>
-          <h4>Maze robot</h4>
-          <p>With a partner, an assembly state machine that filters noisy sensor readings so the robot can follow a line.</p>
-        </article>
       </div>
-    </section>
+    </article>
 
-    <section id="education" class="sec" aria-labelledby="h-edu">
-      <h2 id="h-edu" class="sec-h"><span class="n">03</span>Education &amp; skills</h2>
-      <article class="card edu spot">
-        <div class="edu-h">
-          <div>
-            <h3>Toronto Metropolitan University</h3>
-            <p class="meta">Bachelor of Engineering, Computer Software Engineering · Toronto, ON</p>
+    <article id="league" class="proj split">
+      <figure class="map">
+        <a class="zoom" href="/images/kill-map.webp"><img src="/images/kill-map.webp" width="487" height="487" alt="3,964 kill locations plotted on Summoner’s Rift. They are densest along the middle and bottom lanes." loading="lazy"></a>
+        <figcaption>3,964 kills from one player’s season</figcaption>
+      </figure>
+      <div class="proj-b">
+        <h3><a href="/projects/league/">League Insights AI</a></h3>
+        <p class="meta">Full-stack and data, Nov 2025 – Jan 2026</p>
+        <p class="lead">Season reports for League of Legends players, with <b>200+ monthly users</b>. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports.</p>
+        <ul class="wins">
+          <li>Pulls <b>1,000+ matches per player</b> from Riot’s rate-limited API with async requests, bounded concurrency and exponential backoff.</li>
+        </ul>
+        <p class="stack">Python, Flask, PostgreSQL, AWS Bedrock, Next.js</p>
+        <p class="links"><a class="go" href="/projects/league/">Read the case study<svg><use href="#i-arrow"/></svg></a><a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source<svg><use href="#i-ext"/></svg></a></p>
+      </div>
+    </article>
+
+    <article id="library" class="proj split flip">
+      <div class="race" id="race" data-code="new">
+        <div class="fig-h">
+          <h4>20 readers, 1 copy left</h4>
+          <div class="seg" role="group" aria-label="Which code runs" hidden>
+            <button type="button" data-code="old" aria-pressed="false">Old code</button>
+            <button type="button" data-code="new" aria-pressed="true">My fix</button>
           </div>
-          <p class="when">Sep 2023 – Apr 2028</p>
         </div>
-        <div class="edu-stats">
-          <p><b>3.77</b><span>GPA</span></p>
-          <p><b>4 terms</b><span>Dean’s List: semesters 1, 2, 3 and 5</span></p>
-        </div>
-        <p class="course"><span>Coursework</span>Object-Oriented Design · Algorithms &amp; Data Structures · Database Systems · Software Systems</p>
+        <div class="readers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="won"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="race-out" role="status"><b>1 loan created.</b> 19 readers told “unavailable”.</p>
+        <button class="btn primary" type="button" data-race hidden>Send 20 requests</button>
+        <p class="src">Illustration of what the concurrency test checks.</p>
+      </div>
+      <div class="proj-b">
+        <h3><a href="/projects/library/">Library Platform</a></h3>
+        <p class="meta">Backend and concurrency, Oct – Nov 2025</p>
+        <p class="lead">A university library app where the copy count has to stay correct under load.</p>
+        <ul class="wins">
+          <li><b>Prevented double-booking</b> with a conditional UPDATE and a partial unique index. A test firing 20 simultaneous requests for one copy creates exactly one loan.</li>
+          <li><b>Closed 3 authorization gaps</b>, including an endpoint leaking other users’ names and emails.</li>
+        </ul>
+        <p class="stack">Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, NextAuth</p>
+        <p class="links"><a class="go" href="/projects/library/">Read the case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/tests/loans.test.ts">The test<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/tree/6a1f6cb738a585e55426b474c2d8f94219cf3c6d">Source<svg><use href="#i-ext"/></svg></a></p>
+      </div>
+    </article>
+
+    <h3 class="sub-h">Earlier work</h3>
+    <div class="more">
+      <article id="cpu">
+        <h4>8-bit CPU on an FPGA</h4>
+        <p>Registers, a state machine, a 3-to-8 decoder and an ALU in VHDL, with seven-segment output.</p>
+        <p class="links"><a href="https://github.com/JihanChowdhury334/8bit-cpu-from-scratch">Source<svg><use href="#i-ext"/></svg></a><a class="zoom" href="/images/waveform.png" data-alt="ALU timing trace. The opcode steps through each operation while the register inputs stay fixed.">Timing trace</a></p>
       </article>
+      <article id="database">
+        <h4>E-commerce database</h4>
+        <p>A normalized Oracle schema with a PHP interface and Unix scripts that create the tables and seed the data.</p>
+        <p class="links"><a href="https://github.com/JihanChowdhury334/E-Commerce-DBMS">Source<svg><use href="#i-ext"/></svg></a></p>
+      </article>
+      <article id="maze">
+        <h4>Maze robot</h4>
+        <p>With a partner, an assembly state machine that filters noisy sensor readings so the robot can follow a line.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="band" aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu">Education and skills</h2>
+    <div class="edu">
+      <div class="edu-l">
+        <h3>Toronto Metropolitan University</h3>
+        <p class="meta">Bachelor of Engineering, Computer Software Engineering<br>Toronto, ON, Sep 2023 – Apr 2028</p>
+        <p class="big-gpa"><b>3.77</b> GPA</p>
+        <p><b>Dean’s List for 4 terms:</b> semesters 1, 2, 3 and 5.</p>
+        <p><b>Coursework:</b> Object-Oriented Design, Algorithms &amp; Data Structures, Database Systems, Software Systems.</p>
+      </div>
       <dl class="skills">
-        <div><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>SQL</li><li>Java</li><li>C++</li><li>C</li><li>TypeScript</li><li>JavaScript</li><li>Bash</li><li>VBA</li></ul></dd></div>
-        <div><dt>Frameworks &amp; libraries</dt><dd><ul class="chips"><li>FastAPI</li><li>Flask</li><li>Spring Boot</li><li>Pydantic</li><li>React</li><li>Next.js</li><li>Pandas</li><li>scikit-learn</li><li>XGBoost</li><li>pytest</li></ul></dd></div>
-        <div><dt>Databases</dt><dd><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>Oracle SQL</li><li>MongoDB</li></ul></dd></div>
-        <div><dt>Tools &amp; platforms</dt><dd><ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Git</li><li>Linux</li><li>AWS</li><li>Azure OpenAI</li><li>Amazon Bedrock</li><li>LLMs</li><li>Prometheus</li></ul></dd></div>
+        <div><dt>Languages</dt><dd>Python, SQL, Java, C++, C, TypeScript, JavaScript, Bash, VBA</dd></div>
+        <div><dt>Frameworks and libraries</dt><dd>FastAPI, Flask, Spring Boot, Pydantic, React, Next.js, Pandas, scikit-learn, XGBoost, pytest</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, SQLite, Oracle SQL, MongoDB</dd></div>
+        <div><dt>Tools and platforms</dt><dd>Docker, GitHub Actions, CI/CD, Git, Linux, AWS, Azure OpenAI, Amazon Bedrock, LLMs, Prometheus</dd></div>
       </dl>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="contact" class="sec" aria-labelledby="h-contact">
-      <h2 id="h-contact" class="sec-h"><span class="n">04</span>Contact</h2>
-      <div class="card contact spot">
-        <p class="big">Hiring for Winter or Summer 2027?</p>
-        <p>I’m looking for software engineering internships in backend, AI or infrastructure. Email is the fastest way to reach me.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:jihanchowdhury334@gmail.com"><svg><use href="#i-mail"/></svg>jihanchowdhury334@gmail.com</a>
-          <button class="btn" type="button" data-copy="jihanchowdhury334@gmail.com" hidden><svg><use href="#i-copy"/></svg><span>Copy email</span></button>
-        </div>
-        <p class="links">
-          <a href="/Jihan_Chowdhury_Resume.pdf">Résumé (PDF)<svg><use href="#i-arrow"/></svg></a>
-          <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn<svg><use href="#i-ext"/></svg></a>
-          <a href="https://github.com/JihanChowdhury334">GitHub<svg><use href="#i-ext"/></svg></a>
-        </p>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <p>© 2026 Jihan Chowdhury · Toronto, Canada · Updated Dec 2026</p>
-      <p>Hand-written HTML, CSS and JavaScript. No framework. <a href="https://github.com/JihanChowdhury334/jihan-portfolio">Source</a></p>
-    </footer>
-  </main>
-</div>
+<section id="contact" class="band field contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact">Hiring for Winter or Summer 2027?</h2>
+    <p class="lead">I’m looking for software engineering internships in backend, AI or infrastructure. Email is the fastest way to reach me.</p>
+    <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+    <div class="cta">
+      <button class="btn primary" type="button" data-copy="jihanchowdhury334@gmail.com" hidden><svg><use href="#i-copy"/></svg><span>Copy email</span></button>
+      <a class="btn" href="/Jihan_Chowdhury_Resume.pdf"><svg><use href="#i-doc"/></svg>Résumé (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/jihanchowdhury334/"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/JihanChowdhury334"><svg><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+    <footer class="foot"><p>© 2026 Jihan Chowdhury, Toronto, Canada. Updated Dec 2026.</p><p>Hand-written HTML, CSS and JavaScript, no framework. <a href="https://github.com/JihanChowdhury334/jihan-portfolio">Source</a></p></footer>
+  </div>
+</section>
+</main>
 <dialog class="palette" id="palette" aria-label="Search the site">
   <div class="pal-box">
     <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>

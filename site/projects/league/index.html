@@ -6,8 +6,8 @@
 <title>League Insights AI | Jihan Chowdhury</title>
 <meta name="description" content="Season reports for 200+ monthly users. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/league/">
-<meta name="theme-color" content="#08090c" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/league/">
 <meta property="og:title" content="League Insights AI | Jihan Chowdhury">
@@ -22,8 +22,7 @@
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
 <meta name="twitter:image:alt" content="League Insights AI case study by Jihan Chowdhury: 200+ monthly users and 1,000+ matches per player.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add("js");
 try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
@@ -47,29 +46,30 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="doc-bar">
-  <div class="in">
-    <a class="back" href="/#league"><svg><use href="#i-back"/></svg><span class="bk-l">Jihan Chowdhury</span><span class="bk-s">Home</span></a>
-    <div class="mbar-actions">
-      <button class="icon-btn" type="button" data-palette hidden aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Jihan Chowdhury</a>
+    <nav class="toc" aria-label="Sections"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a href="/#contact">Contact</a></nav>
+    <div class="bar-actions">
+      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
       <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
       <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
     </div>
   </div>
 </header>
 <main class="doc" id="main">
-<section class="doc-h">
-    <p class="kicker">Case study · Full-stack · Data <span class="when">Nov 2025 – Jan 2026</span></p>
+<section class="doc-h field"><div class="wrap">
+    <p class="open">Case study, Nov 2025 – Jan 2026</p>
     <h1>League Insights AI</h1>
     <p class="lead">Season reports for League of Legends players. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports. The app reached 200+ monthly users.</p>
     <p class="links"><a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source<svg><use href="#i-ext"/></svg></a></p>
-    <ul class="stats facts-row">
-      <li class="stat"><b>200+</b><span>monthly users</span></li>
-      <li class="stat"><b>1,000+</b><span>matches pulled per player</span></li>
-      <li class="stat"><b>3</b><span>engineers, and I led the team</span></li>
-      <li class="stat"><b>3,964</b><span>kills plotted on one map</span></li>
+    <ul class="facts">
+      <li><b>200+</b><span>monthly users</span></li>
+      <li><b>1,000+</b><span>matches pulled per player</span></li>
+      <li><b>3</b><span>engineers, and I led the team</span></li>
+      <li><b>3,964</b><span>kills plotted on one map</span></li>
     </ul>
-  </section>
+  </div></section>
 
   <section class="prose" aria-labelledby="h-map">
     <h2 id="h-map">Where fights happened</h2>
@@ -92,14 +92,13 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   </section>
 
   <nav class="next" aria-label="More projects">
-    <a class="card spot" href="/projects/sre/"><span><small>Next case study</small><b>AI SRE Agent</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/sre/"><span><small>Next case study</small><b>AI SRE Agent</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
   </nav>
-  <footer class="foot">
-    <p>© 2026 Jihan Chowdhury · <a href="mailto:jihanchowdhury334@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> · <a href="https://github.com/JihanChowdhury334">GitHub</a></p>
-  </footer>
-</main>
+  </main>
+<footer class="field foot-band"><div class="wrap foot"><p>© 2026 Jihan Chowdhury</p><p><a href="mailto:jihanchowdhury334@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> <a href="https://github.com/JihanChowdhury334">GitHub</a></p></div></footer>
+
 <dialog class="palette" id="palette" aria-label="Search the site">
   <div class="pal-box">
     <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>

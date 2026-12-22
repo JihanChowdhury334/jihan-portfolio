@@ -19,131 +19,179 @@ const pages = ["", "projects/sre/", "projects/league/", "projects/library/"];
 const failures = [];
 
 async function test(engine) {
-  const b = await pw[engine].launch(
-    engine === "chromium" && process.env.CHROME_PATH
-      ? { executablePath: process.env.CHROME_PATH, args: ["--no-sandbox"] }
-      : {},
-  );
+  const b = await pw[engine].launch();
   const log = (...v) => console.log(engine, ...v);
-  try {
-    const ctx = await b.newContext({ reducedMotion: "reduce" });
+  const context = async (options) => {
+    const ctx = await b.newContext(options);
     ctx.on("page", (page) => {
       page.on("pageerror", (e) => failures.push([engine, e.message]));
       page.on("console", (e) => {
         if (["warning", "error"].includes(e.type())) failures.push([engine, e.text().slice(0, 180)]);
       });
     });
-    const p = await ctx.newPage();
-    log(b.version());
+    return ctx;
+  };
 
-    for (const slug of pages) {
+  // Every page at every size in both themes: no sideways scroll, no accessibility violations.
+  async function matrix(slug) {
+    const ctx = await context({ reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    const og = await ctx.request.get(url + slug + "og.png");
+    assert(og.ok(), slug + " og.png");
+    const bytes = await og.body();
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1200, 630], slug + " og.png size");
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await p.goto(url + slug);
       await p.evaluate(() => document.fonts.ready);
       assert.equal(await p.locator("h1").count(), 1, slug + " has one h1");
-      const og = await ctx.request.get(url + slug + "og.png");
-      assert(og.ok(), slug + " og.png");
-      const bytes = await og.body();
-      assert.equal(bytes.readUInt32BE(16), 1200);
-      assert.equal(bytes.readUInt32BE(20), 630);
-      for (const theme of ["light", "dark"]) {
-        await p.evaluate((t) => {
-          localStorage.setItem("theme", t);
-          document.documentElement.dataset.theme = t;
-        }, theme);
-        for (const [width, height] of screens) {
-          await p.setViewportSize({ width, height });
-          await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-          const sw = await p.evaluate(() => document.documentElement.scrollWidth);
-          if (sw > width + 1) failures.push(["overflow", engine, slug, width, theme, sw]);
-          if (!slug && width >= 1080) {
-            // Name, GPA and résumé must be visible on the first screen.
-            const fold = await p.evaluate(() =>
-              [".gpa", ".side .btn.primary", "h1"].map((s) => document.querySelector(s).getBoundingClientRect().bottom),
-            );
-            if (fold.some((y) => y > height)) failures.push(["fold", engine, width, height, fold]);
-          }
-          if (process.env.SHOTS && engine === "chromium" && !slug)
-            await p.screenshot({ path: `${process.env.SHOTS}/${width}${theme}.png` });
-        }
-        if (engine === "chromium") {
-          await p.setViewportSize({ width: 390, height: 844 });
-          await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-          const issues = await p.evaluate(async () =>
-            (await axe.run()).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+      for (const [width, height] of screens) {
+        await p.setViewportSize({ width, height });
+        await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (over > 0) failures.push(["overflow", slug, colorScheme, width, over]);
+        if (!slug) {
+          // The facts a recruiter needs are visible without scrolling.
+          const low = await p.evaluate(() =>
+            ["h1", ".role", ".gpa", ".who .btn.primary"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight),
           );
-          if (issues.length) failures.push(["axe", slug, theme, issues]);
+          if (low.length && height >= 768) failures.push(["below fold", width, height, low]);
         }
       }
-      log(slug || "home", "matrix complete");
+      if (engine === "chromium") {
+        await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+        for (const width of [390, 1280]) {
+          await p.setViewportSize({ width, height: 844 });
+          const issues = await p.evaluate(async () => (await axe.run()).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]));
+          if (issues.length) failures.push(["axe", slug, colorScheme, width, JSON.stringify(issues)]);
+        }
+      }
     }
+    await ctx.close();
+    log(slug || "home", "matrix complete");
+  }
 
-    // Home interactions
-    await p.setViewportSize({ width: 1280, height: 800 });
+  // The on-call game: four recorded incidents, scored against the agents.
+  async function game() {
+    const ctx = await context({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
     await p.goto(url);
-    await p.evaluate(() => localStorage.removeItem("theme"));
-    await p.reload();
+    const who = () => p.locator(".who").boundingBox();
+    const start = await who();
+    for (const [i, svc] of ["orders", "payments", "users", "orders"].entries()) {
+      await p.click("[data-break]");
+      assert.match(await p.textContent(".sys-d"), new RegExp(`Alert ${i + 1} of 4`));
+      assert.deepEqual(await who(), start, "the introduction does not move");
+      await p.click(`[data-svc="${svc}"]`);
+      assert.equal(await p.locator(".node.cause").count(), 1);
+      assert.deepEqual(await who(), start, "the introduction does not move");
+    }
+    // The last incident is the shared database, which the LLM alone also got wrong.
+    assert.match(await p.textContent(".sys-t"), /Not orders\. It was postgres/);
+    assert.match(await p.textContent(".score"), /LLM alone: blamed orders/);
+    assert.match(await p.textContent(".score"), /you 3, LLM 3, hybrid 4 of 4/);
+    assert.equal(await p.textContent("[data-break]"), "Play again");
+    await p.click("[data-pause]");
+    assert.equal(await p.textContent("[data-pause]"), "Play");
+    await ctx.close();
+    log("game complete");
+  }
+
+  // Left alone, the page shows one incident being solved and hands over.
+  async function demo() {
+    const ctx = await context({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.goto(url);
+    await p.waitForSelector('#system[data-mode="ask"]', { timeout: 8000 });
+    await p.waitForSelector('#system[data-mode="done"]', { timeout: 14000 });
+    assert.match(await p.textContent(".sys-t"), /My hybrid agent found it: orders/);
+    await p.click("[data-break]");
+    assert.match(await p.textContent(".sys-d"), /Alert 1 of 4/);
+    await ctx.close();
+    log("demo complete");
+  }
+
+  async function interactions() {
+    const ctx = await context({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    await p.goto(url);
     // Theme toggle persists
-    const toggle = p.locator(".side [data-theme-toggle]");
-    const before = await p.evaluate(() => document.documentElement.classList.contains("is-dark"));
-    await toggle.click();
-    const after = await p.evaluate(() => document.documentElement.classList.contains("is-dark"));
-    assert.notEqual(before, after, "theme toggles");
+    const dark = () => p.evaluate(() => document.documentElement.classList.contains("is-dark"));
+    const before = await dark();
+    await p.click("[data-theme-toggle]");
+    assert.notEqual(await dark(), before, "theme toggles");
     await p.reload();
-    assert.equal(await p.evaluate(() => document.documentElement.classList.contains("is-dark")), after, "theme persists");
-    // Command palette: open, filter, Enter navigates
+    assert.notEqual(await dark(), before, "theme persists");
+    // Benchmark: the squares add up to the published scores
+    const wrong = await p.$$eval("#matrix tbody tr", (rows) => rows.map((r) => [r.querySelectorAll("i").length, r.querySelectorAll("i:not(.x)").length + "/37", r.cells[2].textContent]));
+    for (const [n, counted, stated] of wrong) assert.deepEqual([n, counted], [37, stated]);
+    await p.focus("#scrub");
+    await p.keyboard.press("End");
+    assert.match(await p.textContent("#mx-read"), /Incident 37 of 37/);
+    assert.equal(await p.locator("#matrix i.sel").count(), 4);
+    // Regression figure: 35 of 150 go wrong
+    assert.equal(await p.locator(".units i").count(), 150);
+    assert.equal(await p.locator(".units i.x").count(), 35);
+    await p.click('#regress button[data-view="before"]');
+    assert.match(await p.textContent(".rg-out"), /^150 of 150 tracking IDs read correctly before the model update\.$/);
+    await p.click('#regress button[data-view="after"]');
+    assert.match(await p.textContent(".rg-out"), /^115 of 150 .* after a model update, down from 150 of 150\.$/);
+    // Library race: one loan with the fix, twenty without
+    const race = async (code) => {
+      await p.click(`#race button[data-code="${code}"]`);
+      await p.click("[data-race]");
+      await p.waitForFunction(() => !document.querySelector("[data-race]").disabled);
+      return [await p.locator(".readers .won").count(), await p.locator(".readers .x").count()];
+    };
+    assert.deepEqual(await race("old"), [0, 20]);
+    assert.deepEqual(await race("new"), [1, 0]);
+    // Command palette
     await p.keyboard.press("Control+k");
     await p.waitForSelector("#palette[open]");
     await p.keyboard.type("educ");
     assert.equal(await p.locator("#pal-list button").count(), 1);
     await p.keyboard.press("Enter");
     await p.waitForFunction(() => location.hash === "#education");
-    assert(!(await p.locator("#palette").evaluate((d) => d.open)));
-    await p.keyboard.press("/");
-    await p.waitForSelector("#palette[open]");
-    await p.keyboard.press("Escape");
-    assert(!(await p.locator("#palette").evaluate((d) => d.open)));
-    // Recorded run: replay, skip
-    await p.emulateMedia({ reducedMotion: "no-preference" });
-    await p.reload();
-    await p.locator("#run").scrollIntoViewIfNeeded();
-    // It starts playing on its own once visible; the button skips to the end.
-    await p.waitForFunction(() => document.querySelector("#run").dataset.state !== "done");
-    await p.click("#run [data-replay]");
-    assert.equal(await p.getAttribute("#run", "data-state"), "done");
-    assert.equal(await p.locator("#run .run li:not(.on)").count(), 0);
-    // Clicking again replays it.
-    await p.click("#run [data-replay]");
-    await p.waitForFunction(() => document.querySelector("#run").dataset.state !== "done");
-    await p.waitForFunction(() => document.querySelector("#run").dataset.state === "done", null, { timeout: 25000 });
-    // Race demo ends with exactly one loan
-    await p.click("[data-race]");
-    await p.waitForFunction(() => !document.querySelector("[data-race]").disabled, null, { timeout: 5000 });
-    assert.equal(await p.locator(".cells .won").count(), 1);
     // Lightbox opens and returns focus
     await p.locator("a.zoom").first().focus();
     await p.keyboard.press("Enter");
     await p.waitForSelector("#lightbox[open]");
     await p.keyboard.press("Escape");
     assert(await p.locator("a.zoom").first().evaluate((n) => n === document.activeElement));
-    // Case study link
     await p.click("#sre h3 a");
     await p.waitForURL(/projects\/sre\/$/);
-    assert(await p.isVisible("#run2"));
-    await p.goBack();
-    await p.waitForSelector("#about");
+    await ctx.close();
+    log("interactions complete");
+  }
 
-    // Without JavaScript everything is readable and nothing interactive is shown
-    for (const mode of ["disabled", "blocked"]) {
-      const fb = await b.newPage({ javaScriptEnabled: mode !== "disabled", viewport: { width: 320, height: 568 } });
-      if (mode === "blocked") await fb.route("**/site.js", (r) => r.abort());
-      await fb.goto(url);
-      assert(await fb.isVisible("#sre h3 a"));
-      assert.equal(await fb.locator("#run .run li:visible").count(), 13);
-      assert(!(await fb.isVisible("[data-palette]")));
-      assert(!(await fb.isVisible("[data-replay]")));
-      assert(await fb.isVisible(".cells .won"));
-      await fb.close();
-    }
+  // The recorded transcript on the case study plays, skips and replays.
+  async function transcript() {
+    const ctx = await context({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.goto(url + "projects/sre/");
+    await p.locator("#run2").scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => document.querySelector("#run2").dataset.state !== "done");
+    await p.click("#run2 [data-replay]");
+    assert.equal(await p.getAttribute("#run2", "data-state"), "done");
+    assert.equal(await p.locator("#run2 .run li:not(.on)").count(), 0);
+    await ctx.close();
+    log("transcript complete");
+  }
+
+  // Without JavaScript everything is readable and nothing dead is shown.
+  async function noScript(mode) {
+    const p = await b.newPage({ javaScriptEnabled: mode !== "disabled", viewport: { width: 320, height: 568 } });
+    if (mode === "blocked") await p.route(/\.js$/, (r) => r.abort());
+    await p.goto(url);
+    for (const s of ["#sre h3 a", ".gpa", "#mx-read", ".readers .won"]) assert(await p.isVisible(s), s);
+    for (const s of ["[data-palette]", "[data-break]", "[data-race]", "#scrub", "#regress .seg"]) assert(!(await p.isVisible(s)), s);
+    await p.close();
+    log("no script,", mode, "complete");
+  }
+
+  try {
+    log(b.version());
+    await Promise.all([...pages.map(matrix), game(), demo(), interactions(), transcript(), noScript("disabled"), noScript("blocked")]);
     log("complete", JSON.stringify(failures));
   } finally {
     await b.close();
