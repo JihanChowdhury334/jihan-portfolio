@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI SRE Agent | Jihan Chowdhury</title>
-<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
+<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
+<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
+<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: three runs on 37 held-out incidents.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
+<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
+<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: three runs on 37 held-out incidents.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -65,8 +65,8 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. I injected six kinds of faults under load to measure when an LLM actually helps, and when cheaper rules and models do better.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md">Benchmark report<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions">CI runs<svg><use href="#i-ext"/></svg></a></p>
     <ul class="facts">
-      <li><b>35/37</b><span>held-out incidents, hybrid estimate</span></li>
-      <li><b>3×</b><span>fewer LLM tokens in the recorded run</span></li>
+      <li><b>95.5%</b><span>of 37 held-out incidents correct, mean of 3 runs</span></li>
+      <li><b>4 of 4</b><span>log attacks that fooled the LLM were stopped</span></li>
       <li><b>98%</b><span>XGBoost fault-type accuracy</span></li>
       <li><b>70/70</b><span>faults caught by 7 alert rules across runs</span></li>
     </ul>
@@ -103,9 +103,27 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     </div>    <p class="src">Transcript of <a href="https://github.com/JihanChowdhury334/ai-sre-agent#ai-sre-agent">one real run</a> with the LLM agent (Nemotron 3 Ultra) against the Docker stack, replayed about 4× faster than real time.</p>
   </section>
 
+  <section class="prose" aria-labelledby="h-now">
+    <h2 id="h-now">How often is it right?</h2>
+    <p>I ran the current LLM agent three times on the same 37 held-out incidents. An incident counts as correct only when the service, the fault and the fix are all right. It averaged 35.3 of 37, or 95.5%.</p>
+      <div class="mx-wrap">
+        <table class="mx">
+          <caption>The same 37 held-out incidents, run three times. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Unsafe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Run 1</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>35/37</td><td>0</td></tr>
+            <tr><th scope="row">Run 2</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>36/37</td><td>1</td></tr>
+            <tr><th scope="row">Run 3</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>35/37</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p>No incident failed in all three runs, but 5 of the 37 changed between right and wrong. The one unsafe action was a restart of orders while the database was slow, because a full connection pool looks like a leak.</p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/tree/main/results/evidence-gate">Raw results<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/docs/decisions/0002-frozen-held-out-scenarios.md">Why the test set is frozen<svg><use href="#i-ext"/></svg></a></p>
+  </section>
+
   <section id="benchmark" class="prose" aria-labelledby="h-bench">
-    <h2 id="h-bench">Did the fix actually work?</h2>
-    <p>I ran each agent once on the same 37 held-out scenarios. A scenario counts as fully correct when the service, the fault and the action are all right. The grader checks recovery separately, and counts unsafe actions.</p>
+    <h2 id="h-bench">An earlier version: when is an LLM worth it?</h2>
+    <p>On December 9, before the safety gate described below, I compared four agents once each on the same 37 scenarios. The agent, its prompt and the test timing have changed since, so don’t compare these scores with the ones above. A scenario counts as fully correct when the service, the fault and the action are all right. The grader checks recovery separately, and counts unsafe actions.</p>
       <div class="mx-wrap">
         <table class="mx" id="matrix">
           <caption>37 held-out incidents, one run each. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
@@ -144,7 +162,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     </div>
     <p><b>Rules beat the LLM alone, 33/37 to 28/37.</b> That result is why the hybrid exists: send the model only the cases the cheaper layer isn’t sure about.</p>
     <p><b>Why 37 correct but 36 resolved?</b> In <a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json">one two-fault scenario</a>, the hybrid rolled back a bad payments deploy but missed a memory leak in users. The grader credited the rollback, but the incident stayed unresolved.</p>
-    <p><b>Why I quote 35/37, not 37/37.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I’d repeat the trials before claiming more.</p>
+    <p><b>The hybrid’s perfect run was partly luck.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I haven’t scored the hybrid again with the gate on.</p>
     <details class="more-info">
       <summary>Run settings and raw results</summary>
       <p>Each run used 20 requests per second, 60 seconds to settle and 30 seconds for the fault to develop. The rules run used commit <code>80e1e98</code>, the others <code>822f7f4</code>. Evaluations auto-approved proposed actions. The rules were tuned on the same fault generator, and two slow-database misses had informed a prompt change before they joined the held-out set.</p>
@@ -155,7 +173,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <section class="prose" aria-labelledby="h-route">
     <h2 id="h-route">When to call the model</h2>
     <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. On 89 held-out incidents out of 300 synthetic ones, the classifier names the fault type with <b>98% accuracy</b>. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
-    <p>The hybrid sent 13 of 37 incidents to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds and tokens per incident from 17,482 to 5,744.</p>
+    <p>In that December 9 run, the hybrid sent 13 of 37 incidents to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds and tokens per incident from 17,482 to 5,744.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/agent/sre_agent/ml_agent.py">Routing code<svg><use href="#i-ext"/></svg></a></p>
   </section>
 
@@ -227,9 +245,10 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     <p>An LLM can talk itself out of a real fault, and log lines can carry text written by an attacker. So about 100 lines of plain code compare the agent’s answer with fresh telemetry. A restart or rollback that the readings don’t support is refused, and “nothing is wrong” is sent back once while a reading is out of range.</p>
     <ul class="wins">
       <li><b>Unseen faults:</b> with each fault type left out of training in turn, the router would act on a wrong ML answer in 33% of incident windows without this gate and 0% with it.</li>
-      <li><b>Prompt injection:</b> in 5 planted-log attacks on a scripted agent that always obeys, the wrong fix ran 5 times without the gate and never with it. Forged lines can still page a human. How often a real LLM falls for them isn’t measured yet.</li>
+      <li><b>Prompt injection:</b> in 5 planted-log attacks on a scripted agent that always obeys, the wrong fix ran 5 times without the gate and never with it.</li>
+      <li><b>The same idea on a real LLM:</b> in one run, it fell for 4 of 7 harmful attacks and the gate stopped all 4. A false page to a human still gets through.</li>
     </ul>
-    <p>The benchmark above ran before the gate existed, so those scores don’t include it.</p>
+    <p>The gate didn’t clearly raise accuracy. In the three runs above it stepped in on 9 of 111 incidents, and the agent was wrong each time. What it adds is a limit on the damage when the model is wrong.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent#the-evidence-gate">Gate results<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/agent/sre_agent/evidence.py">Gate code<svg><use href="#i-ext"/></svg></a></p>
   </section>
 
@@ -265,7 +284,7 @@ agent baseline, 10 tool calls, incident a415cb49
     <ul class="wins">
       <li><b>Seven Prometheus alert rules caught 65 of 70</b> fault scenarios at first. All 5 misses were CPU saturation. I lowered that threshold using development data only, and the rerun caught all 14 CPU faults, including the 7 held-out ones, so every fault now raises its alert. All 5 healthy controls stayed quiet.</li>
       <li><b>GitHub Actions CI</b> runs the tests, an eval gated at 80% accuracy, Docker builds, a Spring Boot port of the orders service and Trivy image scans on every push.</li>
-      <li><b>Kubernetes manifests</b> are deployed to a throwaway kind cluster in CI. A CI check runs the agent’s restart tool there, with an account that can only read and patch the three shop Deployments. The benchmark above ran on Docker, not Kubernetes.</li>
+      <li><b>Kubernetes manifests</b> are deployed to a throwaway kind cluster in CI. A CI check runs the agent’s restart tool there, with an account that can only read and patch the three shop Deployments. The benchmarks above ran on Docker, not Kubernetes.</li>
       <li><b>OpenTelemetry tracing</b> follows one order across all three services and Postgres, about 20 spans in Jaeger, and CI checks that the whole trace arrives. It is off by default, and the agent doesn’t read traces yet.</li>
       <li><b>An MCP server</b> exposes the agent’s observation tools to any MCP client. It can observe and propose only: proposals wait for a human, and it has no admin access.</li>
     </ul>
