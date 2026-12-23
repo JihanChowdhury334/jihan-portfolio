@@ -162,8 +162,8 @@ const regress = $("#regress");
 if (regress) {
   setupSeg(regress, "view", (v) => {
     const before = v === "before";
-    $("[data-rg]", regress).textContent = before ? "150 of 150" : "115 of 150";
-    $("[data-rg-when]", regress).nextSibling.data = before ? "." : ", down from 150 of 150.";
+    $("[data-rg]", regress).textContent = before ? "All" : "About three-quarters";
+    $("[data-rg-when]", regress).nextSibling.data = before ? "." : ", down from all of them.";
     $("[data-rg-when]", regress).textContent = before ? "before the model update" : "after a model update";
   });
 }

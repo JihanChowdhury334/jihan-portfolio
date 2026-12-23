@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>League Insights AI | Jihan Chowdhury</title>
-<meta name="description" content="Season reports for League of Legends players, with about 200 unique players analysed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
+<meta name="description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/league/">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/league/">
 <meta property="og:title" content="League Insights AI | Jihan Chowdhury">
-<meta property="og:description" content="Season reports for League of Legends players, with about 200 unique players analysed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
+<meta property="og:description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
-<meta property="og:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analysed in one month and 1,000+ matches per player.">
+<meta property="og:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analyzed in one month and 1,000+ matches per player.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="League Insights AI | Jihan Chowdhury">
-<meta name="twitter:description" content="Season reports for League of Legends players, with about 200 unique players analysed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
+<meta name="twitter:description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
-<meta name="twitter:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analysed in one month and 1,000+ matches per player.">
+<meta name="twitter:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analyzed in one month and 1,000+ matches per player.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -61,10 +61,10 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 <section class="doc-h field"><div class="wrap">
     <p class="open">Case study, Nov 2025 – Jan 2026</p>
     <h1>League Insights AI</h1>
-    <p class="lead">Season reports for League of Legends players. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports. The app analysed about 200 unique players in one month.</p>
+    <p class="lead">Season reports for League of Legends players. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports. The app analyzed about 200 unique players in one month.</p>
     <p class="links"><a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source<svg><use href="#i-ext"/></svg></a></p>
     <ul class="facts">
-      <li><b>~200</b><span>unique players analysed in one month</span></li>
+      <li><b>~200</b><span>unique players analyzed in one month</span></li>
       <li><b>1,000+</b><span>matches pulled per player</span></li>
       <li><b>3</b><span>engineers, and I led the team</span></li>
       <li><b>3,964</b><span>kills plotted on one map</span></li>
@@ -82,7 +82,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 
   <section class="prose" aria-labelledby="h-api">
     <h2 id="h-api">Working within Riot’s API limits</h2>
-    <p>A season report needs 1,000+ match records per player, and Riot’s API is rate limited. The Flask backend fetches them with async requests behind a semaphore that caps concurrent work at 15, backs off exponentially on rate limits, and writes batches of 50 rows to PostgreSQL.</p>
+    <p>A season report needs 1,000+ match records per player, and Riot’s API is rate limited. The Flask backend fetches them with async requests behind a semaphore that caps concurrent work at 15, retries when it hits a rate limit, and writes batches of 50 rows to PostgreSQL.</p>
     <p>Amazon Bedrock then writes the season recap from the collected records. A partial history can still skew the recap even when every request that returned passed its integrity checks, so the report is only as good as the fetch.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L417">Concurrency and batching<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L56">Bedrock client<svg><use href="#i-ext"/></svg></a></p>
     <div class="gallery">

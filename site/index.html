@@ -94,7 +94,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <ul class="wrap">
     <li><a href="#experience"><span class="g-t"><b>AI Engineer Intern, Hitachi</b><small>Feb 2026 – Present. Python, Azure OpenAI</small></span><span class="g-n">4 tools</span><span class="g-d">Production LLM tools, built as the sole engineer. The invoice one saves an estimated 20–30 hours a month.</span><svg><use href="#i-arrow"/></svg></a></li>
     <li><a href="/projects/sre/"><span class="g-t"><b>AI SRE Agent</b><small>Python, LLMs, Docker, Kubernetes</small></span><span class="g-n">35/37</span><span class="g-d">Test incidents my AI on-call engineer is estimated to diagnose correctly. The LLM alone got 28.</span><svg><use href="#i-arrow"/></svg></a></li>
-    <li><a href="/projects/league/"><span class="g-t"><b>League Insights AI</b><small>Flask, PostgreSQL, AWS, Next.js</small></span><span class="g-n">~200 players</span><span class="g-d">Unique players analysed in one month by a game analytics app. I led the team of 3 and owned the backend.</span><svg><use href="#i-arrow"/></svg></a></li>
+    <li><a href="/projects/league/"><span class="g-t"><b>League Insights AI</b><small>Flask, PostgreSQL, AWS, Next.js</small></span><span class="g-n">~200 players</span><span class="g-d">Unique players analyzed in one month by a game analytics app. I led the team of 3 and owned the backend.</span><svg><use href="#i-arrow"/></svg></a></li>
     <li><a href="/projects/library/"><span class="g-t"><b>Library Platform</b><small>Next.js, TypeScript, PostgreSQL</small></span><span class="g-n">1 loan</span><span class="g-d">20 simultaneous requests for one copy create exactly one loan, so nothing is double-booked.</span><svg><use href="#i-arrow"/></svg></a></li>
   </ul>
 </section>
@@ -109,21 +109,22 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
         <p class="stack">Python, Azure OpenAI, Pydantic, SQLite, pytest, SAP, OCR</p>
       </header>
       <ul class="wins">
-        <li><b>Shipped 4 production LLM tools</b> as the team’s sole engineer, for invoices, supplier replies, shipping documents and vendor quotes.</li>
+        <li><b>Shipped 4 production LLM tools</b> as the team’s sole engineer, from requirements and design to deployment and support.</li>
         <li><b>Saved an estimated 20–30 hours a month</b> across 300–500 invoices a month. The pipeline queries SAP read-only and may only assign projects from an approved code list.</li>
-        <li><b>Caught a silent LLM regression</b> after a model update. My checksum and PDF-text validation flags 36 of 36 misreads with 0 false positives.</li>
-        <li><b>Took 3 untested codebases from 0 to 235 tests.</b> Offline eval harnesses replay recorded model outputs in CI, proving refactors output-identical on 30,484 rows.</li>
-        <li><b>Built the LLM client library all 4 tools share:</b> retries, a circuit breaker, schema-enforced JSON, a response cache and a cost and latency ledger, with 96% test coverage.</li>
+        <li><b>Built a quote-to-ERP pipeline</b> that parses PDF, Excel, Word and email files and matches them against 66k materials and 5.7k vendors. Its latest run covered 1,674 quote files.</li>
+        <li><b>Found a silent model regression</b> after a vendor update. My checksum validator flagged every misread in offline tests, with 0 false positives.</li>
+        <li><b>Took 3 untested codebases from 0 to 235 tests</b> in a pre-release upgrade, directing AI coding agents. Regression gates showed one refactor was output-identical on 30,484 rows.</li>
+        <li><b>Built a shared API client library</b> for all 4 codebases in that upgrade, with exponential backoff, a circuit breaker and response caching, at 96% test coverage.</li>
         <li><b>Designed a PDF redaction editor</b> where the LLM only selects OCR word IDs and code makes every pixel edit. A geometric check over 542 replayed pages caught a leak the LLM verifier missed.</li>
       </ul>
       <figure class="regress" id="regress" data-view="after">
         <div class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i></div>
-        <p class="rg-out"><b data-rg>115 of 150</b> tracking IDs read correctly <span data-rg-when>after a model update</span>, down from 150 of 150.</p>
+        <p class="rg-out"><b data-rg>About three-quarters</b> of the 150 tracking IDs read correctly <span data-rg-when>after a model update</span>, down from all of them.</p>
         <div class="seg" role="group" aria-label="Model version" hidden>
           <button type="button" data-view="before" aria-pressed="false">Before</button>
           <button type="button" data-view="after" aria-pressed="true">After</button>
         </div>
-        <figcaption>One square is one ID. Which ones turn orange is illustrative.</figcaption>
+        <figcaption>One square is one ID. The orange squares are illustrative.</figcaption>
       </figure>
     </div>
   </div>
@@ -174,9 +175,9 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
         <h3><a href="/projects/league/">League Insights AI</a></h3>
         <p class="meta">Nov 2025 – Jan 2026</p>
         <ul class="wins">
-          <li><b>About 200 unique players analysed in one month,</b> with season reports for League of Legends. The map shows 3,964 kills from one player’s season.</li>
+          <li><b>About 200 unique players analyzed in one month,</b> with season reports for League of Legends. The map shows 3,964 kills from one player’s season.</li>
           <li><b>Led a team of three</b> and owned the Flask backend and the Amazon Bedrock performance reports.</li>
-          <li><b>1,000+ matches per player</b> pulled from a rate-limited API with async requests, bounded concurrency and exponential backoff.</li>
+          <li><b>1,000+ matches per player</b> pulled from a rate-limited API with async requests, bounded concurrency and retry handling.</li>
         </ul>
         <p class="stack">Python, Flask, PostgreSQL, AWS Bedrock, Next.js</p>
         <p class="links"><a class="go" href="/projects/league/">Case study<svg><use href="#i-arrow"/></svg></a><a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Code<svg><use href="#i-ext"/></svg></a></p>
@@ -187,7 +188,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
       <div class="thumb loans"><div class="readers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="won"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>20 requests, 1 loan</p></div>
       <div>
         <h3><a href="/projects/library/">Library Platform</a></h3>
-        <p class="meta">Oct – Nov 2025</p>
+        <p class="meta">Oct 2025 – Sep 2026</p>
         <ul class="wins">
           <li><b>Prevented double-booking</b> with a conditional UPDATE and a partial unique index. A test firing 20 simultaneous requests for one copy creates exactly one loan.</li>
           <li><b>Closed 3 authorization gaps</b>, including an endpoint leaking other users’ names and emails.</li>
@@ -228,10 +229,10 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
         <p><b>Coursework:</b> Object-Oriented Design, Algorithms &amp; Data Structures, Database Systems, Software Systems.</p>
       </div>
       <dl class="skills">
-        <div><dt>Languages</dt><dd>Python, SQL, Java, C++, C, TypeScript, JavaScript, Bash, VBA</dd></div>
-        <div><dt>Frameworks and libraries</dt><dd>FastAPI, Flask, Spring Boot, Pydantic, React, Next.js, Pandas, scikit-learn, XGBoost, pytest</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, SQLite, Oracle SQL, MongoDB</dd></div>
-        <div><dt>Tools and platforms</dt><dd>Docker, GitHub Actions, CI/CD, Git, Linux, AWS, Azure OpenAI, Amazon Bedrock, LLMs, Prometheus</dd></div>
+        <div><dt>Languages</dt><dd>Python, SQL, Java, TypeScript, JavaScript, C++, C, Bash, VBA</dd></div>
+        <div><dt>Frameworks</dt><dd>FastAPI, Flask, Spring Boot, React, Next.js, Pydantic, Pandas, pytest, scikit-learn, XGBoost</dd></div>
+        <div><dt>Databases and tools</dt><dd>PostgreSQL, SQLite, Oracle SQL, MongoDB, Git, Linux, Claude Code, GitHub Copilot</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, GitHub Actions, CI/CD, Prometheus, Grafana, OpenTelemetry, AWS, Azure OpenAI</dd></div>
       </dl>
     </div>
   </div>

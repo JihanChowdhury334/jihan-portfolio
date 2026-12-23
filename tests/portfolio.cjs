@@ -128,13 +128,13 @@ async function test(engine) {
     // Benchmark: the squares add up to the published scores
     const wrong = await p.$$eval("#matrix tbody tr", (rows) => rows.map((r) => [r.querySelectorAll("i").length, r.querySelectorAll("i:not(.x)").length + "/37", r.cells[2].textContent]));
     for (const [n, counted, stated] of wrong) assert.deepEqual([n, counted], [37, stated]);
-    // Regression figure: 35 of 150 go wrong
+    // Regression figure: about a quarter of 150 go wrong
     assert.equal(await p.locator(".units i").count(), 150);
     assert.equal(await p.locator(".units i.x").count(), 35);
     await p.click('#regress button[data-view="before"]');
-    assert.match(await p.textContent(".rg-out"), /^150 of 150 tracking IDs read correctly before the model update\.$/);
+    assert.match(await p.textContent(".rg-out"), /^All of the 150 tracking IDs read correctly before the model update\.$/);
     await p.click('#regress button[data-view="after"]');
-    assert.match(await p.textContent(".rg-out"), /^115 of 150 .* after a model update, down from 150 of 150\.$/);
+    assert.match(await p.textContent(".rg-out"), /^About three-quarters of the 150 .* after a model update, down from all of them\.$/);
     // Command palette
     await p.keyboard.press("Control+k");
     await p.waitForSelector("#palette[open]");
