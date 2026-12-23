@@ -2,7 +2,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const html = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const home = !!$("#about");
+const home = !!$("#system");
 const mailLink = $('a[href^="mailto:"]');
 const contact = mailLink ? mailLink.getAttribute("href").slice(7) : "";
 
@@ -28,7 +28,6 @@ function syncTheme() {
   html.classList.toggle("is-dark", dark);
   for (const b of $$("[data-theme-toggle]"))
     b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  for (const m of $$('meta[name="theme-color"]')) m.content = dark ? "#08090c" : "#f7f8fa";
 }
 function setTheme(t) {
   html.dataset.theme = t;
@@ -46,36 +45,6 @@ for (const b of $$("[data-theme-toggle]")) {
 }
 system.addEventListener("change", syncTheme);
 syncTheme();
-
-/* ---------- header state ---------- */
-const onScroll = () => html.classList.toggle("scrolled", scrollY > 8);
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-/* ---------- pointer glow ---------- */
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let raf = 0,
-    ev;
-  addEventListener(
-    "pointermove",
-    (e) => {
-      ev = e;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        html.style.setProperty("--px", ev.clientX + "px");
-        html.style.setProperty("--py", ev.clientY + "px");
-        const card = ev.target.closest?.(".spot");
-        if (card) {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", ev.clientX - r.left + "px");
-          card.style.setProperty("--my", ev.clientY - r.top + "px");
-        }
-      });
-    },
-    { passive: true },
-  );
-}
 
 /* ---------- section nav ---------- */
 const tocLinks = $$(".toc a");
@@ -97,30 +66,6 @@ if (tocLinks.length && "IntersectionObserver" in window) {
     const s = document.getElementById(id);
     if (s) io.observe(s);
   }
-}
-
-/* ---------- reveal + bars ---------- */
-if ("IntersectionObserver" in window) {
-  const els = reduced ? [] : $$(".stat, .card, .skills, .sub-h, .doc section > *");
-  const bars = $$(".bars, .regress");
-  els.forEach((el) => el.classList.add("rv"));
-  bars.forEach((el) => el.classList.add("armed"));
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
-  );
-  [...els, ...bars].forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) el.classList.add("in");
-    else io.observe(el);
-  });
-  addEventListener("beforeprint", () => [...els, ...bars].forEach((el) => el.classList.add("in")));
 }
 
 /* ---------- recorded run replay ---------- */
@@ -198,36 +143,83 @@ function setupRun(term) {
 }
 $$(".term").forEach(setupRun);
 
+/* ---------- two-way switches ---------- */
+function setupSeg(root, key, onPick) {
+  const seg = $(".seg", root);
+  if (!seg) return () => {};
+  const pick = (v) => {
+    root.dataset[key] = v;
+    for (const b of $$("button", seg)) b.setAttribute("aria-pressed", String(b.dataset[key] === v));
+    onPick(v);
+  };
+  seg.hidden = false;
+  for (const b of $$("button", seg)) b.addEventListener("click", () => pick(b.dataset[key]));
+  return pick;
+}
+
+/* ---------- model update ---------- */
+const regress = $("#regress");
+if (regress) {
+  const pick = setupSeg(regress, "view", (v) => {
+    const before = v === "before";
+    $("[data-rg]", regress).textContent = before ? "150 of 150" : "115 of 150";
+    $("[data-rg-when]", regress).nextSibling.data = before ? "." : ", down from 150 of 150.";
+    $("[data-rg-when]", regress).textContent = before ? "before the model update" : "after a model update";
+  });
+  if (!reduced && "IntersectionObserver" in window) {
+    // Show the healthy state for a moment, then the update.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        pick("before");
+        const t = setTimeout(() => pick("after"), 1300);
+        $(".seg", regress).addEventListener("click", () => clearTimeout(t));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(regress);
+  }
+}
+
 /* ---------- library race ---------- */
-function setupRace(box) {
-  const cells = $$(".cells li", box);
-  const out = $(".race-out", box);
-  const btn = $("[data-race]", box);
-  let busy = false;
+function setupRace(race) {
+  const cells = $$(".readers i", race);
+  const out = $(".race-out", race);
+  const btn = $("[data-race]", race);
+  const say = (strong, rest) => {
+    const b = document.createElement("b");
+    b.textContent = strong;
+    out.replaceChildren(b, rest);
+  };
+  let run = 0;
+  const clear = (cls) => cells.forEach((c) => (c.className = cls));
+  setupSeg(race, "code", (code) => {
+    run++;
+    btn.disabled = false;
+    clear("");
+    say("Ready.", code === "old" ? " It reads the count, checks it, then writes it back." : " It checks and writes in one database step.");
+  });
   btn.hidden = false;
   btn.addEventListener("click", () => {
-    if (busy) return;
-    busy = true;
-    btn.disabled = true;
-    cells.forEach((c) => c.classList.remove("won", "fly"));
-    out.textContent = "20 requests in flight…";
+    const id = ++run;
+    const old = race.dataset.code === "old";
     const order = cells.map((_, i) => i).sort(() => Math.random() - 0.5);
-    const winner = order[Math.floor(Math.random() * order.length)];
-    const step = reduced ? 0 : 35;
-    order.forEach((i, k) => setTimeout(() => cells[i].classList.add("fly"), k * step));
-    setTimeout(
-      () => {
-        cells.forEach((c, i) => {
-          c.classList.remove("fly");
-          if (i === winner) c.classList.add("won");
-        });
-        const b = document.createElement("b");
-        b.textContent = "1 loan created";
-        out.replaceChildren(b, " · 19 told “unavailable”");
-        busy = false;
-        btn.disabled = false;
-      },
-      reduced ? 0 : order.length * step + 600,
+    btn.disabled = true;
+    clear("wait");
+    say("Sending 20 requests at once…", "");
+    order.forEach((n, i) =>
+      setTimeout(
+        () => {
+          if (id !== run) return;
+          cells[n].className = old ? "x" : i === 0 ? "won" : "";
+          if (i < order.length - 1) return;
+          btn.disabled = false;
+          if (old) say("Every request succeeded.", " Each one read “1 copy left” before any of them wrote.");
+          else say("1 loan created.", " 19 readers told “unavailable”.");
+        },
+        reduced ? 0 : 350 + i * 45,
+      ),
     );
   });
 }
@@ -259,7 +251,7 @@ if (lb && lb.showModal) {
       const src = $("img", a);
       const img = new Image();
       img.src = a.href;
-      img.alt = src ? src.alt : "";
+      img.alt = src ? src.alt : a.dataset.alt || "";
       $(".lb-img", lb).replaceChildren(img);
       lb.showModal();
     });
@@ -280,7 +272,7 @@ if (pal && pal.showModal) {
   const items = [
     ["Experience", "Section", go(p + "#experience")],
     ["Projects", "Section", go(p + "#projects")],
-    ["Education & skills", "Section", go(p + "#education")],
+    ["Education and skills", "Section", go(p + "#education")],
     ["Contact", "Section", go(p + "#contact")],
     ["AI SRE Agent", "Case study", go("/projects/sre/")],
     ["League Insights AI", "Case study", go("/projects/league/")],
@@ -320,7 +312,7 @@ if (pal && pal.showModal) {
             li.append(btn);
             return li;
           })
-        : [Object.assign(document.createElement("li"), { className: "empty", textContent: "No matches" })]),
+        : [Object.assign(document.createElement("li"), { className: "none", textContent: "No matches" })]),
     );
     mark();
   }
@@ -341,7 +333,9 @@ if (pal && pal.showModal) {
     sel = 0;
     render();
     pal.showModal();
-    input.focus();
+    // On touch screens this is the site menu, so don't raise the keyboard.
+    if (matchMedia("(pointer: coarse)").matches) $("button", list)?.focus();
+    else input.focus();
   }
   input.addEventListener("input", () => {
     sel = 0;
@@ -378,6 +372,4 @@ if (pal && pal.showModal) {
     b.hidden = false;
     b.addEventListener("click", open);
   }
-  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent))
-    $$("[data-kbd]").forEach((k) => (k.textContent = "⌘K"));
 }

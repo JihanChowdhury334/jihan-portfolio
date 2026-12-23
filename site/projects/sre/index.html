@@ -6,8 +6,8 @@
 <title>AI SRE Agent | Jihan Chowdhury</title>
 <meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
-<meta name="theme-color" content="#08090c" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
@@ -22,8 +22,7 @@
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
 <meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: 37/37 held-out incidents with 3× fewer LLM tokens.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add("js");
 try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
@@ -47,29 +46,30 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="doc-bar">
-  <div class="in">
-    <a class="back" href="/#sre"><svg><use href="#i-back"/></svg><span class="bk-l">Jihan Chowdhury</span><span class="bk-s">Home</span></a>
-    <div class="mbar-actions">
-      <button class="icon-btn" type="button" data-palette hidden aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Jihan Chowdhury</a>
+    <nav class="toc" aria-label="Sections"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a href="/#contact">Contact</a></nav>
+    <div class="bar-actions">
+      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
       <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
       <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
     </div>
   </div>
 </header>
 <main class="doc" id="main">
-<section class="doc-h">
-    <p class="kicker">Case study · Applied AI · Infrastructure <span class="when">Dec 2026 – Present</span></p>
+<section class="doc-h field"><div class="wrap">
+    <p class="open">Case study, Dec 2026 – Present</p>
     <h1>AI SRE Agent</h1>
     <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. I injected six kinds of faults under load to measure when an LLM actually helps, and when cheaper rules and models do better.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md">Benchmark report<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions">CI runs<svg><use href="#i-ext"/></svg></a></p>
-    <ul class="stats facts-row">
-      <li class="stat"><b>37/37</b><span>held-out incidents, hybrid agent</span></li>
-      <li class="stat"><b>3×</b><span>fewer LLM tokens than LLM alone</span></li>
-      <li class="stat"><b>98%</b><span>XGBoost root-cause accuracy</span></li>
-      <li class="stat"><b>65/70</b><span>faults caught by 7 alert rules</span></li>
+    <ul class="facts">
+      <li><b>37/37</b><span>held-out incidents, hybrid agent</span></li>
+      <li><b>3×</b><span>fewer LLM tokens than LLM alone</span></li>
+      <li><b>98%</b><span>XGBoost root-cause accuracy</span></li>
+      <li><b>65/70</b><span>faults caught by 7 alert rules</span></li>
     </ul>
-  </section>
+  </div></section>
 
   <section id="incident" aria-labelledby="h-run">
     <h2 id="h-run">Watch it fix an incident</h2>
@@ -97,7 +97,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
       </ol>
       <div class="term-foot">
         <span class="clock" aria-hidden="true">t = <b data-clock>47.9</b>s</span>
-        <button class="btn ghost sm" type="button" data-replay hidden><svg><use href="#i-play"/></svg>Replay run</button>
+        <button class="btn sm" type="button" data-replay hidden><svg><use href="#i-play"/></svg>Replay run</button>
       </div>
     </div>    <p class="src">Transcript of <a href="https://github.com/JihanChowdhury334/ai-sre-agent#ai-sre-agent">one real run</a> with the LLM agent (Nemotron 3 Ultra) against the Docker stack, replayed about 4× faster than real time.</p>
   </section>
@@ -240,14 +240,13 @@ agent baseline, 10 tool calls, incident a415cb49
   </section>
 
   <nav class="next" aria-label="More projects">
-    <a class="card spot" href="/projects/league/"><span><small>Next case study</small><b>League Insights AI</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/league/"><span><small>Next case study</small><b>League Insights AI</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
   </nav>
-  <footer class="foot">
-    <p>© 2026 Jihan Chowdhury · <a href="mailto:jihanchowdhury334@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> · <a href="https://github.com/JihanChowdhury334">GitHub</a></p>
-  </footer>
-</main>
+  </main>
+<footer class="field foot-band"><div class="wrap foot"><p>© 2026 Jihan Chowdhury</p><p><a href="mailto:jihanchowdhury334@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> <a href="https://github.com/JihanChowdhury334">GitHub</a></p></div></footer>
+
 <dialog class="palette" id="palette" aria-label="Search the site">
   <div class="pal-box">
     <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>

@@ -6,8 +6,8 @@
 <title>Library Platform | Jihan Chowdhury</title>
 <meta name="description" content="Twenty simultaneous requests for the last copy create exactly one loan. A conditional UPDATE, a partial unique index and three closed authorization gaps.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/library/">
-<meta name="theme-color" content="#08090c" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/library/">
 <meta property="og:title" content="Library Platform | Jihan Chowdhury">
@@ -22,8 +22,7 @@
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/library/og.png">
 <meta name="twitter:image:alt" content="Library Platform case study by Jihan Chowdhury: 20 simultaneous requests, exactly one loan.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add("js");
 try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
@@ -47,43 +46,47 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="doc-bar">
-  <div class="in">
-    <a class="back" href="/#library"><svg><use href="#i-back"/></svg><span class="bk-l">Jihan Chowdhury</span><span class="bk-s">Home</span></a>
-    <div class="mbar-actions">
-      <button class="icon-btn" type="button" data-palette hidden aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Jihan Chowdhury</a>
+    <nav class="toc" aria-label="Sections"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a href="/#contact">Contact</a></nav>
+    <div class="bar-actions">
+      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
       <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
       <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
     </div>
   </div>
 </header>
 <main class="doc" id="main">
-<section class="doc-h">
-    <p class="kicker">Case study · Backend · Concurrency <span class="when">Oct – Nov 2025</span></p>
+<section class="doc-h field"><div class="wrap">
+    <p class="open">Case study, Oct – Nov 2025</p>
     <h1>Library Platform</h1>
     <p class="lead">Twenty readers tried to borrow the last copy at the same moment. Exactly one loan was created. A university library app where the copy count has to stay correct under load.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/src/lib/loans.ts">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/tests/loans.test.ts">Concurrency test<svg><use href="#i-ext"/></svg></a><a href="https://nextjs-university-library-ten.vercel.app/">UI demo<svg><use href="#i-ext"/></svg></a></p>
-    <ul class="stats facts-row">
-      <li class="stat"><b>20 → 1</b><span>simultaneous requests, loans created</span></li>
-      <li class="stat"><b>0</b><span>check-then-write windows</span></li>
-      <li class="stat"><b>3</b><span>authorization gaps closed</span></li>
-      <li class="stat"><b>22</b><span>tests against real Postgres</span></li>
+    <ul class="facts">
+      <li><b>20 → 1</b><span>simultaneous requests, loans created</span></li>
+      <li><b>0</b><span>check-then-write windows</span></li>
+      <li><b>3</b><span>authorization gaps closed</span></li>
+      <li><b>22</b><span>tests against real Postgres</span></li>
     </ul>
-  </section>
+  </div></section>
 
   <section class="prose" aria-labelledby="h-atomic">
     <h2 id="h-atomic">Make the inventory check atomic</h2>
     <p>The original borrow path read the copy count, checked it in JavaScript and wrote back the decrement. Concurrent requests for the last copy all saw the same value, and all succeeded.</p>
     <p>I replaced it with one conditional <code>UPDATE</code> guarded by <code>available_copies &gt; 0</code>. Zero affected rows means “unavailable”, so no value is ever read into the application. The loan insert shares the transaction, and a partial unique index on <code>(user_id, book_id) WHERE status = 'borrowed'</code> stops duplicate active loans. If that insert fails, the decrement rolls back too.</p>
-    <div class="race" id="race">
-      <p class="race-h">20 readers, 1 copy left</p>
-      <ol class="cells" aria-hidden="true">
-        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-        <li></li><li></li><li></li><li class="won"></li><li></li><li></li><li></li><li></li><li></li><li></li>
-      </ol>
-      <p class="race-out" role="status"><b>1 loan created</b> · 19 told “unavailable”</p>
-      <button class="btn ghost sm" type="button" data-race hidden><svg><use href="#i-play"/></svg>Send 20 requests</button>
-    </div>
+    <div class="race" id="race" data-code="new">
+        <div class="fig-h">
+          <h3>20 readers, 1 copy left</h3>
+          <div class="seg" role="group" aria-label="Which code runs" hidden>
+            <button type="button" data-code="old" aria-pressed="false">Old code</button>
+            <button type="button" data-code="new" aria-pressed="true">My fix</button>
+          </div>
+        </div>
+        <div class="readers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="won"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="race-out" role="status"><b>1 loan created.</b> 19 readers told “unavailable”.</p>
+        <button class="btn primary" type="button" data-race hidden>Send 20 requests</button>
+      </div>
     <p class="src">Illustration of the test’s outcome. The real test fires 20 concurrent borrows at a 1-copy book against Postgres and checks that exactly one succeeds and the counter never goes negative.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/src/lib/loans.ts#L67">Transaction<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/drizzle/0001_invariants_and_indexes.sql">Index migration<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/blob/6a1f6cb738a585e55426b474c2d8f94219cf3c6d/tests/loans.test.ts">Concurrency tests<svg><use href="#i-ext"/></svg></a></p>
   </section>
@@ -107,14 +110,13 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   </section>
 
   <nav class="next" aria-label="More projects">
-    <a class="card spot" href="/projects/sre/"><span><small>Next case study</small><b>AI SRE Agent</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/projects/league/"><span><small>Next case study</small><b>League Insights AI</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="card spot" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/sre/"><span><small>Next case study</small><b>AI SRE Agent</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/league/"><span><small>Next case study</small><b>League Insights AI</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
   </nav>
-  <footer class="foot">
-    <p>© 2026 Jihan Chowdhury · <a href="mailto:jihanchowdhury334@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> · <a href="https://github.com/JihanChowdhury334">GitHub</a></p>
-  </footer>
-</main>
+  </main>
+<footer class="field foot-band"><div class="wrap foot"><p>© 2026 Jihan Chowdhury</p><p><a href="mailto:jihanchowdhury334@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> <a href="https://github.com/JihanChowdhury334">GitHub</a></p></div></footer>
+
 <dialog class="palette" id="palette" aria-label="Search the site">
   <div class="pal-box">
     <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>
