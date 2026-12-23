@@ -92,8 +92,8 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 
 <section class="glance" aria-label="At a glance">
   <ul class="wrap">
-    <li><a href="#experience"><span class="g-t"><b>AI Engineer Intern, Hitachi</b><small>Feb 2026 – Present. Python, Azure OpenAI</small></span><span class="g-n">4 tools</span><span class="g-d">Production LLM tools, built as the sole engineer. They save an estimated 20–30 hours a month.</span><svg><use href="#i-arrow"/></svg></a></li>
-    <li><a href="/projects/sre/"><span class="g-t"><b>AI SRE Agent</b><small>Python, LLMs, XGBoost, Docker</small></span><span class="g-n">37/37</span><span class="g-d">Test incidents diagnosed correctly in one run by my AI on-call engineer, with 3× fewer LLM tokens.</span><svg><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#experience"><span class="g-t"><b>AI Engineer Intern, Hitachi</b><small>Feb 2026 – Present. Python, Azure OpenAI</small></span><span class="g-n">4 tools</span><span class="g-d">Production LLM tools, built as the sole engineer. The invoice one saves an estimated 20–30 hours a month.</span><svg><use href="#i-arrow"/></svg></a></li>
+    <li><a href="/projects/sre/"><span class="g-t"><b>AI SRE Agent</b><small>Python, LLMs, Docker, Kubernetes</small></span><span class="g-n">37/37</span><span class="g-d">Test incidents diagnosed correctly in one run by my AI on-call engineer, with 3× fewer LLM tokens.</span><svg><use href="#i-arrow"/></svg></a></li>
     <li><a href="/projects/league/"><span class="g-t"><b>League Insights AI</b><small>Flask, PostgreSQL, AWS, Next.js</small></span><span class="g-n">200+ users</span><span class="g-d">Monthly users of a game analytics app. I led the team of 3 and owned the backend.</span><svg><use href="#i-arrow"/></svg></a></li>
     <li><a href="/projects/library/"><span class="g-t"><b>Library Platform</b><small>Next.js, TypeScript, PostgreSQL</small></span><span class="g-n">1 loan</span><span class="g-d">20 simultaneous requests for one copy create exactly one loan, so nothing is double-booked.</span><svg><use href="#i-arrow"/></svg></a></li>
   </ul>
@@ -139,14 +139,14 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
           <h3><a href="/projects/sre/">AI SRE Agent</a></h3>
           <p class="meta">Dec 2026 – Present</p>
           <p class="lead">An AI on-call engineer. It gets only the alert text, finds the root cause and proposes a fix that a human approves.</p>
-          <p class="stack">Python, XGBoost, LLMs, Docker, Prometheus, Spring Boot, GitHub Actions</p>
+          <p class="stack">Python, XGBoost, LLMs, Docker, Kubernetes, Prometheus, OpenTelemetry, Spring Boot, GitHub Actions</p>
           <p class="links"><a class="go" href="/projects/sre/">Case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code<svg><use href="#i-ext"/></svg></a></p>
         </div>
         <ul class="wins">
           <li><b>37 of 37 held-out incidents,</b> three of them false alarms, with a hybrid of ML and LLM. That is one run, and a more careful estimate is 35 of 37.</li>
           <li><b>98% accuracy</b> from an XGBoost root-cause classifier on 300 synthetic incidents.</li>
           <li><b>65 of 70 faults caught</b> by seven Prometheus alert rules, with a median detection time of 20.2 s.</li>
-          <li><b>CI with an eval accuracy gate,</b> a Spring Boot build and Trivy image scans.</li>
+          <li><b>Every push deploys to a Kubernetes test cluster</b> in CI, next to an eval accuracy gate, a Spring Boot build and Trivy image scans.</li>
           <li><b>Calls tools through Claude, Bedrock or OpenAI.</b> An MCP server exposes the same tools, observe and propose only.</li>
         </ul>
       </div>
@@ -240,7 +240,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 <section id="contact" class="band field contact" aria-labelledby="h-contact">
   <div class="wrap">
     <h2 id="h-contact">Hiring for 2027?</h2>
-    <p class="lead">Software engineering internships in backend, AI or infrastructure. Email is the fastest way to reach me.</p>
+    <p class="lead">Software, AI and automation engineering internships. Email is the fastest way to reach me.</p>
     <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
     <div class="cta">
       <button class="btn primary" type="button" data-copy="jihanchowdhury334@gmail.com" hidden><svg><use href="#i-copy"/></svg><span>Copy email</span></button>
