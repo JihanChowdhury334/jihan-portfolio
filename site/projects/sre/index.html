@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI SRE Agent | Jihan Chowdhury</title>
-<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -29,6 +29,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 </script>
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/site.js"></script>
+<script type="module" src="/agent.js"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -64,9 +65,9 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. I injected six kinds of faults under load to measure when an LLM actually helps, and when cheaper rules and models do better.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md">Benchmark report<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions">CI runs<svg><use href="#i-ext"/></svg></a></p>
     <ul class="facts">
-      <li><b>37/37</b><span>held-out incidents, hybrid agent</span></li>
-      <li><b>3×</b><span>fewer LLM tokens than LLM alone</span></li>
-      <li><b>98%</b><span>XGBoost root-cause accuracy</span></li>
+      <li><b>35/37</b><span>held-out incidents, hybrid estimate</span></li>
+      <li><b>3×</b><span>fewer LLM tokens in the recorded run</span></li>
+      <li><b>98%</b><span>XGBoost fault-type accuracy</span></li>
       <li><b>65/70</b><span>faults caught by 7 alert rules</span></li>
     </ul>
   </div></section>
@@ -105,6 +106,20 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <section id="benchmark" class="prose" aria-labelledby="h-bench">
     <h2 id="h-bench">Did the fix actually work?</h2>
     <p>I ran each agent once on the same 37 held-out scenarios. A scenario counts as fully correct when the service, the fault and the action are all right. The grader checks recovery separately, and counts unsafe actions.</p>
+      <div class="mx-wrap">
+        <table class="mx" id="matrix">
+          <caption>37 held-out incidents, one run each. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Tokens each</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rules</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>33/37</td><td>0</td></tr>
+            <tr><th scope="row">ML only</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>26/37</td><td>0</td></tr>
+            <tr><th scope="row">LLM only</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>28/37</td><td>17,482</td></tr>
+            <tr class="win"><th scope="row">My hybrid</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>37/37</td><td>5,744</td></tr>
+          </tbody>
+          <tfoot hidden><tr><th scope="row"><label for="scrub">Look closer</label></th><td><input id="scrub" type="range" min="1" max="37" value="4"></td></tr></tfoot>
+        </table>
+        <div class="mx-read" id="mx-read"><div class="rd-q"><p><b>Incident 4 of 37</b></p><p>Alert: “orders: checkout p95 latency above 300 ms”</p><p>Real cause: postgres, slow database</p></div><ul class="rd-a"><li class="x"><b>Rules</b><span>orders, connection leak</span><span>restart</span><span>8.6 s</span></li><li class="ok"><b>ML only</b><span>postgres, slow database</span><span>page a human</span><span>0.9 s</span></li><li class="x"><b>LLM only</b><span>orders, connection leak</span><span>restart</span><span>51.3 s</span></li><li class="ok"><b>My hybrid</b><span>postgres, slow database</span><span>page a human</span><span>0.8 s</span></li></ul></div>
+      </div>
     <div class="tables">
       <table>
         <caption>December 9 · 37 held-out scenarios</caption>
@@ -129,7 +144,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     </div>
     <p><b>Rules beat the LLM alone, 33/37 to 28/37.</b> That result is why the hybrid exists: send the model only the cases the cheaper layer isn’t sure about.</p>
     <p><b>Why 37 correct but 36 resolved?</b> In <a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json">one two-fault scenario</a>, the hybrid rolled back a bad payments deploy but missed a memory leak in users. The grader credited the rollback, but the incident stayed unresolved.</p>
-    <p><b>35/37 is the more careful estimate.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I’d repeat the trials before claiming more.</p>
+    <p><b>Why I quote 35/37, not 37/37.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I’d repeat the trials before claiming more.</p>
     <details class="more-info">
       <summary>Run settings and raw results</summary>
       <p>Each run used 20 requests per second, 60 seconds to settle and 30 seconds for the fault to develop. The rules run used commit <code>80e1e98</code>, the others <code>822f7f4</code>. Evaluations auto-approved proposed actions. The rules were tuned on the same fault generator, and two slow-database misses had informed a prompt change before they joined the held-out set.</p>
@@ -139,7 +154,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 
   <section class="prose" aria-labelledby="h-route">
     <h2 id="h-route">When to call the model</h2>
-    <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. I trained the classifier to <b>98% accuracy</b> on 300 synthetic incidents. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
+    <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. On 89 held-out incidents out of 300 synthetic ones, the classifier names the fault type with <b>98% accuracy</b>. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
     <p>The hybrid sent 13 of 37 incidents to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds and tokens per incident from 17,482 to 5,744.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/agent/sre_agent/ml_agent.py">Routing code<svg><use href="#i-ext"/></svg></a></p>
   </section>
@@ -230,13 +245,15 @@ agent baseline, 10 tool calls, incident a415cb49
   </section>
 
   <section class="prose" aria-labelledby="h-ops">
-    <h2 id="h-ops">Alerts, CI and MCP</h2>
+    <h2 id="h-ops">Alerts, CI, Kubernetes and MCP</h2>
     <ul class="wins">
       <li><b>Seven Prometheus alert rules caught 65 of 70</b> fault scenarios, with a median detection time of 20.2 s. All 5 healthy controls stayed quiet. CPU saturation accounted for the misses.</li>
       <li><b>GitHub Actions CI</b> runs the tests, an eval gated at 80% accuracy, Docker builds, a Spring Boot port of the orders service and Trivy image scans on every push.</li>
+      <li><b>Kubernetes manifests</b> are deployed to a throwaway kind cluster in CI. A CI check runs the agent’s restart tool there, with an account that can only read and patch the three shop Deployments. The benchmark above ran on Docker, not Kubernetes.</li>
+      <li><b>OpenTelemetry tracing</b> follows one order across all three services and Postgres, about 20 spans in Jaeger, and CI checks that the whole trace arrives. It is off by default, and the agent doesn’t read traces yet.</li>
       <li><b>An MCP server</b> exposes the agent’s observation tools to any MCP client. It can observe and propose only: proposals wait for a human, and it has no admin access.</li>
     </ul>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/README.md">Alert evaluation<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml">CI workflow<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java">Java tests<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#mcp-server">MCP server<svg><use href="#i-ext"/></svg></a></p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/README.md">Alert evaluation<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml">CI workflow<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/deploy/k8s/README.md">Kubernetes setup<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/eval/check_tracing.py">Trace check<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java">Java tests<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#mcp-server">MCP server<svg><use href="#i-ext"/></svg></a></p>
   </section>
 
   <nav class="next" aria-label="More projects">
