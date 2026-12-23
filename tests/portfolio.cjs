@@ -15,7 +15,7 @@ const screens = [
   [1440, 900],
   [1920, 1080],
 ];
-const pages = ["", "projects/sre/", "projects/league/", "projects/library/"];
+const pages = ["", "projects/sre/", "projects/handoff/", "projects/spincheck/", "projects/league/", "projects/library/"];
 const failures = [];
 
 async function test(engine) {

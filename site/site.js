@@ -261,6 +261,8 @@ if (pal && pal.showModal) {
     ["Education and skills", "Section", go(p + "#education")],
     ["Contact", "Section", go(p + "#contact")],
     ["AI SRE Agent", "Case study", go("/projects/sre/")],
+    ["Handoff", "Case study", go("/projects/handoff/")],
+    ["SpinCheck", "Case study", go("/projects/spincheck/")],
     ["League Insights AI", "Case study", go("/projects/league/")],
     ["Library Platform", "Case study", go("/projects/library/")],
     ["Open résumé (PDF)", "Action", go("/Jihan_Chowdhury_Resume.pdf")],

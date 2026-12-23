@@ -94,8 +94,8 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <ul class="wrap">
     <li><a href="#experience"><span class="g-t"><b>AI Engineer Intern, Hitachi</b><small>Feb 2026 – Present. Python, Azure OpenAI</small></span><span class="g-n">4 tools</span><span class="g-d">Production LLM tools, built as the sole engineer. The invoice one saves an estimated 20–30 hours a month.</span><svg><use href="#i-arrow"/></svg></a></li>
     <li><a href="/projects/sre/"><span class="g-t"><b>AI SRE Agent</b><small>Python, LLMs, Docker, Kubernetes</small></span><span class="g-n">35/37</span><span class="g-d">Test incidents my AI on-call engineer is estimated to diagnose correctly. The LLM alone got 28.</span><svg><use href="#i-arrow"/></svg></a></li>
-    <li><a href="/projects/league/"><span class="g-t"><b>League Insights AI</b><small>Flask, PostgreSQL, AWS, Next.js</small></span><span class="g-n">~200 players</span><span class="g-d">Unique players analyzed in one month by a game analytics app. I led the team of 3 and owned the backend.</span><svg><use href="#i-arrow"/></svg></a></li>
-    <li><a href="/projects/library/"><span class="g-t"><b>Library Platform</b><small>Next.js, TypeScript, PostgreSQL</small></span><span class="g-n">1 loan</span><span class="g-d">20 simultaneous requests for one copy create exactly one loan, so nothing is double-booked.</span><svg><use href="#i-arrow"/></svg></a></li>
+    <li><a href="/projects/handoff/"><span class="g-t"><b>Handoff</b><small>Java, Spring Boot, Kafka, PostgreSQL</small></span><span class="g-n">800/800</span><span class="g-d">Simulated deliveries completed exactly once, even with a server killed partway through.</span><svg><use href="#i-arrow"/></svg></a></li>
+    <li><a href="/projects/spincheck/"><span class="g-t"><b>SpinCheck</b><small>Python, LLMs, SEC filings</small></span><span class="g-n">84%</span><span class="g-d">Of figures in unseen earnings commentary captured by an LLM, against 61% for rules. Code checks each one.</span><svg><use href="#i-arrow"/></svg></a></li>
   </ul>
 </section>
 
@@ -140,13 +140,14 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
           <h3><a href="/projects/sre/">AI SRE Agent</a></h3>
           <p class="meta">Dec 2026 – Present</p>
           <p class="lead">An AI on-call engineer. It gets only the alert text, finds the root cause and proposes a fix that a human approves.</p>
-          <p class="stack">Python, XGBoost, LLMs, Docker, Kubernetes, Prometheus, OpenTelemetry, Spring Boot, GitHub Actions</p>
+          <p class="stack">Python, FastAPI, React, XGBoost, LLMs, Docker, Kubernetes, Prometheus, OpenTelemetry, Spring Boot</p>
           <p class="links"><a class="go" href="/projects/sre/">Case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code<svg><use href="#i-ext"/></svg></a></p>
         </div>
         <ul class="wins">
           <li><b>35 of 37 held-out incidents</b> (94.6%) is my estimate for a hybrid of ML and LLM, from combining their separate runs. Its one live run, below, got all 37.</li>
           <li><b>98% fault-type accuracy</b> from an XGBoost classifier, on 89 held-out incidents out of 300 synthetic ones.</li>
-          <li><b>65 of 70 faults caught</b> by seven Prometheus alert rules, with a median detection time of 20.2 s.</li>
+          <li><b>All 70 injected faults caught</b> across test runs by seven Prometheus alert rules.</li>
+          <li><b>A REST API and React dashboard</b> for approving fixes. Each fix is checked against live telemetry again before it runs.</li>
           <li><b>Every push deploys to a Kubernetes test cluster</b> in CI, next to an eval accuracy gate, a Spring Boot build and Trivy image scans.</li>
           <li><b>Calls tools through Claude, Bedrock or OpenAI.</b> An MCP server exposes the same tools, observe and propose only.</li>
         </ul>
@@ -166,6 +167,36 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
       <div class="play field" data-game hidden>
         <p><b>Can you beat my agent?</b> Four recorded incidents, about a minute.</p>
         <button class="btn primary" type="button" data-play><svg><use href="#i-play"/></svg>Play on-call</button>
+      </div>
+    </article>
+
+    <article id="handoff" class="proj row">
+      <a class="zoom thumb" href="/images/handoff-map.webp"><img src="/images/handoff-thumb.webp" width="546" height="546" alt="Live map of a simulated city with couriers, orders and routes" loading="lazy"></a>
+      <div>
+        <h3><a href="/projects/handoff/">Handoff</a></h3>
+        <p class="meta">Dec 2026 – Present</p>
+        <ul class="wins">
+          <li><b>100 simulated orders a second</b> with 2,000 simulated couriers, at a p99 under 55 ms on one 4-core machine.</li>
+          <li><b>All 800 simulated orders delivered exactly once</b> after a crash test killed one of two servers. CI repeats it on every pull request.</li>
+          <li><b>64 to 27 minutes</b> average simulated dinner-rush delivery, against serving the oldest order first.</li>
+        </ul>
+        <p class="stack">Java, Spring Boot, PostgreSQL, Kafka, React, TypeScript, Docker</p>
+        <p class="links"><a class="go" href="/projects/handoff/">Case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/handoff">Code<svg><use href="#i-ext"/></svg></a></p>
+      </div>
+    </article>
+
+    <article id="spincheck" class="proj row">
+      <div class="thumb claim"><p class="said">“Operating expenses were $4.2 billion.”</p><p class="verdict">Misleading</p><p>That is the adjusted figure. The official one is $5.8 billion.</p></div>
+      <div>
+        <h3><a href="/projects/spincheck/">SpinCheck</a></h3>
+        <p class="meta">Dec 2026 – Present</p>
+        <ul class="wins">
+          <li><b>Checks earnings claims against SEC filings.</b> An LLM or rules pull out each claim, and only code decides whether it’s true.</li>
+          <li><b>84% of figures captured</b> by the LLM on 4 unseen quarters, with 3 false alarms. The rules captured 61% with none, so they stay the default.</li>
+          <li><b>45 false alarms to 0</b> on 8 tuning quarters, by checking the LLM’s labels against the source text and clearing up the prompt.</li>
+        </ul>
+        <p class="stack">Python, LLMs, SEC EDGAR, pytest, GitHub Actions</p>
+        <p class="links"><a class="go" href="/projects/spincheck/">Case study<svg><use href="#i-arrow"/></svg></a><a href="https://github.com/JihanChowdhury334/earnings-call-checker">Code<svg><use href="#i-ext"/></svg></a></p>
       </div>
     </article>
 

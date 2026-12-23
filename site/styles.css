@@ -909,6 +909,22 @@ a.thumb {
   margin-block-start: 14px;
   font-weight: 600;
 }
+.claim {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.claim .said {
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.claim .verdict {
+  color: var(--orange-ink);
+  font-weight: 700;
+}
 figcaption {
   color: var(--soft);
   font-size: 0.94rem;

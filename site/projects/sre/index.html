@@ -68,7 +68,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
       <li><b>35/37</b><span>held-out incidents, hybrid estimate</span></li>
       <li><b>3×</b><span>fewer LLM tokens in the recorded run</span></li>
       <li><b>98%</b><span>XGBoost fault-type accuracy</span></li>
-      <li><b>65/70</b><span>faults caught by 7 alert rules</span></li>
+      <li><b>70/70</b><span>faults caught by 7 alert rules across runs</span></li>
     </ul>
   </div></section>
 
@@ -222,9 +222,25 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   </figure>
   </section>
 
+  <section class="prose" aria-labelledby="h-gate">
+    <h2 id="h-gate">No agent’s word is enough</h2>
+    <p>An LLM can talk itself out of a real fault, and log lines can carry text written by an attacker. So about 100 lines of plain code compare the agent’s answer with fresh telemetry. A restart or rollback that the readings don’t support is refused, and “nothing is wrong” is sent back once while a reading is out of range.</p>
+    <ul class="wins">
+      <li><b>Unseen faults:</b> with each fault type left out of training in turn, the router would act on a wrong ML answer in 33% of incident windows without this gate and 0% with it.</li>
+      <li><b>Prompt injection:</b> in 5 planted-log attacks on a scripted agent that always obeys, the wrong fix ran 5 times without the gate and never with it. Forged lines can still page a human. How often a real LLM falls for them isn’t measured yet.</li>
+    </ul>
+    <p>The benchmark above ran before the gate existed, so those scores don’t include it.</p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent#the-evidence-gate">Gate results<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/agent/sre_agent/evidence.py">Gate code<svg><use href="#i-ext"/></svg></a></p>
+  </section>
+
   <section class="prose" aria-labelledby="h-human">
     <h2 id="h-human">A human approves every fix</h2>
-    <p>In live use, the agent proposes a fix and waits for a human to approve it in the CLI or with <code>/approve</code> on a GitHub Issue. Here is a real connection leak in payments, found by the rule-based agent and approved on <a href="https://github.com/JihanChowdhury334/ai-sre-agent/issues/6">Issue #6</a>.</p>
+    <p>In live use, the agent proposes a fix and waits for a human to approve it on the dashboard, in the CLI or with <code>/approve</code> on a GitHub Issue. After an approval the telemetry is read again, and a fix it no longer supports doesn’t run.</p>
+    <figure>
+      <a class="shot zoom" href="/images/sre-dashboard.webp"><img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database connection leak in payments, with a proposed restart waiting for approval." loading="lazy"></a>
+      <figcaption>The React dashboard, with a restart waiting for approval. Select to enlarge.</figcaption>
+    </figure>
+    <p>Here is a real connection leak in payments, found by the rule-based agent and approved on <a href="https://github.com/JihanChowdhury334/ai-sre-agent/issues/6">Issue #6</a>.</p>
     <ol class="timeline">
       <li><span class="t">+63s</span><b>Issue #6 opened</b><p>The agent identifies a connection leak in payments and proposes a restart.</p></li>
       <li><span class="t">+104s</span><b>Fix approved</b><p>I comment <code>/approve</code> on the issue.</p></li>
@@ -247,18 +263,18 @@ agent baseline, 10 tool calls, incident a415cb49
   <section class="prose" aria-labelledby="h-ops">
     <h2 id="h-ops">Alerts, CI, Kubernetes and MCP</h2>
     <ul class="wins">
-      <li><b>Seven Prometheus alert rules caught 65 of 70</b> fault scenarios, with a median detection time of 20.2 s. All 5 healthy controls stayed quiet. CPU saturation accounted for the misses.</li>
+      <li><b>Seven Prometheus alert rules caught 65 of 70</b> fault scenarios at first. All 5 misses were CPU saturation. I lowered that threshold using development data only, and the rerun caught all 14 CPU faults, including the 7 held-out ones, so every fault now raises its alert. All 5 healthy controls stayed quiet.</li>
       <li><b>GitHub Actions CI</b> runs the tests, an eval gated at 80% accuracy, Docker builds, a Spring Boot port of the orders service and Trivy image scans on every push.</li>
       <li><b>Kubernetes manifests</b> are deployed to a throwaway kind cluster in CI. A CI check runs the agent’s restart tool there, with an account that can only read and patch the three shop Deployments. The benchmark above ran on Docker, not Kubernetes.</li>
       <li><b>OpenTelemetry tracing</b> follows one order across all three services and Postgres, about 20 spans in Jaeger, and CI checks that the whole trace arrives. It is off by default, and the agent doesn’t read traces yet.</li>
       <li><b>An MCP server</b> exposes the agent’s observation tools to any MCP client. It can observe and propose only: proposals wait for a human, and it has no admin access.</li>
     </ul>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/README.md">Alert evaluation<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml">CI workflow<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/deploy/k8s/README.md">Kubernetes setup<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/eval/check_tracing.py">Trace check<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java">Java tests<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#mcp-server">MCP server<svg><use href="#i-ext"/></svg></a></p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent#alert-check">Alert evaluation<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml">CI workflow<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/deploy/k8s/README.md">Kubernetes setup<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/eval/check_tracing.py">Trace check<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java">Java tests<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#mcp-server">MCP server<svg><use href="#i-ext"/></svg></a></p>
   </section>
 
   <nav class="next" aria-label="More projects">
-    <a class="next-a" href="/projects/league/"><span><small>Next case study</small><b>League Insights AI</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="next-a" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/handoff/"><span><small>Next case study</small><b>Handoff</b></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="next-a" href="/projects/spincheck/"><span><small>Next case study</small><b>SpinCheck</b></span><svg><use href="#i-arrow"/></svg></a>
     <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
   </nav>
   </main>
