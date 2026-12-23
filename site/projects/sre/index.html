@@ -4,311 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI SRE Agent | Jihan Chowdhury</title>
-<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
+<meta name="description" content="An AI assistant that finds why a test web app is failing and suggests a fix for a person to approve.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
-<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#ffc93c">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
+<meta property="og:description" content="An AI assistant that finds why a test web app is failing and suggests a fix for a person to approve.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: three runs on 37 held-out incidents.">
+<meta property="og:image:alt" content="AI SRE Agent, a project by Jihan Chowdhury.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. It diagnosed 95.5% of 37 held-out incidents correctly, averaged over three runs.">
-<meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: three runs on 37 held-out incidents.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-document.documentElement.classList.add("js");
-try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
-</script>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script type="module" src="/site.js"></script>
-<script type="module" src="/agent.js"></script>
+<script type="module" src="/game.js"></script>
 </head>
 <body>
-<svg class="sprite" width="0" height="0" aria-hidden="true">
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path class="fill" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.14-2.96-.11-.28-.5-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.62 1.51.23 2.63.12 2.91.71.77 1.14 1.76 1.14 2.96 0 4.23-2.58 5.15-5.03 5.43.4.35.75 1 .75 2.04v3c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24"><path class="fill" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M5 9h3v10H5zM5 6a1.55 1.55 0 1 0 3.1 0A1.55 1.55 0 1 0 5 6M10 9h3v1.35C15 7.55 19.5 8 19.5 13v6h-3v-5.3c0-3-3.5-3-3.5 0V19h-3Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 16h6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h12"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l12-7.5z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <div class="wrap">
-    <a class="brand" href="/">Jihan Chowdhury</a>
-    <nav class="toc" aria-label="Sections"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a href="/#contact">Contact</a></nav>
-    <div class="bar-actions">
-      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
-      <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
-      <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
-    </div>
-  </div>
+  <a class="brand" href="/">Jihan Chowdhury</a>
+  <nav aria-label="Site"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
 </header>
-<main class="doc" id="main">
-<section class="doc-h field"><div class="wrap">
-    <p class="open">Case study, Dec 2026 – Present</p>
+<main id="main" class="doc">
+  <header class="top mint">
     <h1>AI SRE Agent</h1>
-    <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. I injected six kinds of faults under load to measure when an LLM actually helps, and when cheaper rules and models do better.</p>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md">Benchmark report<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions">CI runs<svg><use href="#i-ext"/></svg></a></p>
-    <ul class="facts">
-      <li><b>95.5%</b><span>of 37 held-out incidents correct, mean of 3 runs</span></li>
-      <li><b>4 of 4</b><span>log attacks that fooled the LLM were stopped</span></li>
-      <li><b>98%</b><span>XGBoost fault-type accuracy</span></li>
-      <li><b>70/70</b><span>faults caught by 7 alert rules across runs</span></li>
-    </ul>
-  </div></section>
-
-  <section id="incident" aria-labelledby="h-run">
-    <h2 id="h-run">Watch it fix an incident</h2>
-    <p class="prose-p">The test harness leaks database connections in orders. The agent gets only the alert text, checks every service, reads the pool timeouts in the logs, restarts orders after approval and confirms the recovery.</p>
-    <div class="term" id="run2" data-state="done">
-      <div class="term-bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="term-title">Recorded run · connection leak in orders</span>
-        <span class="pill" data-pill>Recovered</span>
-      </div>
-      <ol class="run">
-        <li class="ev ok" data-t="0"><span class="t">t0</span><span class="c">Normal traffic</span><span class="r"><b class="good">100.0%</b> of 120 customer requests succeeded</span></li>
-        <li class="ev bad" data-t="0"><span class="t">fault</span><span class="c">Injected: <b>db_conn_leak</b> in orders</span><span class="r">The agent can’t see this. <b class="bad">31.1%</b> of 212 requests succeeded</span></li>
-        <li class="ev page" data-t="0"><span class="t">page</span><span class="c">“orders: 5xx error rate above 5%”</span><span class="r">The only text the agent receives</span></li>
-        <li data-t="2.9"><span class="t">2.9s</span><span class="c">list_services()</span><span class="r">users=up orders=up payments=up</span></li>
-        <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(orders)</span><span class="r">p95 <b class="bad">4850 ms</b> · 5xx <b class="bad">100%</b> · pool <b class="bad">5/5</b>, 363 waiting</span></li>
-        <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(users)</span><span class="r">p95 9 ms · 5xx 0% · pool 0/5</span></li>
-        <li data-t="12.1"><span class="t">12.1s</span><span class="c">get_service_metrics(payments)</span><span class="r">p95 10 ms · 5xx 0% · pool 0/5</span></li>
-        <li data-t="22.6"><span class="t">22.6s</span><span class="c">get_error_logs(orders)</span><span class="r">501 lines · PoolTimeout: couldn’t get a connection after 2.00 sec</span></li>
-        <li data-t="22.6"><span class="t">22.6s</span><span class="c">get_recent_deploys(orders)</span><span class="r">no deploys in window</span></li>
-        <li class="ev act" data-t="34.3"><span class="t">34.3s</span><span class="c">propose_remediation(orders, restart)</span><span class="r"><b class="good">approved</b> · container restarted, healthy after 6.3 s</span></li>
-        <li data-t="41.2"><span class="t">41.2s</span><span class="c">get_service_metrics(orders)</span><span class="r">p95 10 ms · 5xx 0% · pool 0/5</span></li>
-        <li data-t="47.9"><span class="t">47.9s</span><span class="c">submit_diagnosis(orders, db_connection_leak, 0.95)</span><span class="r">9 tool calls in 47.93 s</span></li>
-        <li class="ev ok" data-t="47.9"><span class="t">done</span><span class="c">Root cause matches the injected fault</span><span class="r"><b class="good">100.0%</b> of 120 requests succeeded after the fix</span></li>
-      </ol>
-      <div class="term-foot">
-        <span class="clock" aria-hidden="true">t = <b data-clock>47.9</b>s</span>
-        <button class="btn sm" type="button" data-replay hidden><svg><use href="#i-play"/></svg>Replay run</button>
-      </div>
-    </div>    <p class="src">Transcript of <a href="https://github.com/JihanChowdhury334/ai-sre-agent#ai-sre-agent">one real run</a> with the LLM agent (Nemotron 3 Ultra) against the Docker stack, replayed about 4× faster than real time.</p>
-  </section>
-
-  <section class="prose" aria-labelledby="h-now">
-    <h2 id="h-now">How often is it right?</h2>
-    <p>I ran the current LLM agent three times on the same 37 held-out incidents. An incident counts as correct only when the service, the fault and the fix are all right. It averaged 35.3 of 37, or 95.5%.</p>
-      <div class="mx-wrap">
-        <table class="mx">
-          <caption>The same 37 held-out incidents, run three times. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
-          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Unsafe</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Run 1</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>35/37</td><td>0</td></tr>
-            <tr><th scope="row">Run 2</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>36/37</td><td>1</td></tr>
-            <tr><th scope="row">Run 3</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>35/37</td><td>0</td></tr>
-          </tbody>
-        </table>
-      </div>
-    <p>No incident failed in all three runs, but 5 of the 37 changed between right and wrong. The one unsafe action was a restart of orders while the database was slow, because a full connection pool looks like a leak.</p>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/tree/main/results/evidence-gate">Raw results<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/docs/decisions/0002-frozen-held-out-scenarios.md">Why the test set is frozen<svg><use href="#i-ext"/></svg></a></p>
-  </section>
-
-  <section id="benchmark" class="prose" aria-labelledby="h-bench">
-    <h2 id="h-bench">An earlier version: when is an LLM worth it?</h2>
-    <p>On December 9, before the safety gate described below, I compared four agents once each on the same 37 scenarios. The agent, its prompt and the test timing have changed since, so don’t compare these scores with the ones above. A scenario counts as fully correct when the service, the fault and the action are all right. The grader checks recovery separately, and counts unsafe actions.</p>
-      <div class="mx-wrap">
-        <table class="mx" id="matrix">
-          <caption>37 held-out incidents, one run each. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
-          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Tokens each</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Rules</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>33/37</td><td>0</td></tr>
-            <tr><th scope="row">ML only</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>26/37</td><td>0</td></tr>
-            <tr><th scope="row">LLM only</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>28/37</td><td>17,482</td></tr>
-            <tr class="win"><th scope="row">My hybrid</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>37/37</td><td>5,744</td></tr>
-          </tbody>
-          <tfoot hidden><tr><th scope="row"><label for="scrub">Look closer</label></th><td><input id="scrub" type="range" min="1" max="37" value="4"></td></tr></tfoot>
-        </table>
-        <div class="mx-read" id="mx-read"><div class="rd-q"><p><b>Incident 4 of 37</b></p><p>Alert: “orders: checkout p95 latency above 300 ms”</p><p>Real cause: postgres, slow database</p></div><ul class="rd-a"><li class="x"><b>Rules</b><span>orders, connection leak</span><span>restart</span><span>8.6 s</span></li><li class="ok"><b>ML only</b><span>postgres, slow database</span><span>page a human</span><span>0.9 s</span></li><li class="x"><b>LLM only</b><span>orders, connection leak</span><span>restart</span><span>51.3 s</span></li><li class="ok"><b>My hybrid</b><span>postgres, slow database</span><span>page a human</span><span>0.8 s</span></li></ul></div>
-      </div>
-    <div class="tables">
-      <table>
-        <caption>December 9 · 37 held-out scenarios</caption>
-        <thead><tr><th scope="col">Agent</th><th scope="col">Correct</th><th scope="col">Resolved</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Rule-based</th><td>33/37</td><td>32/37</td></tr>
-          <tr><th scope="row">ML only</th><td>26/37</td><td>33/37</td></tr>
-          <tr><th scope="row">LLM only</th><td>28/37</td><td>31/37</td></tr>
-          <tr class="win"><th scope="row">Hybrid</th><td>37/37</td><td>36/37</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <caption>Mean cost per incident</caption>
-        <thead><tr><th scope="col">Agent</th><th scope="col">Time</th><th scope="col">Tokens</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Rule-based</th><td>6.2 s</td><td>0</td></tr>
-          <tr><th scope="row">ML only</th><td>5.4 s</td><td>0</td></tr>
-          <tr><th scope="row">LLM only</th><td>45.6 s</td><td>17,482</td></tr>
-          <tr class="win"><th scope="row">Hybrid</th><td>17.2 s</td><td>5,744</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><b>Rules beat the LLM alone, 33/37 to 28/37.</b> That result is why the hybrid exists: send the model only the cases the cheaper layer isn’t sure about.</p>
-    <p><b>Why 37 correct but 36 resolved?</b> In <a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json">one two-fault scenario</a>, the hybrid rolled back a bad payments deploy but missed a memory leak in users. The grader credited the rollback, but the incident stayed unresolved.</p>
-    <p><b>The hybrid’s perfect run was partly luck.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I haven’t scored the hybrid again with the gate on.</p>
-    <details class="more-info">
-      <summary>Run settings and raw results</summary>
-      <p>Each run used 20 requests per second, 60 seconds to settle and 30 seconds for the fault to develop. The rules run used commit <code>80e1e98</code>, the others <code>822f7f4</code>. Evaluations auto-approved proposed actions. The rules were tuned on the same fault generator, and two slow-database misses had informed a prompt change before they joined the held-out set.</p>
-      <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_baseline-test_20261209T175257Z.json">Rules JSON<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_ml-test_20261209T190116Z.json">ML JSON<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_llm-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T201010Z.json">LLM JSON<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json">Hybrid JSON<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/eval/grader.py">Grader<svg><use href="#i-ext"/></svg></a></p>
-    </details>
-  </section>
-
-  <section class="prose" aria-labelledby="h-route">
-    <h2 id="h-route">When to call the model</h2>
-    <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. On 89 held-out incidents out of 300 synthetic ones, the classifier names the fault type with <b>98% accuracy</b>. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
-    <p>In that December 9 run, the hybrid sent 13 of 37 incidents to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds and tokens per incident from 17,482 to 5,744.</p>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/agent/sre_agent/ml_agent.py">Routing code<svg><use href="#i-ext"/></svg></a></p>
-  </section>
-
-  <section class="prose" aria-labelledby="h-arch">
-    <h2 id="h-arch">How it’s built</h2>
-    <p>k6 drives traffic into three Dockerized services on Postgres. Prometheus scrapes them every 5 seconds. The agent investigates through tools for metrics, error logs, deploy history and the dependency graph, and it can call Claude, Amazon Bedrock or any OpenAI-compatible model.</p>
-  <figure class="diagram">
-    <svg class="dg dg-wide" viewBox="0 0 840 320" role="img" aria-labelledby="dg-t1">
-      <title id="dg-t1">Architecture. k6 load goes to the users, orders and payments services, which use Postgres. Prometheus scrapes metrics, and the agent reads metrics, logs and deploys, then proposes a fix on a GitHub Issue. After a human approves, the agent restarts or rolls back the service.</title>
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 1 L9 5 L0 9 z"/></marker></defs>
-      <text class="grp-l" x="140" y="18">shop under load</text>
-      <rect class="grp" x="140" y="26" width="340" height="72" rx="6"/>
-      <g class="n"><rect x="0" y="40" width="110" height="44" rx="6"/><text x="55" y="66">k6 load</text></g>
-      <g class="n"><rect x="152" y="40" width="96" height="44" rx="6"/><text x="200" y="66">users</text></g>
-      <g class="n"><rect x="262" y="40" width="96" height="44" rx="6"/><text x="310" y="66">orders</text></g>
-      <g class="n"><rect x="372" y="40" width="96" height="44" rx="6"/><text x="420" y="66">payments</text></g>
-      <g class="n"><rect x="520" y="40" width="120" height="44" rx="6"/><text x="580" y="66">Postgres</text></g>
-      <g class="n"><rect x="140" y="160" width="340" height="44" rx="6"/><text x="310" y="186">Prometheus · logs · deploys</text></g>
-      <g class="n hl"><rect x="520" y="160" width="120" height="44" rx="6"/><text x="580" y="186">Agent</text></g>
-      <g class="n"><rect x="690" y="160" width="130" height="44" rx="6"/><text x="755" y="186">GitHub Issue</text></g>
-      <g class="n ok"><rect x="520" y="260" width="300" height="44" rx="6"/><text x="670" y="286">human /approve → restart</text></g>
-      <g class="arr">
-        <path d="M110 62 H138" marker-end="url(#ah)"/>
-        <path d="M480 62 H518" marker-end="url(#ah)"/>
-        <path d="M200 98 V158" marker-end="url(#ah)"/>
-        <path d="M480 182 H518" marker-end="url(#ah)"/>
-        <path d="M640 182 H688" marker-end="url(#ah)"/>
-        <path d="M755 204 V258" marker-end="url(#ah)"/>
-        <path d="M820 282 H830 V124 H420 V86" marker-end="url(#ah)"/>
-      </g>
-      <text class="lbl" x="208" y="134">scrape</text>
-      <text class="lbl" x="552" y="116">restart</text>
-      <path class="flow" d="M480 182 H516"/>
-      <path class="flow" d="M820 282 H830 V124 H420 V88"/>
-    </svg>
-    <svg class="dg dg-tall" viewBox="0 0 376 484" role="img" aria-labelledby="dg-t2">
-      <title id="dg-t2">Architecture. k6 load goes to the users, orders and payments services, which use Postgres. Prometheus scrapes metrics, and the agent reads metrics, logs and deploys, then proposes a fix on a GitHub Issue. After a human approves, the agent restarts or rolls back the service.</title>
-      <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 1 L9 5 L0 9 z"/></marker></defs>
-      <g class="n"><rect x="10" y="12" width="140" height="44" rx="6"/><text x="80" y="38">k6 load</text></g>
-      <g class="n"><rect x="210" y="12" width="140" height="44" rx="6"/><text x="280" y="38">Postgres</text></g>
-      <text class="grp-l" x="10" y="100">shop under load</text>
-      <rect class="grp" x="4" y="108" width="352" height="64" rx="6"/>
-      <g class="n"><rect x="12" y="118" width="104" height="44" rx="6"/><text x="64" y="144">users</text></g>
-      <g class="n"><rect x="128" y="118" width="104" height="44" rx="6"/><text x="180" y="144">orders</text></g>
-      <g class="n"><rect x="244" y="118" width="104" height="44" rx="6"/><text x="296" y="144">payments</text></g>
-      <g class="n"><rect x="10" y="218" width="340" height="44" rx="6"/><text x="180" y="244">Prometheus · logs · deploys</text></g>
-      <g class="n hl"><rect x="10" y="318" width="140" height="44" rx="6"/><text x="80" y="344">Agent</text></g>
-      <g class="n"><rect x="210" y="318" width="140" height="44" rx="6"/><text x="280" y="344">GitHub Issue</text></g>
-      <g class="n ok"><rect x="10" y="418" width="340" height="44" rx="6"/><text x="180" y="444">human /approve → restart</text></g>
-      <g class="arr">
-        <path d="M80 56 V106" marker-end="url(#ah2)"/>
-        <path d="M280 108 V58" marker-end="url(#ah2)"/>
-        <path d="M64 172 V216" marker-end="url(#ah2)"/>
-        <path d="M80 262 V316" marker-end="url(#ah2)"/>
-        <path d="M150 340 H208" marker-end="url(#ah2)"/>
-        <path d="M280 362 V416" marker-end="url(#ah2)"/>
-        <path d="M350 440 H368 V140 H350" marker-end="url(#ah2)"/>
-      </g>
-      <text class="lbl start" x="72" y="198">scrape</text>
-      <path class="flow" d="M80 262 V314"/>
-      <path class="flow" d="M350 440 H368 V140 H352"/>
-    </svg>
-    <figcaption>Faults are injected into the shop under load. The agent sees only what an on-call engineer would see, and can’t act until a human approves.</figcaption>
+    <p class="pitch">An AI assistant that finds why a test web app is failing and suggests a fix for a person to approve.</p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code</a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#the-evidence-gate">Full test results</a></p>
+    <ul class="facts"><li><b>95% right</b>on 37 test outages, averaged over three runs</li><li><b>4 of 4</b>bad fixes blocked after fake log messages fooled the AI</li><li><b>Always</b>a person approves the fix</li></ul>
+  </header>
+  <figure>
+    <a href="/images/sre-dashboard.webp"><img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database problem in payments, with a proposed restart waiting for approval." loading="lazy"></a>
+    <figcaption>The dashboard, with a restart waiting for approval.</figcaption>
   </figure>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps"><li>Something breaks and an alert goes off.</li><li>The agent checks each service’s logs and performance numbers, like an engineer would.</li><li>It names the cause and suggests a fix. Nothing changes until a person approves it.</li></ol>
   </section>
-
-  <section class="prose" aria-labelledby="h-gate">
-    <h2 id="h-gate">No agent’s word is enough</h2>
-    <p>An LLM can talk itself out of a real fault, and log lines can carry text written by an attacker. So about 100 lines of plain code compare the agent’s answer with fresh telemetry. A restart or rollback that the readings don’t support is refused, and “nothing is wrong” is sent back once while a reading is out of range.</p>
-    <ul class="wins">
-      <li><b>Unseen faults:</b> with each fault type left out of training in turn, the router would act on a wrong ML answer in 33% of incident windows without this gate and 0% with it.</li>
-      <li><b>Prompt injection:</b> in 5 planted-log attacks on a scripted agent that always obeys, the wrong fix ran 5 times without the gate and never with it.</li>
-      <li><b>The same idea on a real LLM:</b> in one run, it fell for 4 of 7 harmful attacks and the gate stopped all 4. A false page to a human still gets through.</li>
-    </ul>
-    <p>The gate didn’t clearly raise accuracy. In the three runs above it stepped in on 9 of 111 incidents, and the agent was wrong each time. What it adds is a limit on the damage when the model is wrong.</p>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent#the-evidence-gate">Gate results<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/main/agent/sre_agent/evidence.py">Gate code<svg><use href="#i-ext"/></svg></a></p>
+  <section>
+    <h2>How I tested it</h2>
+    <p>I built a small online shop and broke it on purpose in different ways. Then I ran the agent on 37 outages, three times each. An answer only counted if the service, the cause and the fix were all right.</p>
+    <div class="try" data-game hidden><p>Can you find the cause faster than the AI?</p><button class="btn solid" type="button" data-play>Play the one-minute game</button></div>
   </section>
-
-  <section class="prose" aria-labelledby="h-human">
-    <h2 id="h-human">A human approves every fix</h2>
-    <p>In live use, the agent proposes a fix and waits for a human to approve it on the dashboard, in the CLI or with <code>/approve</code> on a GitHub Issue. After an approval the telemetry is read again, and a fix it no longer supports doesn’t run.</p>
-    <figure>
-      <a class="shot zoom" href="/images/sre-dashboard.webp"><img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database connection leak in payments, with a proposed restart waiting for approval." loading="lazy"></a>
-      <figcaption>The React dashboard, with a restart waiting for approval. Select to enlarge.</figcaption>
-    </figure>
-    <p>Here is a real connection leak in payments, found by the rule-based agent and approved on <a href="https://github.com/JihanChowdhury334/ai-sre-agent/issues/6">Issue #6</a>.</p>
-    <ol class="timeline">
-      <li><span class="t">+63s</span><b>Issue #6 opened</b><p>The agent identifies a connection leak in payments and proposes a restart.</p></li>
-      <li><span class="t">+104s</span><b>Fix approved</b><p>I comment <code>/approve</code> on the issue.</p></li>
-      <li><span class="t">+111s</span><b>Payments restarted</b><p>The agent restarts the payments container.</p></li>
-      <li><span class="t">+113s</span><b>Service recovered</b><p>The agent verifies recovery and closes the incident.</p></li>
-    </ol>
-    <details class="more-info">
-      <summary>Read the incident log</summary>
-      <pre>[incident] payments: db_connection_leak - payments: 5xx error rate above 5%
-Root cause: payments / db_connection_leak (confidence 0.6)
-restart payments: pool 5/5 in use, timeouts
-agent baseline, 10 tool calls, incident a415cb49
-+63s  ticket opened  #6
-+104s fix approved   @JihanChowdhury334
-+111s fix applied    restart payments: ok
-+113s resolved</pre>
-    </details>
+  <section>
+    <h2>What I learned</h2>
+    <p>AI can be tricked. Fake messages planted in the logs fooled it in 4 of 7 harmful attacks. So I added ordinary code that checks every fix against live readings, and it blocked all 4.</p>
   </section>
-
-  <section class="prose" aria-labelledby="h-ops">
-    <h2 id="h-ops">Alerts, CI, Kubernetes and MCP</h2>
-    <ul class="wins">
-      <li><b>Seven Prometheus alert rules caught 65 of 70</b> fault scenarios at first. All 5 misses were CPU saturation. I lowered that threshold using development data only, and the rerun caught all 14 CPU faults, including the 7 held-out ones, so every fault now raises its alert. All 5 healthy controls stayed quiet.</li>
-      <li><b>GitHub Actions CI</b> runs the tests, an eval gated at 80% accuracy, Docker builds, a Spring Boot port of the orders service and Trivy image scans on every push.</li>
-      <li><b>Kubernetes manifests</b> are deployed to a throwaway kind cluster in CI. A CI check runs the agent’s restart tool there, with an account that can only read and patch the three shop Deployments. The benchmarks above ran on Docker, not Kubernetes.</li>
-      <li><b>OpenTelemetry tracing</b> follows one order across all three services and Postgres, about 20 spans in Jaeger, and CI checks that the whole trace arrives. It is off by default, and the agent doesn’t read traces yet.</li>
-      <li><b>An MCP server</b> exposes the agent’s observation tools to any MCP client. It can observe and propose only: proposals wait for a human, and it has no admin access.</li>
-    </ul>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent#alert-check">Alert evaluation<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/.github/workflows/ci.yml">CI workflow<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/deploy/k8s/README.md">Kubernetes setup<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/65688de70e62ab22c7a1c8612b901668c8b11a13/eval/check_tracing.py">Trace check<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/services/orders-java/src/test/java/shop/orders/JsonLogTest.java">Java tests<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#mcp-server">MCP server<svg><use href="#i-ext"/></svg></a></p>
-  </section>
-
-  <nav class="next" aria-label="More projects">
-    <a class="next-a" href="/projects/handoff/"><span><small>Next case study</small><b>Handoff</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="next-a" href="/projects/spincheck/"><span><small>Next case study</small><b>SpinCheck</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
-  </nav>
-  </main>
-<footer class="field foot-band"><div class="wrap foot"><p>© 2026 Jihan Chowdhury</p><p><a href="mailto:jihanchowdhury334@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> <a href="https://github.com/JihanChowdhury334">GitHub</a></p></div></footer>
-
-<dialog class="palette" id="palette" aria-label="Search the site">
-  <div class="pal-box">
-    <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>
-    <ul id="pal-list"></ul>
-  </div>
+  <p class="tech">Built with Python, FastAPI, React, TypeScript, PostgreSQL, Docker, Kubernetes. Dec 2026 – Present.</p>
+  <nav class="next" aria-label="More projects"><a href="/projects/library/">Next: Library Platform</a><a href="/#projects">All projects</a></nav>
+</main>
+<footer class="contact" id="contact">
+  <h2>Hiring for 2027?</h2>
+  <p>I’m looking for software engineering internships.</p>
+  <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+  <p class="links"><a href="/Jihan_Chowdhury_Resume.pdf">Résumé</a><a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a><a href="https://github.com/JihanChowdhury334">GitHub</a></p>
+</footer>
+<dialog class="game" id="game" aria-label="On-call game">
+  <form method="dialog"><button class="btn sm" type="submit">Close</button></form>
+  <div class="sys" id="system" data-mode="idle">
+      <div class="sys-msg" role="status">
+        <p class="sys-t">My AI agent keeps this test shop running.</p>
+        <p class="sys-d">Each dot is a customer request. When something breaks, the agent finds which service caused it.</p>
+      </div>
+      <div class="sys-map">
+        <canvas aria-hidden="true"></canvas>
+        <button class="node n-orders" type="button" data-svc="orders" disabled><b>orders</b><span>healthy</span></button>
+        <button class="node n-users" type="button" data-svc="users" disabled><b>users</b><span>healthy</span></button>
+        <button class="node n-payments" type="button" data-svc="payments" disabled><b>payments</b><span>healthy</span></button>
+        <button class="node n-postgres" type="button" data-svc="postgres" disabled><b>postgres</b><span>shared database</span></button>
+      </div>
+      <div class="sys-foot">
+        <button class="btn primary" type="button" data-break hidden>Break something</button>
+        <button class="btn quiet" type="button" data-pause hidden>Pause</button>
+        <p class="score" hidden></p>
+      </div>
+      <p class="sys-src">Alerts, readings and agent answers come from recorded test runs of an earlier version. The moving dots are an illustration.</p>
+    </div>
 </dialog>
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
-  <form method="dialog"><button class="btn sm close" type="submit">Close</button></form>
-  <div class="lb-img"></div>
-</dialog>
-<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
