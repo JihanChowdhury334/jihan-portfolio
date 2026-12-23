@@ -2,7 +2,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const html = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const home = !!$("#system");
+const home = !!$("#top");
 const mailLink = $('a[href^="mailto:"]');
 const contact = mailLink ? mailLink.getAttribute("href").slice(7) : "";
 
@@ -160,26 +160,12 @@ function setupSeg(root, key, onPick) {
 /* ---------- model update ---------- */
 const regress = $("#regress");
 if (regress) {
-  const pick = setupSeg(regress, "view", (v) => {
+  setupSeg(regress, "view", (v) => {
     const before = v === "before";
     $("[data-rg]", regress).textContent = before ? "150 of 150" : "115 of 150";
     $("[data-rg-when]", regress).nextSibling.data = before ? "." : ", down from 150 of 150.";
     $("[data-rg-when]", regress).textContent = before ? "before the model update" : "after a model update";
   });
-  if (!reduced && "IntersectionObserver" in window) {
-    // Show the healthy state for a moment, then the update.
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        pick("before");
-        const t = setTimeout(() => pick("after"), 1300);
-        $(".seg", regress).addEventListener("click", () => clearTimeout(t));
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(regress);
-  }
 }
 
 /* ---------- library race ---------- */

@@ -53,7 +53,7 @@ async function test(engine) {
         if (!slug) {
           // The facts a recruiter needs are visible without scrolling.
           const low = await p.evaluate(() =>
-            ["h1", ".role", ".gpa", ".who .btn.primary"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight),
+            ["h1", ".role", ".gpa", ".hero .btn.primary"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight),
           );
           if (low.length && height >= 768) failures.push(["below fold", width, height, low]);
         }
@@ -71,20 +71,33 @@ async function test(engine) {
     log(slug || "home", "matrix complete");
   }
 
+  // The first screen is the whole pitch: every proof row fits on common laptops, and nothing moves.
+  async function firstScreen() {
+    const ctx = await context();
+    const p = await ctx.newPage();
+    for (const [width, height, rows] of [[1366, 650, 4], [1440, 780, 4], [1920, 950, 4], [390, 664, 2]]) {
+      await p.setViewportSize({ width, height });
+      await p.goto(url);
+      await p.evaluate(() => document.fonts.ready);
+      const seen = await p.$$eval(".glance .g-d", (els) => els.filter((e) => e.getBoundingClientRect().bottom <= innerHeight).length);
+      if (seen < rows) failures.push(["first screen", width, height, `${seen} of ${rows} rows`]);
+      assert.equal(await p.evaluate(() => document.getAnimations().length), 0, "nothing moves on arrival");
+    }
+    await ctx.close();
+    log("first screen complete");
+  }
+
   // The on-call game: four recorded incidents, scored against the agents.
   async function game() {
     const ctx = await context({ viewport: { width: 1280, height: 800 } });
     const p = await ctx.newPage();
     await p.goto(url);
-    const who = () => p.locator(".who").boundingBox();
-    const start = await who();
+    await p.click("[data-play]");
     for (const [i, svc] of ["orders", "payments", "users", "orders"].entries()) {
-      await p.click("[data-break]");
+      if (i) await p.click("[data-break]");
       assert.match(await p.textContent(".sys-d"), new RegExp(`Alert ${i + 1} of 4`));
-      assert.deepEqual(await who(), start, "the introduction does not move");
       await p.click(`[data-svc="${svc}"]`);
       assert.equal(await p.locator(".node.cause").count(), 1);
-      assert.deepEqual(await who(), start, "the introduction does not move");
     }
     // The last incident is the shared database, which the LLM alone also got wrong.
     assert.match(await p.textContent(".sys-t"), /Not orders\. It was postgres/);
@@ -93,22 +106,12 @@ async function test(engine) {
     assert.equal(await p.textContent("[data-break]"), "Play again");
     await p.click("[data-pause]");
     assert.equal(await p.textContent("[data-pause]"), "Play");
+    await p.keyboard.press("Escape");
+    assert(!(await p.isVisible("#game")), "game closes");
+    await p.click("[data-play]");
+    assert.match(await p.textContent(".sys-d"), /Alert 1 of 4/, "reopening starts over");
     await ctx.close();
     log("game complete");
-  }
-
-  // Left alone, the page shows one incident being solved and hands over.
-  async function demo() {
-    const ctx = await context({ viewport: { width: 1280, height: 800 } });
-    const p = await ctx.newPage();
-    await p.goto(url);
-    await p.waitForSelector('#system[data-mode="ask"]', { timeout: 8000 });
-    await p.waitForSelector('#system[data-mode="done"]', { timeout: 14000 });
-    assert.match(await p.textContent(".sys-t"), /My hybrid agent found it: orders/);
-    await p.click("[data-break]");
-    assert.match(await p.textContent(".sys-d"), /Alert 1 of 4/);
-    await ctx.close();
-    log("demo complete");
   }
 
   async function interactions() {
@@ -125,10 +128,6 @@ async function test(engine) {
     // Benchmark: the squares add up to the published scores
     const wrong = await p.$$eval("#matrix tbody tr", (rows) => rows.map((r) => [r.querySelectorAll("i").length, r.querySelectorAll("i:not(.x)").length + "/37", r.cells[2].textContent]));
     for (const [n, counted, stated] of wrong) assert.deepEqual([n, counted], [37, stated]);
-    await p.focus("#scrub");
-    await p.keyboard.press("End");
-    assert.match(await p.textContent("#mx-read"), /Incident 37 of 37/);
-    assert.equal(await p.locator("#matrix i.sel").count(), 4);
     // Regression figure: 35 of 150 go wrong
     assert.equal(await p.locator(".units i").count(), 150);
     assert.equal(await p.locator(".units i.x").count(), 35);
@@ -136,15 +135,6 @@ async function test(engine) {
     assert.match(await p.textContent(".rg-out"), /^150 of 150 tracking IDs read correctly before the model update\.$/);
     await p.click('#regress button[data-view="after"]');
     assert.match(await p.textContent(".rg-out"), /^115 of 150 .* after a model update, down from 150 of 150\.$/);
-    // Library race: one loan with the fix, twenty without
-    const race = async (code) => {
-      await p.click(`#race button[data-code="${code}"]`);
-      await p.click("[data-race]");
-      await p.waitForFunction(() => !document.querySelector("[data-race]").disabled);
-      return [await p.locator(".readers .won").count(), await p.locator(".readers .x").count()];
-    };
-    assert.deepEqual(await race("old"), [0, 20]);
-    assert.deepEqual(await race("new"), [1, 0]);
     // Command palette
     await p.keyboard.press("Control+k");
     await p.waitForSelector("#palette[open]");
@@ -160,6 +150,21 @@ async function test(engine) {
     assert(await p.locator("a.zoom").first().evaluate((n) => n === document.activeElement));
     await p.click("#sre h3 a");
     await p.waitForURL(/projects\/sre\/$/);
+    // Case study: step through the benchmark
+    await p.focus("#scrub");
+    await p.keyboard.press("End");
+    assert.match(await p.textContent("#mx-read"), /Incident 37 of 37/);
+    assert.equal(await p.locator("#matrix i.sel").count(), 4);
+    // Library race: one loan with the fix, twenty without
+    await p.goto(url + "projects/library/");
+    const race = async (code) => {
+      await p.click(`#race button[data-code="${code}"]`);
+      await p.click("[data-race]");
+      await p.waitForFunction(() => !document.querySelector("[data-race]").disabled);
+      return [await p.locator(".readers .won").count(), await p.locator(".readers .x").count()];
+    };
+    assert.deepEqual(await race("old"), [0, 20]);
+    assert.deepEqual(await race("new"), [1, 0]);
     await ctx.close();
     log("interactions complete");
   }
@@ -183,15 +188,15 @@ async function test(engine) {
     const p = await b.newPage({ javaScriptEnabled: mode !== "disabled", viewport: { width: 320, height: 568 } });
     if (mode === "blocked") await p.route(/\.js$/, (r) => r.abort());
     await p.goto(url);
-    for (const s of ["#sre h3 a", ".gpa", "#mx-read", ".readers .won"]) assert(await p.isVisible(s), s);
-    for (const s of ["[data-palette]", "[data-break]", "[data-race]", "#scrub", "#regress .seg"]) assert(!(await p.isVisible(s)), s);
+    for (const s of ["#sre h3 a", ".gpa", ".glance li:last-child", "#matrix", ".readers .won"]) assert(await p.isVisible(s), s);
+    for (const s of ["[data-palette]", "[data-play]", "#game", "#regress .seg"]) assert(!(await p.isVisible(s)), s);
     await p.close();
     log("no script,", mode, "complete");
   }
 
   try {
     log(b.version());
-    await Promise.all([...pages.map(matrix), game(), demo(), interactions(), transcript(), noScript("disabled"), noScript("blocked")]);
+    await Promise.all([...pages.map(matrix), firstScreen(), game(), interactions(), transcript(), noScript("disabled"), noScript("blocked")]);
     log("complete", JSON.stringify(failures));
   } finally {
     await b.close();

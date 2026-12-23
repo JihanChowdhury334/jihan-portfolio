@@ -29,6 +29,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 </script>
 <link rel="stylesheet" href="/styles.css">
 <script type="module" src="/site.js"></script>
+<script type="module" src="/agent.js"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -105,6 +106,20 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
   <section id="benchmark" class="prose" aria-labelledby="h-bench">
     <h2 id="h-bench">Did the fix actually work?</h2>
     <p>I ran each agent once on the same 37 held-out scenarios. A scenario counts as fully correct when the service, the fault and the action are all right. The grader checks recovery separately, and counts unsafe actions.</p>
+      <div class="mx-wrap">
+        <table class="mx" id="matrix">
+          <caption>37 held-out incidents, one run each. <span class="key ok">fully correct</span> <span class="key x">wrong service, cause or fix</span></caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col"><span class="sr">Result per incident</span></th><th scope="col">Correct</th><th scope="col">Tokens each</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rules</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>33/37</td><td>0</td></tr>
+            <tr><th scope="row">ML only</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>26/37</td><td>0</td></tr>
+            <tr><th scope="row">LLM only</th><td class="cells"><div aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x sel"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>28/37</td><td>17,482</td></tr>
+            <tr class="win"><th scope="row">My hybrid</th><td class="cells"><div aria-hidden="true"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td>37/37</td><td>5,744</td></tr>
+          </tbody>
+          <tfoot hidden><tr><th scope="row"><label for="scrub">Look closer</label></th><td><input id="scrub" type="range" min="1" max="37" value="4"></td></tr></tfoot>
+        </table>
+        <div class="mx-read" id="mx-read"><div class="rd-q"><p><b>Incident 4 of 37</b></p><p>Alert: “orders: checkout p95 latency above 300 ms”</p><p>Real cause: postgres, slow database</p></div><ul class="rd-a"><li class="x"><b>Rules</b><span>orders, connection leak</span><span>restart</span><span>8.6 s</span></li><li class="ok"><b>ML only</b><span>postgres, slow database</span><span>page a human</span><span>0.9 s</span></li><li class="x"><b>LLM only</b><span>orders, connection leak</span><span>restart</span><span>51.3 s</span></li><li class="ok"><b>My hybrid</b><span>postgres, slow database</span><span>page a human</span><span>0.8 s</span></li></ul></div>
+      </div>
     <div class="tables">
       <table>
         <caption>December 9 · 37 held-out scenarios</caption>
