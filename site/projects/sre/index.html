@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI SRE Agent | Jihan Chowdhury</title>
-<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
 <meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/sre/">
 <meta property="og:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta property="og:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta property="og:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI SRE Agent | Jihan Chowdhury">
-<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnosed 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="twitter:description" content="An AI on-call engineer tested against a shop that breaks on purpose. Hybrid ML and LLM routing diagnoses an estimated 35/37 held-out incidents, against 28/37 for the LLM alone.">
 <meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/sre/og.png">
-<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: 37/37 held-out incidents with 3× fewer LLM tokens.">
+<meta name="twitter:image:alt" content="AI SRE Agent case study by Jihan Chowdhury: four agents compared on 37 held-out incidents.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -65,9 +65,9 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     <p class="lead">An AI on-call engineer, tested against a microservice shop that breaks on purpose. I injected six kinds of faults under load to measure when an LLM actually helps, and when cheaper rules and models do better.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Source<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/REPORT.md">Benchmark report<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/ai-sre-agent/actions">CI runs<svg><use href="#i-ext"/></svg></a></p>
     <ul class="facts">
-      <li><b>37/37</b><span>held-out incidents, hybrid agent</span></li>
-      <li><b>3×</b><span>fewer LLM tokens than LLM alone</span></li>
-      <li><b>98%</b><span>XGBoost root-cause accuracy</span></li>
+      <li><b>35/37</b><span>held-out incidents, hybrid estimate</span></li>
+      <li><b>3×</b><span>fewer LLM tokens in the recorded run</span></li>
+      <li><b>98%</b><span>XGBoost fault-type accuracy</span></li>
       <li><b>65/70</b><span>faults caught by 7 alert rules</span></li>
     </ul>
   </div></section>
@@ -144,7 +144,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
     </div>
     <p><b>Rules beat the LLM alone, 33/37 to 28/37.</b> That result is why the hybrid exists: send the model only the cases the cheaper layer isn’t sure about.</p>
     <p><b>Why 37 correct but 36 resolved?</b> In <a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/results/hybrid/run_hybrid@0.8-openai_compatible-nemotron-3-ultra-550b-a55b-test_20261209T214247Z.json">one two-fault scenario</a>, the hybrid rolled back a bad payments deploy but missed a memory leak in users. The grader credited the rollback, but the incident stayed unresolved.</p>
-    <p><b>35/37 is the more careful estimate.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I’d repeat the trials before claiming more.</p>
+    <p><b>Why I quote 35/37, not 37/37.</b> With one run of 37 scenarios, one scenario moves the score by 2.7 points, and the live classifier didn’t give the same answer in every run. Combining the separate ML and LLM runs offline gives 35/37. I’d repeat the trials before claiming more.</p>
     <details class="more-info">
       <summary>Run settings and raw results</summary>
       <p>Each run used 20 requests per second, 60 seconds to settle and 30 seconds for the fault to develop. The rules run used commit <code>80e1e98</code>, the others <code>822f7f4</code>. Evaluations auto-approved proposed actions. The rules were tuned on the same fault generator, and two slow-database misses had informed a prompt change before they joined the held-out set.</p>
@@ -154,7 +154,7 @@ try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light"
 
   <section class="prose" aria-labelledby="h-route">
     <h2 id="h-route">When to call the model</h2>
-    <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. I trained the classifier to <b>98% accuracy</b> on 300 synthetic incidents. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
+    <p>An autoencoder flags anomalies and an XGBoost classifier names the root cause. On 89 held-out incidents out of 300 synthetic ones, the classifier names the fault type with <b>98% accuracy</b>. When it is at least 0.8 confident and agrees with the anomaly signal, the hybrid answers on its own. Everything else goes to the LLM agent.</p>
     <p>The hybrid sent 13 of 37 incidents to the LLM. Mean diagnosis time fell from 45.6 to 17.2 seconds and tokens per incident from 17,482 to 5,744.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent/blob/0bbb10197515496c5825f1d0d73a3de2a6bf7136/agent/sre_agent/ml_agent.py">Routing code<svg><use href="#i-ext"/></svg></a></p>
   </section>
