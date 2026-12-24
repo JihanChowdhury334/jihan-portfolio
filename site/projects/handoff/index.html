@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handoff | Jihan Chowdhury</title>
+<meta name="description" content="A delivery app in Java and Spring Boot that matches orders to couriers and shows every delivery on a live map. Tested with simulated orders.">
+<link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/handoff/">
+<meta name="theme-color" content="#ffc93c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/handoff/">
+<meta property="og:title" content="Handoff | Jihan Chowdhury">
+<meta property="og:description" content="A delivery app in Java and Spring Boot that matches orders to couriers and shows every delivery on a live map. Tested with simulated orders.">
+<meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/handoff/og.png">
+<meta property="og:image:alt" content="Handoff, a project by Jihan Chowdhury.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/">Jihan Chowdhury</a>
+  <nav aria-label="Site"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+</header>
+<main id="main" class="doc">
+  <header class="top sky">
+    <h1>Handoff</h1>
+    <p class="pitch">A delivery app that matches orders to couriers and shows every delivery on a live map.</p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/handoff">Code</a><a href="https://github.com/JihanChowdhury334/handoff/blob/main/docs/design.md">Design doc</a></p>
+    <ul class="facts"><li><b>64 → 27 min</b>average simulated dinner-rush delivery</li><li><b>100 a second</b>simulated orders handled in load tests</li><li><b>0 of 800</b>simulated orders lost when a server crashed</li></ul>
+  </header>
+  <figure>
+    <a href="/images/handoff-map.webp"><img src="/images/handoff-map.webp" width="900" height="576" alt="Live map of a simulated city with couriers, orders and routes." loading="lazy"></a>
+    <figcaption>The live map. The city, couriers and orders are simulated.</figcaption>
+  </figure>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps"><li>A customer places an order.</li><li>The app offers it to a free courier, who has 15 seconds to accept.</li><li>If they don’t, it goes to someone else.</li></ol>
+  </section>
+  <section>
+    <h2>The hard part</h2>
+    <p>Two servers run at once, and they must never give one courier two orders. The database enforces that rule, and a test shuts one server down mid-rush to prove no order gets lost.</p>
+  </section>
+  <section>
+    <h2>What surprised me</h2>
+    <p>Matching the closest orders and couriers first beat serving the oldest order first, 27 minutes to 64. It also did as well as the textbook best method, so I kept the simple one.</p>
+  </section>
+  <p class="tech">Built with Java, Spring Boot, React, TypeScript, PostgreSQL, Kafka. Dec 2026 – Present.</p>
+  <nav class="next" aria-label="More projects"><a href="/projects/sre/">Next: AI SRE Agent</a><a href="/#projects">All projects</a></nav>
+</main>
+<footer class="contact" id="contact">
+  <h2>Hiring for 2027?</h2>
+  <p>I’m looking for software engineering internships.</p>
+  <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+  <p class="links"><a href="/Jihan_Chowdhury_Resume.pdf">Résumé</a><a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a><a href="https://github.com/JihanChowdhury334">GitHub</a></p>
+</footer>
+</body>
+</html>

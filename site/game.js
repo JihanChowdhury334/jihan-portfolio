@@ -1,7 +1,6 @@
-import { play, matrix } from "./runs.js";
+import { play } from "./runs.js";
 
 const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const make = (tag, text, cls) => {
   const e = document.createElement(tag);
@@ -10,13 +9,7 @@ const make = (tag, text, cls) => {
   return e;
 };
 
-/* ---------- name appears in the bar once the big one is gone ---------- */
-if (document.body.classList.contains("home"))
-  new IntersectionObserver(([e]) => document.body.classList.toggle("past", !e.isIntersecting), {
-    rootMargin: "-64px 0px 0px 0px",
-  }).observe($("h1"));
-
-/* ---------- on-call game (homepage) ---------- */
+/* ---------- on-call game ---------- */
 function setupGame() {
   const SVCS = ["orders", "users", "payments", "postgres"];
   // What each incident looks like as traffic, and what happened in plain words.
@@ -160,7 +153,7 @@ function setupGame() {
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "rgba(255,255,255,.28)";
+    ctx.strokeStyle = "rgba(255,255,255,.3)";
     for (const [a, b] of [["orders", "users"], ["orders", "payments"], ["orders", "postgres"], ["users", "postgres"], ["payments", "postgres"]]) {
       const [x0, y0, x1, y1] = curve(a, b);
       const m = (y0 + y1) / 2;
@@ -170,7 +163,7 @@ function setupGame() {
       ctx.stroke();
     }
     for (const bad of [false, true]) {
-      ctx.fillStyle = bad ? "#ff7a2f" : "#fff";
+      ctx.fillStyle = bad ? "#ff8a5c" : "#fff";
       ctx.beginPath();
       for (const d of dots) {
         if (d.bad !== bad) continue;
@@ -276,10 +269,10 @@ function setupGame() {
     if (p.llm[0] === p.truth) tally.llm++;
     if (p.hybrid[0] === p.truth) tally.hybrid++;
     say(right ? `Yes, it was ${p.truth}.` : `Not ${svc}. It was ${p.truth}.`, STORY[p.id].why);
-    const llm = p.llm[0] === p.truth ? `LLM alone: found it, ${p.llm[1].toFixed(1)} s` : `LLM alone: blamed ${p.llm[0]}, ${p.llm[1].toFixed(1)} s`;
-    score.replaceChildren(make("span", `Hybrid agent: found it, ${p.hybrid[1].toFixed(1)} s`), make("span", llm));
+    const llm = p.llm[0] === p.truth ? `Plain AI: found it, ${p.llm[1].toFixed(1)} s` : `Plain AI: blamed ${p.llm[0]}, ${p.llm[1].toFixed(1)} s`;
+    score.replaceChildren(make("span", `My agent: found it, ${p.hybrid[1].toFixed(1)} s`), make("span", llm));
     const end = round === play.length - 1;
-    score.append(make("b", `${end ? "Final score" : "So far"}: you ${tally.you}, LLM ${tally.llm}, hybrid ${tally.hybrid} of ${tally.n}`));
+    score.append(make("b", `${end ? "Final score" : "So far"}: you ${tally.you}, plain AI ${tally.llm}, my agent ${tally.hybrid} of ${tally.n}`));
     score.hidden = false;
     main.textContent = end ? "Play again" : "Next incident";
     main.hidden = false;
@@ -305,7 +298,7 @@ function setupGame() {
     pauseBtn.hidden = false;
     pauseBtn.addEventListener("click", () => {
       paused = !paused;
-        pauseBtn.textContent = paused ? "Play" : "Pause";
+      pauseBtn.textContent = paused ? "Play" : "Pause";
       sync();
     });
     document.addEventListener("visibilitychange", sync);
@@ -330,52 +323,3 @@ function setupGame() {
   }
 }
 if ($("#system")) setupGame();
-
-/* ---------- 37 incidents, one by one (case study) ---------- */
-function setupMatrix() {
-  const FAULT = {
-    db_connection_leak: "connection leak",
-    cpu_saturation: "CPU overload",
-    bad_deploy: "bad deploy",
-    memory_leak: "memory leak",
-    db_slow: "slow database",
-    service_down: "service down",
-  };
-  const ACT = { restart: "restart", rollback: "roll back", escalate: "page a human" };
-  const cause = (svc, f) => (svc === "none" ? "nothing broken" : `${svc}, ${FAULT[f]}`);
-  const rows = $$("#matrix .cells div").map((r) => [...r.children]);
-  const read = $("#mx-read");
-  const scrub = $("#scrub");
-
-  function show(i) {
-    const m = matrix[i];
-    rows.forEach((r) => r.forEach((c, n) => c.classList.toggle("sel", n === i)));
-    const q = make("div", null, "rd-q");
-    const head = make("p");
-    head.append(make("b", `Incident ${i + 1} of ${matrix.length}`));
-    q.append(head, make("p", `Alert: “${m.alert}”`), make("p", `Real cause: ${cause(...m.truth)}${m.also ? `, and ${cause(...m.also)}` : ""}`));
-    const list = make("ul", null, "rd-a");
-    for (const [k, name] of [["rules", "Rules"], ["ml", "ML only"], ["llm", "LLM only"], ["hybrid", "My hybrid"]]) {
-      const [ok, svc, fault, acts, secs] = m[k];
-      const li = make("li", null, ok ? "ok" : "x");
-      li.append(make("b", name), make("span", cause(svc, fault)), make("span", acts.map((a) => ACT[a]).join(" then ") || "no action"), make("span", `${secs.toFixed(1)} s`));
-      list.append(li);
-    }
-    read.replaceChildren(q, list);
-    scrub.value = i + 1;
-    scrub.setAttribute("aria-valuetext", `Incident ${i + 1}, ${cause(...m.truth)}`);
-  }
-  $("#matrix tfoot").hidden = false;
-  scrub.addEventListener("input", () => show(scrub.value - 1));
-  for (const r of rows) {
-    const strip = r[0].parentElement;
-    const pick = (e) => {
-      const b = strip.getBoundingClientRect();
-      const i = Math.max(0, Math.min(r.length - 1, Math.floor(((e.clientX - b.left) / b.width) * r.length)));
-      if (!r[i].classList.contains("sel")) show(i);
-    };
-    strip.addEventListener("pointermove", (e) => e.pointerType === "mouse" && pick(e));
-    strip.addEventListener("click", pick);
-  }
-}
-if ($("#scrub")) setupMatrix();

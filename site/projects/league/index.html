@@ -4,111 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>League Insights AI | Jihan Chowdhury</title>
-<meta name="description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
+<meta name="description" content="A website that turns a League of Legends player’s match history into stats and AI feedback. Built by a team of three that I led.">
 <link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/league/">
-<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:dark)">
-<meta name="theme-color" content="#0b3bf0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#ffc93c">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/league/">
 <meta property="og:title" content="League Insights AI | Jihan Chowdhury">
-<meta property="og:description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
+<meta property="og:description" content="A website that turns a League of Legends player’s match history into stats and AI feedback. Built by a team of three that I led.">
 <meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
-<meta property="og:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analyzed in one month and 1,000+ matches per player.">
+<meta property="og:image:alt" content="League Insights AI, a project by Jihan Chowdhury.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="League Insights AI | Jihan Chowdhury">
-<meta name="twitter:description" content="Season reports for League of Legends players, with about 200 unique players analyzed in one month. Jihan led a team of three and built the Flask backend that pulls 1,000+ matches per player from a rate-limited API.">
-<meta name="twitter:image" content="https://jihan-portfolio-theta.vercel.app/projects/league/og.png">
-<meta name="twitter:image:alt" content="League Insights AI case study by Jihan Chowdhury: about 200 unique players analyzed in one month and 1,000+ matches per player.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-document.documentElement.classList.add("js");
-try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
-</script>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script type="module" src="/site.js"></script>
 </head>
 <body>
-<svg class="sprite" width="0" height="0" aria-hidden="true">
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path class="fill" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.14-2.96-.11-.28-.5-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.62 1.51.23 2.63.12 2.91.71.77 1.14 1.76 1.14 2.96 0 4.23-2.58 5.15-5.03 5.43.4.35.75 1 .75 2.04v3c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24"><path class="fill" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M5 9h3v10H5zM5 6a1.55 1.55 0 1 0 3.1 0A1.55 1.55 0 1 0 5 6M10 9h3v1.35C15 7.55 19.5 8 19.5 13v6h-3v-5.3c0-3-3.5-3-3.5 0V19h-3Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 16h6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h12"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l12-7.5z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <div class="wrap">
-    <a class="brand" href="/">Jihan Chowdhury</a>
-    <nav class="toc" aria-label="Sections"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#education">Education</a><a href="/#contact">Contact</a></nav>
-    <div class="bar-actions">
-      <button class="icon-btn" type="button" data-palette hidden aria-label="Menu and search"><svg><use href="#i-search"/></svg></button>
-      <button class="icon-btn" type="button" data-theme-toggle hidden aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
-      <a class="btn primary sm" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
-    </div>
-  </div>
+  <a class="brand" href="/">Jihan Chowdhury</a>
+  <nav aria-label="Site"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
 </header>
-<main class="doc" id="main">
-<section class="doc-h field"><div class="wrap">
-    <p class="open">Case study, Nov 2025 – Jan 2026</p>
+<main id="main" class="doc">
+  <header class="top lilac">
     <h1>League Insights AI</h1>
-    <p class="lead">Season reports for League of Legends players. I led a team of three and owned the Flask backend and the Amazon Bedrock performance reports. The app analyzed about 200 unique players in one month.</p>
-    <p class="links"><a href="https://league-insights-ai.vercel.app/">Live demo<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Source<svg><use href="#i-ext"/></svg></a></p>
-    <ul class="facts">
-      <li><b>~200</b><span>unique players analyzed in one month</span></li>
-      <li><b>1,000+</b><span>matches pulled per player</span></li>
-      <li><b>3</b><span>engineers, and I led the team</span></li>
-      <li><b>3,964</b><span>kills plotted on one map</span></li>
-    </ul>
-  </div></section>
-
-  <section class="prose" aria-labelledby="h-map">
-    <h2 id="h-map">Where fights happened</h2>
-    <p>This map plots every kill from one player’s season, so dense areas show where fights happen most. To say whether a player is <i>losing</i> fights there, I’d also need deaths and the chances to fight, which the map doesn’t show.</p>
-    <figure class="heat-fig">
-      <a class="shot zoom" href="/images/project-2.webp"><img src="/images/project-2.webp" width="557" height="573" alt="3,964 kill locations on Summoner’s Rift. Brighter areas contain more kills." loading="lazy"></a>
-      <figcaption>3,964 kill locations on Summoner’s Rift. Select to enlarge.</figcaption>
-    </figure>
+    <p class="pitch">A website that turns a League of Legends player’s match history into stats and AI feedback.</p>
+    <p class="links"><a href="https://league-insights-ai.vercel.app/">Live demo</a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Code</a></p>
+    <ul class="facts"><li><b>About 200</b>unique players analyzed in one month</li><li><b>1,000+</b>matches collected per player</li><li><b>Team of 3</b>I led it and built the backend</li></ul>
+  </header>
+  <figure>
+    <a href="/images/project-1.webp"><img src="/images/project-1.webp" width="806" height="471" alt="Season dashboard showing stats across 808 games." loading="lazy"></a>
+    <figcaption>One player’s season, across 808 games.</figcaption>
+  </figure>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps"><li>A player enters their name.</li><li>The backend collects their season from Riot’s game data service.</li><li>They get stats, maps and a season recap written by AI.</li></ol>
   </section>
-
-  <section class="prose" aria-labelledby="h-api">
-    <h2 id="h-api">Working within Riot’s API limits</h2>
-    <p>A season report needs 1,000+ match records per player, and Riot’s API is rate limited. The Flask backend fetches them with async requests behind a semaphore that caps concurrent work at 15, retries when it hits a rate limit, and writes batches of 50 rows to PostgreSQL.</p>
-    <p>Amazon Bedrock then writes the season recap from the collected records. A partial history can still skew the recap even when every request that returned passed its integrity checks, so the report is only as good as the fetch.</p>
-    <p class="links"><a href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L417">Concurrency and batching<svg><use href="#i-ext"/></svg></a><a href="https://github.com/JihanChowdhury334/League-Insights-AI/blob/59787ecd85888f7408783600d102d74985ca3e63/backend/app.py#L56">Bedrock client<svg><use href="#i-ext"/></svg></a></p>
-    <div class="gallery">
-      <figure><a class="shot zoom" href="/images/project-1.webp"><img src="/images/project-1.webp" width="806" height="471" alt="Season dashboard showing stats across 808 games" loading="lazy"></a><figcaption>Season dashboard across 808 games</figcaption></figure>
-      <figure><a class="shot zoom" href="/images/project-3.webp"><img src="/images/project-3.webp" width="695" height="573" alt="Generated recap of patterns in the player’s match history" loading="lazy"></a><figcaption>Generated recap of the player’s patterns</figcaption></figure>
-    </div>
+  <section>
+    <h2>The hard part</h2>
+    <p>Riot limits how fast you can request data, and one player can have over 1,000 matches. The backend saves each match, so repeat visits only load new ones.</p>
   </section>
-
-  <nav class="next" aria-label="More projects">
-    <a class="next-a" href="/projects/sre/"><span><small>Next case study</small><b>AI SRE Agent</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="next-a" href="/projects/library/"><span><small>Next case study</small><b>Library Platform</b></span><svg><use href="#i-arrow"/></svg></a>
-    <a class="next-a" href="/#projects"><span><small>Back to</small><b>All projects</b></span><svg><use href="#i-arrow"/></svg></a>
-  </nav>
-  </main>
-<footer class="field foot-band"><div class="wrap foot"><p>© 2026 Jihan Chowdhury</p><p><a href="mailto:jihanchowdhury334@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a> <a href="https://github.com/JihanChowdhury334">GitHub</a></p></div></footer>
-
-<dialog class="palette" id="palette" aria-label="Search the site">
-  <div class="pal-box">
-    <div class="pal-in"><svg><use href="#i-search"/></svg><input type="search" placeholder="Jump to a section or action" aria-label="Search sections and actions" aria-controls="pal-list" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd></div>
-    <ul id="pal-list"></ul>
+  <div class="shots">
+  <figure>
+    <a href="/images/project-2.webp"><img src="/images/project-2.webp" width="557" height="573" alt="3,964 kill locations on the game map. Brighter areas contain more kills." loading="lazy"></a>
+    <figcaption>Where one player’s 3,964 kills happened.</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/project-3.webp"><img src="/images/project-3.webp" width="695" height="573" alt="AI-written recap of patterns in the player’s match history." loading="lazy"></a>
+    <figcaption>The AI-written recap.</figcaption>
+  </figure>
   </div>
-</dialog>
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
-  <form method="dialog"><button class="btn sm close" type="submit">Close</button></form>
-  <div class="lb-img"></div>
-</dialog>
-<div class="toast" role="status" aria-live="polite"></div>
+  <p class="tech">Built with Python, Flask, PostgreSQL, AWS Bedrock, Next.js. Nov 2025 – Jan 2026.</p>
+  <nav class="next" aria-label="More projects"><a href="/projects/library/">Next: Library Platform</a><a href="/#projects">All projects</a></nav>
+</main>
+<footer class="contact" id="contact">
+  <h2>Hiring for 2027?</h2>
+  <p>I’m looking for software engineering internships.</p>
+  <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+  <p class="links"><a href="/Jihan_Chowdhury_Resume.pdf">Résumé</a><a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a><a href="https://github.com/JihanChowdhury334">GitHub</a></p>
+</footer>
 </body>
 </html>

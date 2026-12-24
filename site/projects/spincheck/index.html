@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpinCheck | Jihan Chowdhury</title>
+<meta name="description" content="Checks what a company says about its earnings against its official filings, and links to the source.">
+<link rel="canonical" href="https://jihan-portfolio-theta.vercel.app/projects/spincheck/">
+<meta name="theme-color" content="#ffc93c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jihan-portfolio-theta.vercel.app/projects/spincheck/">
+<meta property="og:title" content="SpinCheck | Jihan Chowdhury">
+<meta property="og:description" content="Checks what a company says about its earnings against its official filings, and links to the source.">
+<meta property="og:image" content="https://jihan-portfolio-theta.vercel.app/projects/spincheck/og.png">
+<meta property="og:image:alt" content="SpinCheck, a project by Jihan Chowdhury.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/">Jihan Chowdhury</a>
+  <nav aria-label="Site"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/Jihan_Chowdhury_Resume.pdf">Résumé</a>
+</header>
+<main id="main" class="doc">
+  <header class="top plain">
+    <h1>SpinCheck</h1>
+    <p class="pitch">Checks what a company says about its earnings against its official filings.</p>
+    <p class="links"><a href="https://github.com/JihanChowdhury334/earnings-call-checker">Code</a><a href="https://github.com/JihanChowdhury334/earnings-call-checker/blob/main/DESIGN.md">Design doc</a></p>
+    <ul class="facts"><li><b>95%</b>of planted errors caught, 204 of 214</li><li><b>0</b>false alarms on numbers</li><li><b>4 quarters</b>of NVIDIA results it hadn’t seen before</li></ul>
+  </header>
+  <figure>
+    <a href="/images/spincheck.webp"><img src="/images/spincheck.webp" width="1600" height="1125" alt="NVIDIA’s written commentary with checked sentences highlighted, next to the official numbers." loading="lazy"></a>
+    <figcaption>NVIDIA’s written commentary, checked against its filings.</figcaption>
+  </figure>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps"><li>It reads the commentary and picks out each number.</li><li>It looks up the official number in the company’s SEC filing.</li><li>It says whether the claim holds up, and links to the exact place in the filing.</li></ol>
+  </section>
+  <section>
+    <h2>What I learned</h2>
+    <p>An AI model found more of the numbers, 84% against 61%, but raised 3 false alarms. A false alarm is worse than a missed number, so the simpler version stays the default.</p>
+    <p>So far it covers NVIDIA’s written commentary only.</p>
+  </section>
+  <p class="tech">Built with Python, SEC data, LLMs. Dec 2026 – Present.</p>
+  <nav class="next" aria-label="More projects"><a href="/projects/handoff/">Next: Handoff</a><a href="/#projects">All projects</a></nav>
+</main>
+<footer class="contact" id="contact">
+  <h2>Hiring for 2027?</h2>
+  <p>I’m looking for software engineering internships.</p>
+  <p class="mail"><a href="mailto:jihanchowdhury334@gmail.com">jihanchowdhury334@gmail.com</a></p>
+  <p class="links"><a href="/Jihan_Chowdhury_Resume.pdf">Résumé</a><a href="https://www.linkedin.com/in/jihanchowdhury334/">LinkedIn</a><a href="https://github.com/JihanChowdhury334">GitHub</a></p>
+</footer>
+</body>
+</html>
