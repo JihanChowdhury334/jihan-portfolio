@@ -32,7 +32,7 @@
     <h1>SpinCheck</h1>
     <p class="pitch">Checks what a company says about its earnings against its official filings.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/earnings-call-checker">Code</a><a href="https://github.com/JihanChowdhury334/earnings-call-checker/blob/main/DESIGN.md">Design doc</a></p>
-    <ul class="facts"><li><b>204 of 214</b>planted errors caught</li><li><b>0</b>false alarms</li><li><b>4 quarters</b>of NVIDIA results it hadn’t seen before</li></ul>
+    <ul class="facts"><li><b>95%</b>of planted errors caught, 204 of 214</li><li><b>0</b>false alarms on numbers</li><li><b>4 quarters</b>of NVIDIA results it hadn’t seen before</li></ul>
   </header>
   <figure>
     <a href="/images/spincheck.webp"><img src="/images/spincheck.webp" width="1600" height="1125" alt="NVIDIA’s written commentary with checked sentences highlighted, next to the official numbers." loading="lazy"></a>
@@ -44,8 +44,8 @@
   </section>
   <section>
     <h2>What I learned</h2>
-    <p>I tried an AI model for the first step too. It picked up more of the numbers, 84% against 61%, but raised 3 false alarms. Wrongly calling something false is worse than missing a number, so the simpler version stays the default.</p>
-    <p>So far it covers one company’s written commentary.</p>
+    <p>An AI model found more of the numbers, 84% against 61%, but raised 3 false alarms. A false alarm is worse than a missed number, so the simpler version stays the default.</p>
+    <p>So far it covers NVIDIA’s written commentary only.</p>
   </section>
   <p class="tech">Built with Python, SEC data, LLMs. Dec 2026 – Present.</p>
   <nav class="next" aria-label="More projects"><a href="/projects/handoff/">Next: Handoff</a><a href="/#projects">All projects</a></nav>

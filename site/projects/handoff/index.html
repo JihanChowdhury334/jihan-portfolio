@@ -32,7 +32,7 @@
     <h1>Handoff</h1>
     <p class="pitch">A delivery app that matches orders to couriers and shows every delivery on a live map.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/handoff">Code</a><a href="https://github.com/JihanChowdhury334/handoff/blob/main/docs/design.md">Design doc</a></p>
-    <ul class="facts"><li><b>100 a second</b>simulated orders handled in load tests</li><li><b>800 of 800</b>simulated orders delivered once in a crash test</li><li><b>64 → 27 min</b>average simulated dinner-rush delivery</li></ul>
+    <ul class="facts"><li><b>64 → 27 min</b>average simulated dinner-rush delivery</li><li><b>100 a second</b>simulated orders handled in load tests</li><li><b>0 of 800</b>simulated orders lost when a server crashed</li></ul>
   </header>
   <figure>
     <a href="/images/handoff-map.webp"><img src="/images/handoff-map.webp" width="900" height="576" alt="Live map of a simulated city with couriers, orders and routes." loading="lazy"></a>
@@ -40,16 +40,15 @@
   </figure>
   <section>
     <h2>How it works</h2>
-    <ol class="steps"><li>A customer places an order, and it’s saved in PostgreSQL.</li><li>Once a second, the app offers waiting orders to free couriers. Each courier has 15 seconds to accept.</li><li>If a courier says no or doesn’t answer, the order goes to someone else.</li></ol>
+    <ol class="steps"><li>A customer places an order.</li><li>The app offers it to a free courier, who has 15 seconds to accept.</li><li>If they don’t, it goes to someone else.</li></ol>
   </section>
   <section>
     <h2>The hard part</h2>
-    <p>The app runs on two servers at once, so they must never give one courier two orders. The database itself enforces that rule.</p>
-    <p>To test it, a script shuts one server down in the middle of a rush. In the latest run, all 800 simulated orders were still delivered exactly once.</p>
+    <p>Two servers run at once, and they must never give one courier two orders. The database enforces that rule, and a test shuts one server down mid-rush to prove no order gets lost.</p>
   </section>
   <section>
     <h2>What surprised me</h2>
-    <p>I expected the textbook best matching method to win. A much simpler one did just as well, so I kept the simple one. Both cut the average delivery from 64 to 27 minutes compared with serving the oldest order first.</p>
+    <p>Matching the closest orders and couriers first beat serving the oldest order first, 27 minutes to 64. It also did as well as the textbook best method, so I kept the simple one.</p>
   </section>
   <p class="tech">Built with Java, Spring Boot, React, TypeScript, PostgreSQL, Kafka. Dec 2026 – Present.</p>
   <nav class="next" aria-label="More projects"><a href="/projects/sre/">Next: AI SRE Agent</a><a href="/#projects">All projects</a></nav>

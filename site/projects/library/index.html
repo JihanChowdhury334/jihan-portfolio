@@ -41,7 +41,7 @@
   </figure>
   <section>
     <h2>The hard part</h2>
-    <p>In the first version, if 20 people asked for the last copy at the same moment, all 20 got it. I moved the check into the database, so only one can. Try both:</p>
+    <p>In the first version, 20 people could all borrow the last copy at the same moment. I moved the check into the database, so only one can. Try both:</p>
     <div class="race" id="race" data-code="new">
         <div class="fig-h">
           <h3>20 people, 1 copy left</h3>
@@ -57,7 +57,7 @@
   </section>
   <section>
     <h2>Making it secure</h2>
-    <p>I also found and closed three security gaps. The worst let one user open another user’s receipt, with their name and email.</p>
+    <p>I closed 3 access gaps, including one that exposed borrowers’ names and emails.</p>
   </section>
   <p class="tech">Built with Next.js, TypeScript, PostgreSQL. Oct 2025 – Sep 2026.</p>
   <nav class="next" aria-label="More projects"><a href="/projects/spincheck/">Next: SpinCheck</a><a href="/#projects">All projects</a></nav>

@@ -163,7 +163,7 @@ button {
 .hero,
 .bar,
 .top,
-.panel {
+.card {
   --ink: var(--black);
   --soft: #4a433a;
   --bg: #ffffff;
@@ -233,7 +233,7 @@ button {
 .hero {
   display: grid;
   gap: clamp(20px, 3.4vh, 34px);
-  padding: clamp(28px, 8vh, 92px) var(--gut) clamp(32px, 6vh, 60px);
+  padding: clamp(24px, 6vh, 64px) var(--gut) clamp(30px, 5vh, 52px);
   background: var(--sun);
 }
 .cta {
@@ -242,44 +242,63 @@ button {
   gap: 12px;
 }
 .hero .facts {
-  margin-block-start: clamp(8px, 4vh, 44px);
+  margin-block-start: clamp(6px, 2vh, 20px);
 }
 .work,
 .projects,
 .skills {
-  padding: clamp(64px, 9vw, 120px) var(--gut) 0;
+  padding: clamp(48px, 5.6vw, 80px) var(--gut) 0;
 }
-.intro {
-  max-width: 34em;
-  margin-block-start: 18px;
-  font-size: 1.2rem;
-  line-height: 1.5;
+.work .tech {
+  margin-block-start: 10px;
 }
-.three {
+.stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 36px clamp(28px, 4vw, 56px);
-  margin-block: clamp(36px, 4vw, 52px) 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 28px clamp(24px, 3vw, 44px);
+  margin-block-start: clamp(26px, 3vw, 38px);
+  line-height: 1.45;
 }
-.three b {
+.stats b {
   display: block;
-  margin-block-end: 10px;
-  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  margin-block-end: 8px;
+  font-size: clamp(1.8rem, 2.7vw, 2.3rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 .projects h2 {
-  margin-block-end: clamp(28px, 3.4vw, 44px);
+  margin-block-end: clamp(22px, 2.6vw, 34px);
 }
-.panel {
+.cards {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 28px clamp(28px, 4vw, 56px);
-  align-items: center;
-  margin-block-end: 24px;
-  padding: clamp(24px, 4vw, 52px);
+  gap: 22px;
+}
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
   border-radius: 20px;
+}
+.card h3 {
+  font-size: 1.7rem;
+}
+.card img {
+  width: 100%;
+  margin-block-end: 8px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 10px;
+}
+.card .tech {
+  margin-block-start: auto;
 }
 .sky {
   background: var(--sky);
@@ -290,56 +309,35 @@ button {
 .mint {
   background: var(--mint);
 }
-.panel > div {
-  display: grid;
-  gap: 18px;
-}
-.panel img {
-  width: 100%;
-  border-radius: 10px;
-}
 h3 a {
   text-decoration: none;
 }
 h3 a:hover {
   text-decoration: underline;
 }
-.what {
-  font-size: 1.2rem;
-  line-height: 1.45;
-}
 .num b {
   display: block;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: 1.9rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.04em;
 }
 .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 44px clamp(28px, 4vw, 48px);
-  margin-block-start: clamp(44px, 5vw, 64px);
+  gap: 32px clamp(28px, 4vw, 48px);
+  margin-block-start: 44px;
 }
 .pair article {
   display: grid;
   align-content: start;
-  gap: 10px;
-}
-.pair img {
-  width: 100%;
-  margin-block-end: 8px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top left;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  gap: 6px;
 }
 .pair h3 {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
 }
 .skills {
-  padding-block-end: clamp(64px, 9vw, 120px);
+  padding-block-end: clamp(52px, 6vw, 88px);
 }
 .skills dl {
   display: grid;
@@ -682,14 +680,6 @@ dialog::backdrop {
   --bg: #fff;
 }
 
-@media (max-width: 819px) {
-  .panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .panel img {
-    order: -1;
-  }
-}
 @media (max-width: 599px) {
   body {
     font-size: 17px;

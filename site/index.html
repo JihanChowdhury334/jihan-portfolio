@@ -52,62 +52,56 @@
 </section>
 
 <section class="work" id="work" aria-labelledby="h-work">
-  <h2 id="h-work">Work at Hitachi</h2>
-  <p class="intro">I built 4 AI tools that Hitachi Rail’s procurement and supply chain team used in production. I was the only engineer on them, from the first meeting to support. Before I left, I wrote setup guides so the next intern can take over.</p>
-  <ul class="three">
-    <li><b>20–30 hours</b><p>saved a month, by estimate. The tool reads 300–500 emailed invoices a month and assigns each one a project code.</p></li>
-    <li><b>1,674 quotes</b><p>read in one run. The tool takes supplier quotes from PDF, Excel, Word and email and prepares the prices for SAP.</p></li>
-    <li><b>235 tests</b><p>added to 3 projects that had none, using AI coding agents, in a pre-release upgrade.</p></li>
+  <h2 id="h-work">AI Engineer Intern, Hitachi</h2>
+  <p class="tech">Feb 2026 – Dec 2026. Python, Azure OpenAI, SQLite, pytest</p>
+  <ul class="stats">
+    <li><b>4 AI tools</b>launched for the procurement and supply chain team, as its only engineer.</li>
+    <li><b>20–30 hours</b>saved a month, by estimate, on 300–500 monthly invoices.</li>
+    <li><b>1,674 quotes</b>read in one run from PDF, Excel, Word and email.</li>
+    <li><b>0 → 235 tests</b>across 3 projects, in an unreleased upgrade.</li>
   </ul>
-  <p class="tech">Python, Azure OpenAI, SAP, SQLite, pytest</p>
 </section>
 
 <section class="projects" id="projects" aria-labelledby="h-proj">
   <h2 id="h-proj">Projects</h2>
-  <article class="panel sky" id="handoff">
-    <div>
+  <div class="cards">
+    <article class="card sky" id="handoff">
+      <img src="/images/handoff-map.webp" width="900" height="576" alt="Live map of a simulated city with couriers, orders and routes." loading="lazy">
       <h3><a href="/projects/handoff/">Handoff</a></h3>
-      <p class="what">A delivery app that matches orders to couriers and shows every delivery on a live map.</p>
+      <p>Matches delivery orders to couriers on a live map.</p>
       <p class="num"><b>64 → 27 min</b> average delivery in simulated dinner rushes, compared with serving the oldest order first.</p>
-      <p class="tech">Java, Spring Boot, React, TypeScript, PostgreSQL, Kafka</p>
-      <p class="links"><a href="/projects/handoff/">See the project</a><a href="https://github.com/JihanChowdhury334/handoff">Code</a></p>
-    </div>
-    <img src="/images/handoff-map.webp" width="900" height="576" alt="Live map of a simulated city with couriers, orders and routes." loading="lazy">
-  </article>
-  <article class="panel mint" id="sre">
-    <div>
+      <p class="tech">Java, Spring Boot, React, PostgreSQL, Kafka</p>
+      <p class="links"><a href="/projects/handoff/">Details</a><a href="https://github.com/JihanChowdhury334/handoff">Code</a></p>
+    </article>
+    <article class="card mint" id="sre">
+      <img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database problem in payments, with a proposed restart waiting for approval." loading="lazy">
       <h3><a href="/projects/sre/">AI SRE Agent</a></h3>
-      <p class="what">An AI assistant that finds why a test web app is failing and suggests a fix for a person to approve.</p>
-      <p class="num"><b>95% right</b> on 37 test outages, averaged over three runs.</p>
-      <p class="tech">Python, FastAPI, React, TypeScript, PostgreSQL, Docker, Kubernetes</p>
-      <p class="links"><a href="/projects/sre/">See the project</a><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code</a></p>
-    </div>
-    <img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database problem in payments, with a proposed restart waiting for approval." loading="lazy">
-  </article>
-  <article class="panel lilac" id="league">
-    <div>
+      <p>Finds why a test web app is failing and suggests a fix for a person to approve.</p>
+      <p class="num"><b>95% correct</b> on 37 test incidents, averaged over three runs.</p>
+      <p class="tech">Python, FastAPI, React, Docker, Kubernetes</p>
+      <p class="links"><a href="/projects/sre/">Details</a><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code</a></p>
+    </article>
+    <article class="card lilac" id="league">
+      <img src="/images/project-1.webp" width="806" height="471" alt="Season dashboard showing stats across 808 games." loading="lazy">
       <h3><a href="/projects/league/">League Insights AI</a></h3>
-      <p class="what">A website that turns a League of Legends player’s match history into stats and AI feedback.</p>
-      <p class="num"><b>About 200 players</b> analyzed in one month. I led the team of three and built the backend.</p>
-      <p class="tech">Python, Flask, PostgreSQL, AWS Bedrock, Next.js</p>
-      <p class="links"><a href="/projects/league/">See the project</a><a href="https://league-insights-ai.vercel.app/">Live demo</a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Code</a></p>
-    </div>
-    <img src="/images/project-1.webp" width="806" height="471" alt="Season dashboard showing stats across 808 games." loading="lazy">
-  </article>
+      <p>Turns a player’s match history into stats and AI feedback. I led the team of 3.</p>
+      <p class="num"><b>About 200 players</b> analyzed in one month.</p>
+      <p class="tech">Python, Flask, PostgreSQL, AWS</p>
+      <p class="links"><a href="/projects/league/">Details</a><a href="https://league-insights-ai.vercel.app/">Demo</a><a href="https://github.com/JihanChowdhury334/League-Insights-AI">Code</a></p>
+    </article>
+  </div>
   <div class="pair">
     <article id="library">
-      <img src="/images/project-4.webp" width="1484" height="850" alt="Book catalogue with availability." loading="lazy">
       <h3><a href="/projects/library/">Library Platform</a></h3>
-      <p>A university library app for browsing and borrowing books. If 20 people ask for the last copy at once, only one gets it.</p>
+      <p>When 20 people request the last copy at once in a test, only one gets it.</p>
       <p class="tech">Next.js, TypeScript, PostgreSQL</p>
-      <p class="links"><a href="/projects/library/">See the project</a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/tree/6a1f6cb738a585e55426b474c2d8f94219cf3c6d">Code</a></p>
+      <p class="links"><a href="/projects/library/">Details</a><a href="https://github.com/JihanChowdhury334/nextjs-libary-platform/tree/6a1f6cb738a585e55426b474c2d8f94219cf3c6d">Code</a></p>
     </article>
     <article id="spincheck">
-      <img src="/images/spincheck.webp" width="1600" height="1125" alt="NVIDIA’s written commentary with checked sentences highlighted, next to the official numbers." loading="lazy">
       <h3><a href="/projects/spincheck/">SpinCheck</a></h3>
-      <p>Checks what a company says about its earnings against its official filings. It caught 95% of the errors I planted, with no false alarms.</p>
-      <p class="tech">Python, SEC data, LLMs</p>
-      <p class="links"><a href="/projects/spincheck/">See the project</a><a href="https://github.com/JihanChowdhury334/earnings-call-checker">Code</a></p>
+      <p>Checks earnings claims against SEC filings. Caught 95% of planted errors.</p>
+      <p class="tech">Python, LLMs, GitHub Actions</p>
+      <p class="links"><a href="/projects/spincheck/">Details</a><a href="https://github.com/JihanChowdhury334/earnings-call-checker">Code</a></p>
     </article>
   </div>
 </section>
@@ -116,9 +110,9 @@
   <h2 id="h-skills">Skills</h2>
   <dl>
     <div><dt>Languages</dt><dd>Python, Java, SQL, TypeScript, JavaScript, C++, C, Bash</dd></div>
-    <div><dt>Frameworks</dt><dd>React, Next.js, Spring Boot, FastAPI, Flask, Pandas, pytest, REST APIs</dd></div>
+    <div><dt>Frameworks</dt><dd>React, Next.js, Spring Boot, FastAPI, Flask, REST APIs, Pandas, pytest</dd></div>
     <div><dt>Databases</dt><dd>PostgreSQL, SQLite, Oracle SQL, MongoDB</dd></div>
-    <div><dt>Tools</dt><dd>Git, Docker, Kubernetes, Kafka, AWS, GitHub Actions, Linux, Claude Code</dd></div>
+    <div><dt>Tools</dt><dd>Git, Docker, Kubernetes, Kafka, AWS, Azure OpenAI, GitHub Actions, Linux</dd></div>
   </dl>
 </section>
 </main>

@@ -33,7 +33,7 @@
     <h1>AI SRE Agent</h1>
     <p class="pitch">An AI assistant that finds why a test web app is failing and suggests a fix for a person to approve.</p>
     <p class="links"><a href="https://github.com/JihanChowdhury334/ai-sre-agent">Code</a><a href="https://github.com/JihanChowdhury334/ai-sre-agent#the-evidence-gate">Full test results</a></p>
-    <ul class="facts"><li><b>95% right</b>on 37 test outages, averaged over three runs</li><li><b>4 of 4</b>bad fixes blocked after fake log messages fooled the AI</li><li><b>Always</b>a person approves the fix</li></ul>
+    <ul class="facts"><li><b>95% correct</b>on 37 test incidents, averaged over three runs</li><li><b>4 of 4</b>attacks stopped after they fooled the AI</li><li><b>Every fix</b>is approved by a person first</li></ul>
   </header>
   <figure>
     <a href="/images/sre-dashboard.webp"><img src="/images/sre-dashboard.webp" width="1600" height="1161" alt="Dashboard showing a database problem in payments, with a proposed restart waiting for approval." loading="lazy"></a>
@@ -41,16 +41,16 @@
   </figure>
   <section>
     <h2>How it works</h2>
-    <ol class="steps"><li>Something breaks and an alert goes off.</li><li>The agent checks each service’s logs and performance numbers, like an engineer would.</li><li>It names the cause and suggests a fix. Nothing changes until a person approves it.</li></ol>
+    <ol class="steps"><li>Something breaks and an alert goes off.</li><li>The agent checks each service’s logs and performance numbers.</li><li>It names the cause and suggests a fix. A person approves it, and the agent checks that it worked.</li></ol>
   </section>
   <section>
     <h2>How I tested it</h2>
-    <p>I built a small online shop and broke it on purpose in different ways. Then I ran the agent on 37 outages, three times each. An answer only counted if the service, the cause and the fix were all right.</p>
+    <p>I built a small online shop and broke it on purpose. An answer only counted if the service, the cause and the fix were all right.</p>
     <div class="try" data-game hidden><p>Can you find the cause faster than the AI?</p><button class="btn solid" type="button" data-play>Play the one-minute game</button></div>
   </section>
   <section>
     <h2>What I learned</h2>
-    <p>AI can be tricked. Fake messages planted in the logs fooled it in 4 of 7 harmful attacks. So I added ordinary code that checks every fix against live readings, and it blocked all 4.</p>
+    <p>AI can be tricked. Fake log messages fooled it in 4 of 7 harmful attacks, so ordinary code now checks every fix against live data. It stopped all 4.</p>
   </section>
   <p class="tech">Built with Python, FastAPI, React, TypeScript, PostgreSQL, Docker, Kubernetes. Dec 2026 – Present.</p>
   <nav class="next" aria-label="More projects"><a href="/projects/league/">Next: League Insights AI</a><a href="/#projects">All projects</a></nav>
